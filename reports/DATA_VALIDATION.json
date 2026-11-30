@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-11-23T12:56:23.953094+00:00",
+  "generatedAt": "2026-11-30T13:50:06.373000+00:00",
   "valid": true,
   "datasets": [
     {
       "countryCode": "CH",
       "path": "public/data/zones/CH.geojson",
       "valid": true,
-      "featureCount": 1288,
-      "geometryChecksum": "68cac71720ec3d046af683a5e40800ca8d4f924509240a7667a6c5a7541c5b52",
+      "featureCount": 1291,
+      "geometryChecksum": "26d0c29f2d712bde5f679a015d81359815a10444129b629e8cb9918c6da266a3",
       "metadataCoverage": {
         "namesPercent": 100.0,
         "descriptionsPercent": 100.0,
