@@ -312,7 +312,7 @@ button.danger, .delete { color: #ffb9b0; }
   .flightPromise { display: block; margin-top: 70px; padding: 42px 0; }
   .promiseGrid { grid-template-columns: 1fr; margin-top: 22px; }
   .homeFinalCta { min-height: 490px; margin-inline: 16px; padding: 28px; }
-  .dock { width: calc(100% - 24px); bottom: max(10px, env(safe-area-inset-bottom)); border-radius: 23px; }
+  .dock { width: calc(100% - 24px); bottom: max(10px, var(--sab)); border-radius: 23px; }
   .dockSlider { border-radius: 18px; }
   .dock button { min-width: 0; flex: 1; }
   .mapStyleControl, .mapSearch { -webkit-backdrop-filter: blur(18px) saturate(150%); backdrop-filter: blur(18px) saturate(150%); }

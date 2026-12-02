@@ -9,21 +9,21 @@
   :root { --mobile-nav-height: 60px; }
   html, body, #root { min-width: 320px; }
   body { overflow-x: hidden; }
-  .page { min-height: 100svh; padding: 88px 16px calc(112px + env(safe-area-inset-bottom)); }
+  .page { min-height: 100svh; padding: 88px 16px calc(112px + var(--sab)); }
   header { height: 58px; padding-inline: 14px; }
   header .brand.logoGlass { transform: scale(.9); transform-origin: left center; }
-  .app > .dock { bottom: calc(8px + env(safe-area-inset-bottom)); width: calc(100% - 20px); min-height: var(--mobile-nav-height); padding: 5px; }
+  .app > .dock { bottom: calc(8px + var(--sab)); width: calc(100% - 20px); min-height: var(--mobile-nav-height); padding: 5px; }
   .dock button { min-height: 48px; padding: 7px 3px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; }
   .dock .navIcon { display: block !important; width: 19px; height: 19px; }
   .dock .navLabel { display: block !important; font-size: 9px; line-height: 1; }
-  .consent, .iosInstall { right: 10px; bottom: calc(78px + env(safe-area-inset-bottom)); width: min(340px, calc(100vw - 20px)); }
+  .consent, .iosInstall { right: 10px; bottom: calc(78px + var(--sab)); width: min(340px, calc(100vw - 20px)); }
   .modalShade { align-items: end; padding: 8px; }
-  .settings { width: 100%; max-height: min(84dvh, 720px); overflow-y: auto; padding: 23px 18px calc(18px + env(safe-area-inset-bottom)); border-radius: 26px 26px 18px 18px; }
+  .settings { width: 100%; max-height: min(84dvh, 720px); overflow-y: auto; padding: 23px 18px calc(18px + var(--sab)); border-radius: 26px 26px 18px 18px; }
   .settings label { margin-block: 15px; }
   .settings button, .settings select, .settings input { min-height: 42px; }
 
   /* Landing page and supporting sections. */
-  .homeCinematic .cinematicHero { min-height: max(760px, 100svh); padding: 86px 14px calc(102px + env(safe-area-inset-bottom)); }
+  .homeCinematic .cinematicHero { min-height: max(760px, 100svh); padding: 86px 14px calc(102px + var(--sab)); }
   .homeCinematic .hero { width: 100%; margin: 0; padding: 22px 17px; }
   .homeCinematic .hero h1 { font-size: clamp(43px, 11.8vw, 57px); }
   .homeCinematic .hero > p { font-size: 14px; line-height: 1.55; }
@@ -80,18 +80,18 @@
   .mapPage .maplibregl-ctrl-bottom-left { bottom: 92px; left: 8px; }
   .mapPage .maplibregl-ctrl-attrib { max-width: min(74vw, 280px); font-size: 8px; }
   .mapPage .mapHint { display: none; }
-  .mapPage .mapWeatherStatus { top: auto !important; bottom: calc(178px + env(safe-area-inset-bottom)); left: 50%; max-width: calc(100vw - 24px); font-size: 9px; pointer-events: none; }
-  .mapPage .mapWeatherControl { left: 50%; right: auto; bottom: calc(74px + env(safe-area-inset-bottom)); width: calc(100% - 20px); max-width: 440px; padding: 7px 9px; gap: 5px; transform: translateX(-50%); }
+  .mapPage .mapWeatherStatus { top: auto !important; bottom: calc(178px + var(--sab)); left: 50%; max-width: calc(100vw - 24px); font-size: 9px; pointer-events: none; }
+  .mapPage .mapWeatherControl { left: 50%; right: auto; bottom: calc(74px + var(--sab)); width: calc(100% - 20px); max-width: 440px; padding: 7px 9px; gap: 5px; transform: translateX(-50%); }
   .mapPage .mapWeatherControl .mapWeatherNow { min-width: 0; }
   .mapPage .mapWeatherControl .windLegend { grid-template-columns: auto minmax(28px, 1fr) repeat(4, auto); gap: 4px; }
   .mapPage .mapWeatherControl .weatherTicks { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .mapPage .mapWeatherControl .weatherTicks button { min-width: 0; padding-inline: 2px; }
-  .mapPage .resultCard, .mapPage .emptyCheck { left: 10px; right: 10px; bottom: calc(166px + env(safe-area-inset-bottom)); width: auto; box-sizing: border-box; z-index: 35; }
+  .mapPage .resultCard, .mapPage .emptyCheck { left: 10px; right: 10px; bottom: calc(166px + var(--sab)); width: auto; box-sizing: border-box; z-index: 35; }
   .mapPage .resultCard { max-height: min(24dvh, 216px) !important; overflow: hidden; padding: 10px 13px 12px; border-radius: 23px; }
-  .mapPage .resultCard:not(.mobileExpanded) { top: auto !important; left: 10px !important; right: 10px !important; bottom: calc(166px + env(safe-area-inset-bottom)) !important; width: auto; max-height: 44px !important; padding: 0; overflow: hidden; border: 0 !important; border-radius: 99px; background: transparent !important; box-shadow: none !important; -webkit-backdrop-filter: none; backdrop-filter: none; transform: none; }
-  .mapPage .resultCard.mobileExpanded { top: auto !important; left: 10px !important; right: 10px !important; bottom: calc(166px + env(safe-area-inset-bottom)) !important; width: auto; max-height: min(42dvh, 360px) !important; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; transition: max-height 380ms cubic-bezier(.2,.82,.22,1), border-radius 240ms ease; }
+  .mapPage .resultCard:not(.mobileExpanded) { top: auto !important; left: 10px !important; right: 10px !important; bottom: calc(166px + var(--sab)) !important; width: auto; max-height: 44px !important; padding: 0; overflow: hidden; border: 0 !important; border-radius: 99px; background: transparent !important; box-shadow: none !important; -webkit-backdrop-filter: none; backdrop-filter: none; transform: none; }
+  .mapPage .resultCard.mobileExpanded { top: auto !important; left: 10px !important; right: 10px !important; bottom: calc(166px + var(--sab)) !important; width: auto; max-height: min(42dvh, 360px) !important; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; transition: max-height 380ms cubic-bezier(.2,.82,.22,1), border-radius 240ms ease; }
   /* Expanded location details get a clear sheet layer; map widgets must not sit on top of its close/search controls. */
-  .mapPage:has(.resultCard.mobileExpanded) .resultCard.mobileExpanded { position: fixed !important; z-index: 70 !important; top: calc(66px + env(safe-area-inset-top)) !important; bottom: calc(74px + env(safe-area-inset-bottom)) !important; left: 10px !important; right: 10px !important; width: auto !important; max-height: none !important; overflow-x: hidden; overflow-y: auto; border-radius: 25px; }
+  .mapPage:has(.resultCard.mobileExpanded) .resultCard.mobileExpanded { position: fixed !important; z-index: 70 !important; top: calc(66px + var(--sat)) !important; bottom: calc(74px + var(--sab)) !important; left: 10px !important; right: 10px !important; width: auto !important; max-height: none !important; overflow-x: hidden; overflow-y: auto; border-radius: 25px; }
   .mapPage:has(.resultCard.mobileExpanded) .mapSearch,
   .mapPage:has(.resultCard.mobileExpanded) .mapStyleControl,
   .mapPage:has(.resultCard.mobileExpanded) .maplibregl-ctrl-top-right,
@@ -122,18 +122,18 @@
   .mapPage .resultCard .zoneResults details:not(:first-child) { display: block; }
   .mapPage .resultCard .cardActions { margin-top: 7px; }
   .mapPage .resultCard .cardActions button, .mapPage .resultCard .cardActions a { min-height: 38px; display: inline-flex; align-items: center; }
-  .mapPage .emptyCheck { bottom: calc(170px + env(safe-area-inset-bottom)); padding: 15px; }
-  .mapPage .mapDirectoryTrigger ~ .airspaceDirectory { position: fixed; left: 8px; right: 8px; bottom: calc(76px + env(safe-area-inset-bottom)); width: auto; max-height: min(72dvh, 620px); overflow-y: auto; z-index: 45; }
-  .mapPage .reopenResult { left: 50%; right: auto; bottom: calc(166px + env(safe-area-inset-bottom)); width: max-content; max-width: calc(100vw - 24px); min-height: 44px; padding-inline: 15px; transform: translateX(-50%); border: 1px solid rgb(116,179,251/ 28%); border-radius: 999px; background: linear-gradient(135deg, rgb(31,33,37/ 96%), rgb(12,13,15/ 96%)); box-shadow: 0 10px 28px rgb(0 0 0 / 42%), inset 0 1px rgb(255 255 255 / 12%); color: #96b5d9; z-index: 35; }
+  .mapPage .emptyCheck { bottom: calc(170px + var(--sab)); padding: 15px; }
+  .mapPage .mapDirectoryTrigger ~ .airspaceDirectory { position: fixed; left: 8px; right: 8px; bottom: calc(76px + var(--sab)); width: auto; max-height: min(72dvh, 620px); overflow-y: auto; z-index: 45; }
+  .mapPage .reopenResult { left: 50%; right: auto; bottom: calc(166px + var(--sab)); width: max-content; max-width: calc(100vw - 24px); min-height: 44px; padding-inline: 15px; transform: translateX(-50%); border: 1px solid rgb(116,179,251/ 28%); border-radius: 999px; background: linear-gradient(135deg, rgb(31,33,37/ 96%), rgb(12,13,15/ 96%)); box-shadow: 0 10px 28px rgb(0 0 0 / 42%), inset 0 1px rgb(255 255 255 / 12%); color: #96b5d9; z-index: 35; }
   .mapPage .plannerLauncher { position: absolute; top: 174px !important; left: 10px; right: auto !important; bottom: auto !important; min-height: 42px; padding: 0 12px; font-size: 11px; z-index: 22; }
   .mapPage:has(.resultCard.mobileExpanded) .plannerLauncher,
   .mapPage:has(.resultCard.mobileExpanded) .mapWeatherStatus { display: none; }
   .mapPage.plannerActive .mapWeatherControl { display: none; }
-  .mapPage .flightPlanner { position: fixed; z-index: 52; top: 216px !important; left: 8px; right: 8px; bottom: calc(76px + env(safe-area-inset-bottom)); width: auto; max-height: none; overflow-y: auto; overscroll-behavior: contain; }
+  .mapPage .flightPlanner { position: fixed; z-index: 52; top: 216px !important; left: 8px; right: 8px; bottom: calc(76px + var(--sab)); width: auto; max-height: none; overflow-y: auto; overscroll-behavior: contain; }
   .mapPage .flightPlanner .plannerActions button, .mapPage .flightPlanner .rangePresets button { min-height: 40px; }
 
   /* Forecast, saved library and assistant pages. */
-  .weatherPage { padding: 78px 15px calc(108px + env(safe-area-inset-bottom)); }
+  .weatherPage { padding: 78px 15px calc(108px + var(--sab)); }
   .weatherPage:before { background-position: center 35%; }
   .weatherTopline { flex-wrap: wrap; gap: 6px 12px; font-size: 7px; }
   .weatherTopline span:nth-child(2) { display: none; }
@@ -163,7 +163,7 @@
   .timeline.rich::-webkit-scrollbar, .bestWindows::-webkit-scrollbar { display: none; }
   .weatherEmpty { min-height: 0; padding: 24px 17px; }
   .weatherEmpty h2 { font-size: clamp(28px, 9vw, 36px); }
-  .savedPage { padding: 78px 14px calc(108px + env(safe-area-inset-bottom)); }
+  .savedPage { padding: 78px 14px calc(108px + var(--sab)); }
   .savedHeader { align-items: center; }
   .savedHeader h1 { font-size: clamp(34px, 10vw, 43px); }
   .librarySummary { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 5px; overflow: visible; }
@@ -177,7 +177,7 @@
   .chatBody { padding: 14px; }
   .starterPrompts { grid-template-columns: 1fr; }
   .starterPrompts button { min-height: 42px; }
-  .chatInput { position: sticky; bottom: calc(68px + env(safe-area-inset-bottom)); }
+  .chatInput { position: sticky; bottom: calc(68px + var(--sab)); }
   .contextRail { grid-template-columns: 1fr; }
 }
 
@@ -209,8 +209,8 @@
 /* One phone layout owns spacing and wins over the older desktop/HUD overrides. */
 @media (max-width: 680px) {
   .app {
-    --phone-top: env(safe-area-inset-top, 0px);
-    --phone-bottom: env(safe-area-inset-bottom, 0px);
+    --phone-top: var(--sat);
+    --phone-bottom: var(--sab);
     --phone-dock-clearance: calc(84px + var(--phone-bottom));
   }
   button, a { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }

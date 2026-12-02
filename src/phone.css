@@ -1,0 +1,22 @@
+/* Phone and installed-app (home screen) layout: content always clears the notch, Dynamic Island and home indicator */
+@media (max-width:680px){
+  html,body{background:#000}
+  .app header,.app.page-home header,.app.page-map header{height:calc(60px + var(--sat))!important;padding:var(--sat) max(14px,var(--sal)) 0 max(14px,var(--sar))!important;box-sizing:border-box;align-items:center}
+  .app.page-map header{background:linear-gradient(#000000b8,#00000000)!important;border-bottom:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  .app header .icon{width:44px;height:44px}
+  .hxHero{padding-top:calc(88px + var(--sat))!important}
+  .page{padding-top:calc(76px + var(--sat))!important}
+  .wxPage,.libPage{padding-top:calc(76px + var(--sat))!important}
+  .settings{padding-top:calc(22px + var(--sat))!important;max-height:calc(100dvh - var(--sat) - 12px)!important;border-radius:28px 28px 0 0}
+  .settings .close{background:rgba(255,255,255,.1)!important;color:var(--hx-ink)}
+  .settings .toggleSetting input{background:rgba(255,255,255,.16)!important}
+  .settings .toggleSetting input:checked{background:var(--hx-accent)!important}
+  .settings .toggleSetting input:checked::before{background:#06101c!important}
+  .settings .toggleSetting input::before{background:#fff!important}
+  .app>.dock{left:50%!important;transform:translateX(-50%);width:min(calc(100% - 24px - var(--sal) - var(--sar)),460px)!important;bottom:calc(8px + var(--sab))!important}
+}
+/* Installed on the home screen: the status bar is translucent, so the first pixels belong to the app */
+@media (display-mode:standalone){
+  body{overscroll-behavior-y:none}
+  .app{min-height:100dvh}
+}

@@ -157,7 +157,7 @@ body,button,input,select{font-family:var(--hx-font)}
 
 /* Consent and install prompts: fixed to the viewport corner, never in the flow */
 .consent.liquid,.iosInstall.liquid{position:fixed;left:18px;right:auto;bottom:96px;width:min(340px,calc(100vw - 36px));z-index:60}
-@media (max-width:680px){.consent.liquid,.iosInstall.liquid{left:10px;right:10px;width:auto;bottom:calc(84px + env(safe-area-inset-bottom))}}
+@media (max-width:680px){.consent.liquid,.iosInstall.liquid{left:10px;right:10px;width:auto;bottom:calc(84px + var(--sab))}}
 .mapPage .emptyCheck,.mapPage .plannerLauncher{color:var(--hx-ink)}
 .mapPage .plannerLauncher{background:rgba(22,23,27,.9);border:1px solid rgba(255,255,255,.12)}
 .page{padding-bottom:140px}
@@ -197,7 +197,7 @@ body,button,input,select{font-family:var(--hx-font)}
 .nightVision .app{filter:hue-rotate(150deg) saturate(.9) brightness(.92)}
 .nightVision .app:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:150;background:repeating-linear-gradient(0deg,rgba(255,200,80,.035) 0 2px,transparent 2px 4px)}
 @media (prefers-reduced-motion:reduce){.miniDrone{animation:none;transform:translate(86vw,70vh)}.miniDroneBob,.mdRotor,.mdLed,.miniDrone.swarm{animation:none}}
-@media (max-width:680px){.miniDrone{width:44px;height:28px}.eggToast{bottom:calc(92px + env(safe-area-inset-bottom))}}
+@media (max-width:680px){.miniDrone{width:44px;height:28px}.eggToast{bottom:calc(92px + var(--sab))}}
 
 /* Small map controls: solid graphite so they stay readable over any imagery */
 .mapPage .compactSearchTrigger.liquid,.mapPage .mapDirectoryTrigger.liquid,.app header>button,.app header .settingsButton{background:rgba(22,23,27,.92)!important;border:1px solid rgba(255,255,255,.12)!important}
@@ -221,3 +221,6 @@ body,button,input,select{font-family:var(--hx-font)}
 .hxCredits li a:hover{color:var(--hx-accent)}
 .hxCredits li small{color:var(--hx-muted);font-size:12px}
 .hxCredits p{max-width:60ch;line-height:1.5}
+
+/* Safe-area insets as variables so every layout can use and test them (notch, Dynamic Island, home indicator) */
+:root{--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px)}

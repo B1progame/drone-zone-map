@@ -72,7 +72,7 @@
 .libEmpty{display:grid;justify-items:start;gap:12px;padding:clamp(28px,5vw,56px);border:1px solid var(--line);border-radius:28px;background:var(--surf)}.libEmpty>svg{width:36px;height:36px;color:var(--hx-accent)}.libEmpty h2{font-size:28px;font-weight:600;letter-spacing:-.02em}.libEmpty p{color:var(--hx-muted);max-width:46ch}
 .libEmpty button{display:flex;gap:8px;align-items:center;min-height:44px;padding:0 20px;border:0;border-radius:999px;background:var(--hx-ink);color:#000;font-weight:600}
 @media(max-width:860px){.wxHero{grid-template-columns:1fr}.wxGauge{justify-self:start;max-width:260px}.wxTiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.wxPage,.libPage{width:calc(100% - 28px);padding:84px 0 calc(110px + env(safe-area-inset-bottom))!important}.wxBest>div{grid-template-columns:1fr}.libCounts{width:100%}.libCounts div{flex:1;min-width:0}.wxValue{font-size:32px}}
+@media(max-width:560px){.wxPage,.libPage{width:calc(100% - 28px);padding:84px 0 calc(110px + var(--sab))!important}.wxBest>div{grid-template-columns:1fr}.libCounts{width:100%}.libCounts div{flex:1;min-width:0}.wxValue{font-size:32px}}
 @media(prefers-reduced-motion:reduce){.wxPage *,.libPage *{transition:none!important;animation:none!important}}
 
 .wxPage>*,.libPage>*{min-width:0}.libGrid>*{min-width:0}.libCounts{flex-wrap:wrap}
