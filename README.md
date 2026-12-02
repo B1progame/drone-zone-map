@@ -41,8 +41,8 @@ Then plan a route with a range ring, save places and routes on your device, or d
 | | Countries and regions |
 | --- | --- |
 | Live zones drawn on the map | **21** |
-| Official authority page linked | **203** |
-| No source found yet | **25** |
+| Official authority page linked | **228** |
+| No source found yet | **0** |
 
 A blank map never means you may fly. Where Aeris has no geometry it sends you to the authority instead of guessing. Country detection uses real borders, not bounding boxes.
 
