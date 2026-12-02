@@ -1,0 +1,223 @@
+/* Aeris home: dark, quiet, built around real screenshots of the map. System fonts only: no network, no layout shift. */
+:root{
+ --hx-bg:#000;--hx-panel:#111114;--hx-panel-2:#18181c;--hx-ink:#f5f5f7;--hx-muted:#a1a1a6;--hx-line:rgba(255,255,255,.12);
+ --hx-accent:#6cb4ff;--hx-on-accent:#06101c;
+ --hx-font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Segoe UI Variable Display","Segoe UI",Inter,system-ui,sans-serif;
+ --hx-ease:cubic-bezier(.2,.7,.2,1);
+ --hx-gutter:clamp(20px,5vw,40px);--hx-gap:clamp(72px,10vw,140px);
+}
+html,body{overflow-x:clip}
+:root{font-family:var(--hx-font)}
+body,button,input,select{font-family:var(--hx-font)}
+
+.app.page-home{background:var(--hx-bg)}
+.app.page-home header{height:56px;background:rgba(0,0,0,.62);-webkit-backdrop-filter:saturate(180%) blur(22px);backdrop-filter:saturate(180%) blur(22px);border-bottom:1px solid var(--hx-line);padding:0 var(--hx-gutter)}
+
+/* Brand */
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:-.01em;font-size:17px;color:var(--hx-ink)}
+.brand img{width:28px;height:28px;border-radius:8px;display:block}
+.brand b{font-weight:600;letter-spacing:-.015em;font-size:17px}
+
+.hx{background:var(--hx-bg);color:var(--hx-ink);min-height:100vh;padding-bottom:120px}
+.hx h1,.hx h2,.hx p{margin:0}
+.hx :focus-visible{outline:2px solid var(--hx-accent);outline-offset:3px;border-radius:12px}
+.hxWrap{width:min(1180px,100% - var(--hx-gutter)*2);margin-inline:auto}
+
+.hxHero{padding-top:clamp(104px,15vh,150px);text-align:center}
+.hxHeroText{display:grid;justify-items:center;gap:22px}
+.hxHero h1{font-size:clamp(42px,7.6vw,92px);line-height:1.03;letter-spacing:-.04em;font-weight:700;max-width:13em;overflow-wrap:break-word;text-wrap:balance}
+.hxSub{font-size:clamp(18px,2vw,23px);line-height:1.4;color:var(--hx-muted);max-width:32em;text-wrap:balance}
+.hxSearch{width:min(640px,100%);margin-top:10px;text-align:left}
+.hxSearch .searchWrap,.hxSearch .heroSearch{margin:0;max-width:none;background:rgba(255,255,255,.08);border:1px solid var(--hx-line);border-radius:999px;box-shadow:none;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);padding:7px 7px 7px 20px}
+.hxSearch input{font-size:17px;color:var(--hx-ink)}
+.hxSearch input::placeholder{color:var(--hx-muted)}
+.hxSearch .searchSubmit{border-radius:999px;background:var(--hx-ink);color:#000;border:0;font-weight:600;padding:11px 20px}
+.hxSearch .searchLocate{border-radius:999px}
+.hxActions{display:flex;gap:12px;justify-content:center}
+.hxButton{border:0;border-radius:999px;background:var(--hx-ink);color:#000;font-size:17px;font-weight:600;padding:13px 28px;min-height:48px;cursor:pointer;transition:transform .2s var(--hx-ease),background-color .2s var(--hx-ease)}
+.hxButton:hover{background:#fff;transform:scale(1.03)}
+.hxButton:active{transform:scale(.98)}
+
+.hxShot{margin:0;overflow:hidden;border-radius:22px;background:var(--hx-panel-2);border:1px solid var(--hx-line);aspect-ratio:16/10;position:relative}
+.hxShot picture,.hxShot img{display:block;width:100%;height:100%}
+.hxShot img{object-fit:cover}
+.hxShot.noShot{display:none}
+.hxShotHero{width:min(1240px,100% - var(--hx-gutter)*2);margin:clamp(40px,6vw,72px) auto 0;border-radius:clamp(18px,2.6vw,32px);box-shadow:0 40px 120px rgba(80,150,255,.18),0 0 0 1px rgba(255,255,255,.04)}
+
+.hxFeatures{margin-top:var(--hx-gap);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,22px)}
+.hxPanel{background:var(--hx-panel);border-radius:28px;padding:clamp(24px,3.2vw,40px);display:grid;grid-template-rows:auto 1fr;gap:28px;align-content:start;min-width:0}
+.hxPanel h2{font-size:clamp(26px,3vw,36px);font-weight:700;letter-spacing:-.03em;line-height:1.1}
+.hxPanel p{margin-top:10px;font-size:clamp(16px,1.5vw,19px);line-height:1.45;color:var(--hx-muted);max-width:28em}
+.hxShotBtn{all:unset;display:block;cursor:pointer;border-radius:16px}
+.hxShotBtn:focus-visible{outline:2px solid var(--hx-accent);outline-offset:4px}
+.hxPanel .hxShot{aspect-ratio:4/3;border-radius:16px;transition:transform .5s var(--hx-ease)}
+.hxShotBtn:hover .hxShot{transform:scale(1.015)}
+
+.hxCoverage{margin-top:var(--hx-gap);text-align:center;display:grid;gap:clamp(28px,4vw,48px);justify-items:center}
+.hxCoverage h2,.hxPrivacy h2,.hxEnd h2{font-size:clamp(32px,5.4vw,64px);font-weight:700;letter-spacing:-.035em;line-height:1.06;text-wrap:balance}
+.hxCoverage dl{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,3vw,40px);width:100%}
+.hxCoverage dl>div{display:grid;gap:6px;justify-items:center}
+.hxCoverage dd{margin:0;font-size:clamp(52px,10vw,128px);font-weight:700;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
+.hxCoverage dt{font-size:clamp(14px,1.5vw,18px);color:var(--hx-muted)}
+.hxCoverage dl>div:nth-child(1) dd{color:var(--hx-accent)}
+.hxCoverage p{font-size:clamp(17px,1.8vw,21px);color:var(--hx-muted);max-width:30em;line-height:1.4}
+
+.hxPrivacy{margin-top:var(--hx-gap);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,5vw,64px);align-items:start;border-top:1px solid var(--hx-line);padding-top:clamp(40px,6vw,72px)}
+.hxPrivacy p{font-size:clamp(18px,1.9vw,23px);line-height:1.45;color:var(--hx-muted)}
+
+.hxEnd{margin-top:var(--hx-gap);display:grid;justify-items:center;gap:28px;text-align:center}
+.hxEnd .disclaimer{margin-top:20px;max-width:560px;color:var(--hx-muted);font-size:13px;text-align:left}
+
+.hxFoot{margin-top:var(--hx-gap);display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;border-top:1px solid var(--hx-line);padding-top:24px;font-size:13px;color:var(--hx-muted)}
+.hxFoot a{color:var(--hx-muted);font-weight:500;font-size:13px}
+.hxFoot a:hover{color:var(--hx-ink)}
+.hxFoot span{margin-inline-start:auto}
+
+/* Reveal: visible by default, hidden only once the observer is ready. */
+.hxReady [data-r]{transition:opacity .8s var(--hx-ease),transform .8s var(--hx-ease)}
+.hxReady [data-r]:not(.in){opacity:0;transform:translateY(20px)}
+
+/* Page change without a JS animation library */
+@keyframes hxSlideForward{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+@keyframes hxSlideBackward{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+.pageTransition.slide-forward{animation:hxSlideForward .38s var(--hx-ease) both}
+.pageTransition.slide-backward{animation:hxSlideBackward .38s var(--hx-ease) both}
+
+@media (max-width:820px){
+ .hxFeatures{grid-template-columns:minmax(0,1fr)}
+ .hxPrivacy{grid-template-columns:minmax(0,1fr)}
+ .hxHero{padding-top:96px}
+ .hxFoot span{margin-inline-start:0;flex-basis:100%}
+}
+@media (max-width:520px){
+ .hxSearch .searchSubmit span{display:none}
+ .hxCoverage dl{gap:8px}
+}
+@media (prefers-reduced-motion:reduce){
+ .hxReady [data-r],.hxButton,.hxPanel .hxShot{transition:none}
+ .hxReady [data-r]:not(.in){transform:none}
+ .pageTransition.slide-forward,.pageTransition.slide-backward{animation:none}
+}
+
+/* Route planner and its launcher were pulled into the document flow by a stray position:relative, which shoved them off-screen on desktop. */
+@media (min-width:681px){
+ .mapPage .plannerLauncher.liquid,.mapPage .flightPlanner.liquid{position:absolute}
+}
+
+/* Logo splash: once per session. Ring pulses, chevron draws, drone circles, name lands, lockup flies to the header logo. */
+.logoSplash{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:#050608;pointer-events:none;animation:splashOut .6s ease 2.35s both}
+.splashAura{position:absolute;width:70vmax;height:70vmax;border-radius:50%;background:radial-gradient(circle,rgba(59,130,246,.28),rgba(59,130,246,0) 60%);opacity:0;animation:splashAura 1.6s ease-out .2s forwards}
+.splashLockup{position:relative;transform-origin:calc(min(26vw,150px)/2) 50%;display:flex;align-items:center;gap:clamp(14px,3vw,28px);animation:splashFly .95s cubic-bezier(.76,0,.18,1) 1.95s forwards}
+.splashLockup svg{width:min(26vw,150px);height:auto;overflow:visible;flex:none;animation:splashTile .6s var(--hx-ease) both;filter:drop-shadow(0 0 40px rgba(59,130,246,.45))}
+.splashWord{display:flex;font-size:clamp(40px,10vw,84px);font-weight:700;letter-spacing:-.045em;color:#f5f5f7;line-height:1}
+.splashWord span{opacity:0;transform:translateY(.45em);filter:blur(8px);animation:splashLetter .6s var(--hx-ease) forwards}
+.logoSplash .sp-a{stroke-dasharray:1;stroke-dashoffset:1;animation:splashDraw .8s cubic-bezier(.65,0,.2,1) .35s forwards}
+.logoSplash .sp-orbit{stroke-dasharray:1;stroke-dashoffset:1;animation:splashDraw .8s cubic-bezier(.65,0,.2,1) .85s forwards}
+.logoSplash .sp-glow{opacity:0;animation:splashGlow 1.2s ease-out .5s forwards}
+.logoSplash .sp-drone{offset-path:path("M 106 62 A 44 14 -14 1 1 22 86 A 44 14 -14 1 1 106 62");offset-rotate:0deg;offset-distance:0%;opacity:0;animation:splashOrbit 1.1s cubic-bezier(.45,0,.2,1) 1.0s forwards}
+@keyframes splashAura{to{opacity:1}}
+@keyframes splashTile{from{opacity:0;transform:scale(.7) rotate(-6deg)}to{opacity:1;transform:none}}
+@keyframes splashDraw{to{stroke-dashoffset:0}}
+@keyframes splashGlow{0%{opacity:0}40%{opacity:1}100%{opacity:.3}}
+@keyframes splashOrbit{0%{offset-distance:0%;opacity:0}12%{opacity:1}100%{offset-distance:100%;opacity:1}}
+@keyframes splashLetter{to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes splashFly{0%{transform:none;opacity:1}85%{opacity:1}100%{transform:translate(var(--fx,0),var(--fy,-40vh)) scale(var(--fs,.2));opacity:0}}
+.splashWord{animation:splashWordOut .45s ease 1.95s forwards}
+@keyframes splashWordOut{to{opacity:0}}
+@keyframes splashOut{to{opacity:0;visibility:hidden}}
+@media (prefers-reduced-motion:reduce){.logoSplash{display:none}}
+
+/* Entrance and transitions for panels, hero and navigation */
+@keyframes hxRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes hxPop{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes hxFade{from{opacity:0}to{opacity:1}}
+.hxHeroText>*{animation:hxRise .8s var(--hx-ease) both}
+.hxHeroText>:nth-child(1){animation-delay:.05s}.hxHeroText>:nth-child(2){animation-delay:.14s}.hxHeroText>:nth-child(3){animation-delay:.22s}.hxHeroText>:nth-child(4){animation-delay:.3s}
+.hxShotHero{animation:hxRise 1.1s var(--hx-ease) .38s both}
+.resultCard,.mapPanel,.emptyCheck{animation:hxPop .38s var(--hx-ease) both}
+.flightPlanner.liquid{animation:hxPop .32s var(--hx-ease) both}
+.modalShade{animation:hxFade .22s ease both}
+.modalShade .settings{animation:hxPop .32s var(--hx-ease) both}
+.consent{animation:hxRise .5s var(--hx-ease) .6s both}
+.dock button{transition:color .2s var(--hx-ease),transform .2s var(--hx-ease)}
+.dock button:active{transform:scale(.94)}
+.timeline button,.bestWindows button,.savedMain{transition:transform .2s var(--hx-ease),background-color .2s var(--hx-ease),border-color .2s var(--hx-ease)}
+.timeline button:hover,.bestWindows button:hover{transform:translateY(-2px)}
+.scoreRing{transition:--score .6s var(--hx-ease)}
+.savePulse{animation:hxSavePulse .5s var(--hx-ease)}
+@keyframes hxSavePulse{0%{transform:scale(1)}40%{transform:scale(1.18)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){
+ .hxHeroText>*,.hxShotHero,.resultCard,.mapPanel,.emptyCheck,.flightPlanner.liquid,.modalShade,.modalShade .settings,.consent,.savePulse{animation:none}
+}
+.cardActions button.isSaved{color:var(--hx-accent,#0a84ff)}
+
+/* Map surfaces: opaque graphite instead of tinted glass over satellite imagery */
+.mapPage .resultCard,.mapPage .flightPlanner,.mapPage .mapWeatherControl,.mapPage .emptyCheck,.mapPage .mapHint,.mapPage .overlayProgress,.mapPage .reopenResult{background:rgba(22,23,27,.9);-webkit-backdrop-filter:saturate(160%) blur(24px);backdrop-filter:saturate(160%) blur(24px);border:1px solid rgba(255,255,255,.1);box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.mapPage .resultCard .cardActions{position:sticky;bottom:0;background:linear-gradient(to top,rgba(22,23,27,1) 70%,rgba(22,23,27,0));padding-top:14px}
+
+/* Consent and install prompts: fixed to the viewport corner, never in the flow */
+.consent.liquid,.iosInstall.liquid{position:fixed;left:18px;right:auto;bottom:96px;width:min(340px,calc(100vw - 36px));z-index:60}
+@media (max-width:680px){.consent.liquid,.iosInstall.liquid{left:10px;right:10px;width:auto;bottom:calc(84px + env(safe-area-inset-bottom))}}
+.mapPage .emptyCheck,.mapPage .plannerLauncher{color:var(--hx-ink)}
+.mapPage .plannerLauncher{background:rgba(22,23,27,.9);border:1px solid rgba(255,255,255,.12)}
+.page{padding-bottom:140px}
+
+/* Search */
+.searchClear{display:grid;place-items:center;width:28px;height:28px;border-radius:999px;background:rgba(255,255,255,.1);color:var(--hx-muted);flex:none;transition:background-color .2s var(--hx-ease),color .2s var(--hx-ease)}
+.searchClear:hover{background:rgba(255,255,255,.18);color:var(--hx-ink)}
+.searchSuggestions{background:rgba(24,24,28,.96)!important;border:1px solid var(--hx-line)!important;border-radius:18px!important;box-shadow:0 24px 60px rgba(0,0,0,.55)!important;overflow:hidden;animation:hxPop .18s var(--hx-ease) both}
+.searchSuggestions button{transition:background-color .15s var(--hx-ease)}
+.searchSuggestions button.active,.searchSuggestions button:hover{background:rgba(108,180,255,.14)!important}
+.searchSuggestions button svg{color:var(--hx-accent)}
+.searchSubmit .searchSubmitIcon,.searchSubmit svg{color:#000;stroke:#000}
+.mapPage .resultCard,.mapPage .flightPlanner,.mapPage .mapWeatherControl,.mapPage .emptyCheck,.mapPage .reopenResult,.mapPage .plannerLauncher,.consent.liquid,.iosInstall.liquid,.mapPage .mapHint{background:rgba(22,23,27,.92)!important}
+.consent.liquid,.iosInstall.liquid{border-color:rgba(255,255,255,.12)!important}
+
+/* Easter eggs: a patrol drone, night vision, toast */
+.miniDrone{position:fixed;left:0;top:0;z-index:40;width:56px;height:36px;padding:0;background:none;border:0;cursor:pointer;animation:mdPatrol 46s ease-in-out infinite alternate;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5));-webkit-tap-highlight-color:transparent}
+.miniDroneBob{display:block;width:100%;height:100%;animation:mdBob 2.6s ease-in-out infinite}
+.miniDroneSvg{display:block;width:100%;height:100%;overflow:visible}
+.mdRotor{fill:#e8f1ff;fill-opacity:.55;transform-box:fill-box;transform-origin:center;animation:mdBuzz .12s linear infinite}
+.mdRotor.r2{animation-delay:-.06s}
+.mdLed{animation:mdBlink 1.4s steps(1) infinite}
+.miniDrone.swarm{width:30px;height:20px;pointer-events:none;animation:mdPatrol 22s ease-in-out infinite alternate;animation-delay:calc(var(--i) * -3.3s);opacity:.9}
+@keyframes mdPatrol{
+ 0%{transform:translate(8vw,22vh) rotate(-4deg)}
+ 18%{transform:translate(38vw,12vh) rotate(5deg)}
+ 36%{transform:translate(72vw,30vh) rotate(-3deg)}
+ 54%{transform:translate(86vw,58vh) rotate(6deg)}
+ 72%{transform:translate(52vw,70vh) rotate(-5deg)}
+ 100%{transform:translate(14vw,52vh) rotate(3deg)}
+}
+@keyframes mdBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes mdBuzz{from{transform:scaleX(1)}50%{transform:scaleX(.55)}to{transform:scaleX(1)}}
+@keyframes mdBlink{0%{opacity:1}50%{opacity:.15}}
+@keyframes mdFlip{0%{transform:rotate(0)}60%{transform:rotate(380deg) scale(1.25)}100%{transform:rotate(360deg) scale(1)}}
+.eggToast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%);z-index:90;padding:10px 18px;border-radius:999px;background:rgba(28,29,34,.94);border:1px solid var(--hx-line);color:var(--hx-ink);font-size:14px;box-shadow:0 14px 40px rgba(0,0,0,.5);animation:hxPop .25s var(--hx-ease) both;white-space:nowrap;max-width:calc(100vw - 32px);overflow:hidden;text-overflow:ellipsis}
+.nightVision .app{filter:hue-rotate(150deg) saturate(.9) brightness(.92)}
+.nightVision .app:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:150;background:repeating-linear-gradient(0deg,rgba(255,200,80,.035) 0 2px,transparent 2px 4px)}
+@media (prefers-reduced-motion:reduce){.miniDrone{animation:none;transform:translate(86vw,70vh)}.miniDroneBob,.mdRotor,.mdLed,.miniDrone.swarm{animation:none}}
+@media (max-width:680px){.miniDrone{width:44px;height:28px}.eggToast{bottom:calc(92px + env(safe-area-inset-bottom))}}
+
+/* Small map controls: solid graphite so they stay readable over any imagery */
+.mapPage .compactSearchTrigger.liquid,.mapPage .mapDirectoryTrigger.liquid,.app header>button,.app header .settingsButton{background:rgba(22,23,27,.92)!important;border:1px solid rgba(255,255,255,.12)!important}
+.maplibregl-ctrl-group{background:rgba(22,23,27,.92)!important;border:1px solid rgba(255,255,255,.12);border-radius:14px!important;overflow:hidden}
+.maplibregl-ctrl-group button{background:transparent!important}
+.maplibregl-ctrl-group button+button{border-top:1px solid rgba(255,255,255,.1)!important}
+.maplibregl-ctrl-group .maplibregl-ctrl-icon{filter:invert(1) brightness(1.4)}
+.mapStyleControl{background:rgba(22,23,27,.92)!important;border:1px solid rgba(255,255,255,.12)!important}
+.mapStyleControl button:not(.active){background:transparent!important;color:var(--hx-ink)}
+.maplibregl-ctrl-group button{width:44px!important;height:44px!important;display:grid;place-items:center}
+.maplibregl-ctrl-group .maplibregl-ctrl-icon{width:22px!important;height:22px!important;background-size:22px 22px;background-position:center;background-repeat:no-repeat}
+.maplibregl-ctrl-group .maplibregl-ctrl-icon{min-width:22px!important;max-width:none!important;flex:none!important;display:block!important}
+
+/* Credits */
+.hxCredits{margin:8px 0 56px;border-top:1px solid var(--hx-line);padding-top:20px;color:var(--hx-muted);font-size:14px}
+.hxCredits summary{cursor:pointer;color:var(--hx-ink);font-size:15px;width:max-content;transition:color .2s var(--hx-ease)}
+.hxCredits summary:hover{color:var(--hx-accent)}
+.hxCredits ul{list-style:none;margin:18px 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px}
+.hxCredits li{display:grid;gap:2px;padding:12px 14px;border:1px solid var(--hx-line);border-radius:14px;background:rgba(255,255,255,.03)}
+.hxCredits li a{color:var(--hx-ink);font-weight:600;text-decoration:none}
+.hxCredits li a:hover{color:var(--hx-accent)}
+.hxCredits li small{color:var(--hx-muted);font-size:12px}
+.hxCredits p{max-width:60ch;line-height:1.5}

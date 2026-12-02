@@ -1,8 +1,8 @@
 /* Phone layouts: keep full functionality while giving the map its own compact controls. */
 .cinematicHero .heroPhoto { background-image: var(--aeris-image-forest) !important; }
 .homeFinalCta .finalCtaPhoto { background-image: var(--aeris-image-coast) !important; }
-.weatherPage::before { background-image: linear-gradient(180deg, #06100db8, #06100df1 60%, #06100d), var(--aeris-image-weather) !important; }
-.aiPage::before { background-image: linear-gradient(90deg, #06100df4 0 48%, #06100dc7), linear-gradient(#7aff3318 1px, transparent 1px), linear-gradient(90deg, #7aff3318 1px, transparent 1px), var(--aeris-image-forest) !important; }
+.weatherPage::before { background-image: linear-gradient(180deg, #090a0cb8, #090a0cf1 60%, #090a0c), var(--aeris-image-weather) !important; }
+.aiPage::before { background-image: linear-gradient(90deg, #090a0cf4 0 48%, #090a0cc7), linear-gradient(#147ff918 1px, transparent 1px), linear-gradient(90deg, #147ff918 1px, transparent 1px), var(--aeris-image-forest) !important; }
 .mapPage .maplibregl-ctrl-top-right .mobileNavControlLabel { display: none; }
 
 @media (max-width: 680px) {
@@ -59,11 +59,11 @@
   .mapPage .mapSearch .compactSearchPopover .searchWrap { width: 100%; box-sizing: border-box; }
   .mapPage .searchSuggestions, .mapPage .searchSuggesting { position: fixed; top: 184px; left: 10px; right: 10px; }
   .mapPage .mapStyleControl { top: 76px; left: auto; right: 52px; width: 44px; min-width: 44px; height: auto; box-sizing: border-box; display: grid; grid-template-columns: 44px; align-items: end; gap: 6px; padding: 0; overflow: visible; border: 0; border-radius: 0; background: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
-  .mapPage .mapStyleControl button { width: 44px; min-width: 44px; max-width: 176px; min-height: 42px; flex: 0 0 auto; padding: 0 12px; display: flex; align-items: center; justify-content: flex-start; gap: 0; justify-self: end; overflow: hidden; white-space: nowrap; border: 1px solid rgb(230 255 240 / 22%); border-radius: 15px; background: rgb(8 24 20 / 91%); box-shadow: 0 8px 22px rgb(0 0 0 / 28%); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); transition: width 420ms cubic-bezier(.2,.82,.22,1), background-color 220ms ease, border-color 220ms ease, transform 420ms cubic-bezier(.2,.82,.22,1), box-shadow 220ms ease; will-change: width; }
-  .mapPage .mapStyleControl button.active:not(.zones):not(.weather) { background: #c2ead4; color: #10241b; border-color: rgb(230 255 240 / 72%); }
+  .mapPage .mapStyleControl button { width: 44px; min-width: 44px; max-width: 176px; min-height: 42px; flex: 0 0 auto; padding: 0 12px; display: flex; align-items: center; justify-content: flex-start; gap: 0; overflow: hidden; white-space: nowrap; border: 1px solid rgb(116,179,251/ 22%); border-radius: 15px; background: rgb(13,14,17/ 91%); box-shadow: 0 8px 22px rgb(0 0 0 / 28%); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); transition: width 420ms cubic-bezier(.2,.82,.22,1), background-color 220ms ease, border-color 220ms ease, transform 420ms cubic-bezier(.2,.82,.22,1), box-shadow 220ms ease; will-change: width; }
+  .mapPage .mapStyleControl button.active:not(.zones):not(.weather) { background: #97b5d9; color: #16181b; border-color: rgb(116,179,251/ 72%); }
   .mapPage .mapStyleControl button svg { width: 17px; height: 17px; flex: 0 0 17px; }
   .mapPage .mapStyleControl button span { display: block !important; max-width: 0; margin-left: 0; overflow: hidden; opacity: 0; font-size: 11px; font-weight: 700; transition: max-width 300ms ease, opacity 180ms ease, margin-left 300ms ease; }
-  .mapPage .mapStyleControl button.revealed { width: max-content; max-width: min(232px, calc(100vw - 110px)); transform: translateX(-1px) scale(1.025); box-shadow: 0 12px 28px rgb(0 0 0 / 38%), 0 0 22px rgb(185 232 207 / 15%); }
+  .mapPage .mapStyleControl button.revealed { justify-self: end; width: max-content; max-width: min(232px, calc(100vw - 110px)); transform: translateX(-1px) scale(1.025); box-shadow: 0 12px 28px rgb(0 0 0 / 38%), 0 0 22px rgb(149,181,218/ 15%); }
   .mapPage .mapStyleControl button.revealed span { max-width: min(180px, calc(100vw - 164px)); margin-left: 9px; opacity: 1; }
   .mapPage .mapStyleControl button.gsapOpening,
   .mapPage .mapStyleControl button.gsapOpening span { transition: none !important; }
@@ -71,11 +71,11 @@
   .mapPage .mapDirectoryTrigger span { display: none; }
   .mapPage .maplibregl-ctrl-top-right { top: 270px !important; right: 10px !important; z-index: 7; display: flex !important; flex-direction: column; align-items: flex-end; gap: 5px; }
   .mapPage .maplibregl-ctrl-top-right > .maplibregl-ctrl-group { display: flex; flex-direction: column; align-items: stretch; gap: 4px; width: max-content; margin: 0 !important; overflow: visible; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
-  .mapPage .maplibregl-ctrl-top-right .maplibregl-ctrl-group button { position: relative; display: flex; align-items: center; justify-content: flex-start; gap: 8px; width: 44px; min-width: 44px; max-width: min(232px, calc(100vw - 24px)); height: 42px; min-height: 42px; margin: 0; padding: 0 12px; overflow: hidden; border: 1px solid rgb(225 251 237 / 42%); border-radius: 14px; background-color: rgb(193 230 208 / 94%) !important; background-position: 12px center !important; box-shadow: 0 8px 22px rgb(0 0 0 / 32%); color: #10241b; -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); transition: width 420ms cubic-bezier(.2,.82,.22,1), background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease; }
-  .mapPage .maplibregl-ctrl-top-right .maplibregl-ctrl-group button:hover { background-color: rgb(211 242 224 / 98%) !important; }
-  .mapPage .maplibregl-ctrl-top-right .maplibregl-ctrl-group button.mobileControlRevealed { width: max-content; border-color: rgb(203 240 218 / 58%); }
+  .mapPage .maplibregl-ctrl-top-right .maplibregl-ctrl-group button { position: relative; display: flex; align-items: center; justify-content: flex-start; gap: 8px; width: 44px; min-width: 44px; max-width: min(232px, calc(100vw - 24px)); height: 42px; min-height: 42px; margin: 0; padding: 0 12px; overflow: hidden; border: 1px solid rgb(132,180,235/ 42%); border-radius: 14px; background-color: rgb(205,209,218/ 94%) !important; background-position: 12px center !important; box-shadow: 0 8px 22px rgb(0 0 0 / 32%); color: #16181b; -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); transition: width 420ms cubic-bezier(.2,.82,.22,1), background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease; }
+  .mapPage .maplibregl-ctrl-top-right .maplibregl-ctrl-group button:hover { background-color: rgb(147,181,220/ 98%) !important; }
+  .mapPage .maplibregl-ctrl-top-right .maplibregl-ctrl-group button.mobileControlRevealed { width: max-content; border-color: rgb(146,181,221/ 58%); }
   .mapPage .maplibregl-ctrl-top-right .maplibregl-ctrl-group button.mobileControlOpening { transition: none !important; }
-  .mapPage .maplibregl-ctrl-top-right .mobileNavControlLabel { display: block; flex: 0 1 auto; max-width: 0; margin-left: 22px; overflow: hidden; opacity: 0; color: #10241b; font: 650 10px/1.15 Manrope, Arial, sans-serif; white-space: nowrap; transition: max-width 300ms ease, opacity 180ms ease; }
+  .mapPage .maplibregl-ctrl-top-right .mobileNavControlLabel { display: block; flex: 0 1 auto; max-width: 0; margin-left: 22px; overflow: hidden; opacity: 0; color: #16181b; font: 650 10px/1.15 Manrope, Arial, sans-serif; white-space: nowrap; transition: max-width 300ms ease, opacity 180ms ease; }
   .mapPage .maplibregl-ctrl-top-right .mobileControlRevealed .mobileNavControlLabel { max-width: 180px; opacity: 1; }
   .mapPage .maplibregl-ctrl-bottom-left { bottom: 92px; left: 8px; }
   .mapPage .maplibregl-ctrl-attrib { max-width: min(74vw, 280px); font-size: 8px; }
@@ -102,19 +102,19 @@
   .mapPage:has(.resultCard.mobileExpanded) .mapWeatherStatus,
   .mapPage:has(.resultCard.mobileExpanded) .emptyCheck { display: none !important; }
   .mapPage:has(.resultCard.mobileExpanded) .resultCard .resultCardHeader { top: -10px; }
-  .mapPage:has(.resultCard.mobileExpanded) .resultCard .resultClose { min-width: 40px; min-height: 40px; border: 1px solid rgb(233 255 243 / 20%); border-radius: 13px; background: rgb(226 255 239 / 9%); }
-  .mapPage .resultCardHeader { position: sticky; z-index: 4; top: -10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: -10px -13px 8px; padding: 6px 10px 6px 13px; border-bottom: 1px solid rgb(233 255 243 / 11%); background: rgb(15 34 28 / 94%); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); }
-  .mapPage .resultCard .sheetHandle { width: auto; min-height: 34px; flex: 1; margin: 0; padding: 0 4px; display: flex; align-items: center; justify-content: flex-start; gap: 7px; border: 0; background: transparent; color: #c9ded2; font-size: 10px; font-weight: 650; cursor: pointer; text-align: left; }
-  .mapPage .resultCard .sheetHandle span { width: 24px; height: 3px; border-radius: 99px; background: #d8efe1a0; }
+  .mapPage:has(.resultCard.mobileExpanded) .resultCard .resultClose { min-width: 40px; min-height: 40px; border: 1px solid rgb(116,179,251/ 20%); border-radius: 13px; background: rgb(116,179,251/ 9%); }
+  .mapPage .resultCardHeader { position: sticky; z-index: 4; top: -10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: -10px -13px 8px; padding: 6px 10px 6px 13px; border-bottom: 1px solid rgb(116,179,251/ 11%); background: rgb(21,22,26/ 94%); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); }
+  .mapPage .resultCard .sheetHandle { width: auto; min-height: 34px; flex: 1; margin: 0; padding: 0 4px; display: flex; align-items: center; justify-content: flex-start; gap: 7px; border: 0; background: transparent; color: #cdd1da; font-size: 10px; font-weight: 650; cursor: pointer; text-align: left; }
+  .mapPage .resultCard .sheetHandle span { width: 24px; height: 3px; border-radius: 99px; background: #e0e2e7a0; }
   .mapPage .resultCard.mobileExpanded .sheetHandle svg { transform: rotate(180deg); }
   .mapPage .resultCard .resultClose { position: static; flex: 0 0 36px; width: 36px; height: 36px; margin: 0; padding: 0; display: grid; place-items: center; }
   .mapPage .resultCard .resultClose svg { width: 17px; height: 17px; }
   .mapPage .resultCard:not(.mobileExpanded) .resultCardHeader { position: static; width: max-content; max-width: 100%; margin: 0 auto; padding: 0; border: 0; background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
-  .mapPage .resultCard:not(.mobileExpanded) .sheetHandle { min-height: 44px; max-width: calc(100vw - 24px); padding: 0 15px; justify-content: center; border: 1px solid rgb(226 255 239 / 28%); border-radius: 999px; background: linear-gradient(135deg, rgb(23 49 39 / 96%), rgb(7 22 18 / 96%)); box-shadow: 0 10px 28px rgb(0 0 0 / 42%), inset 0 1px rgb(255 255 255 / 12%); color: #dff4e7; }
+  .mapPage .resultCard:not(.mobileExpanded) .sheetHandle { min-height: 44px; max-width: calc(100vw - 24px); padding: 0 15px; justify-content: center; border: 1px solid rgb(116,179,251/ 28%); border-radius: 999px; background: linear-gradient(135deg, rgb(31,33,37/ 96%), rgb(12,13,15/ 96%)); box-shadow: 0 10px 28px rgb(0 0 0 / 42%), inset 0 1px rgb(255 255 255 / 12%); color: #96b5d9; }
   .mapPage .resultCard:not(.mobileExpanded) .sheetHandle span,
   .mapPage .resultCard:not(.mobileExpanded) .resultClose { display: none; }
   .mapPage .resultCard:not(.mobileExpanded) > :not(.resultCardHeader) { display: none; }
-  .mapPage .resultCard .cardActions { position: static !important; float: none; background: transparent; border-top: 1px solid rgb(233 255 243 / 12%); }
+  .mapPage .resultCard .cardActions { position: static !important; float: none; background: transparent; border-top: 1px solid rgb(116,179,251/ 12%); }
   .mapPage .resultCard .eyebrow { font-size: 8px; }
   .mapPage .resultCard h2 { max-width: calc(100% - 28px); font-size: 16px; line-height: 1.2; }
   .mapPage .resultCard .status { max-width: 100%; font-size: 9px; line-height: 1.3; }
@@ -124,7 +124,7 @@
   .mapPage .resultCard .cardActions button, .mapPage .resultCard .cardActions a { min-height: 38px; display: inline-flex; align-items: center; }
   .mapPage .emptyCheck { bottom: calc(170px + env(safe-area-inset-bottom)); padding: 15px; }
   .mapPage .mapDirectoryTrigger ~ .airspaceDirectory { position: fixed; left: 8px; right: 8px; bottom: calc(76px + env(safe-area-inset-bottom)); width: auto; max-height: min(72dvh, 620px); overflow-y: auto; z-index: 45; }
-  .mapPage .reopenResult { left: 50%; right: auto; bottom: calc(166px + env(safe-area-inset-bottom)); width: max-content; max-width: calc(100vw - 24px); min-height: 44px; padding-inline: 15px; transform: translateX(-50%); border: 1px solid rgb(226 255 239 / 28%); border-radius: 999px; background: linear-gradient(135deg, rgb(23 49 39 / 96%), rgb(7 22 18 / 96%)); box-shadow: 0 10px 28px rgb(0 0 0 / 42%), inset 0 1px rgb(255 255 255 / 12%); color: #dff4e7; z-index: 35; }
+  .mapPage .reopenResult { left: 50%; right: auto; bottom: calc(166px + env(safe-area-inset-bottom)); width: max-content; max-width: calc(100vw - 24px); min-height: 44px; padding-inline: 15px; transform: translateX(-50%); border: 1px solid rgb(116,179,251/ 28%); border-radius: 999px; background: linear-gradient(135deg, rgb(31,33,37/ 96%), rgb(12,13,15/ 96%)); box-shadow: 0 10px 28px rgb(0 0 0 / 42%), inset 0 1px rgb(255 255 255 / 12%); color: #96b5d9; z-index: 35; }
   .mapPage .plannerLauncher { position: absolute; top: 174px !important; left: 10px; right: auto !important; bottom: auto !important; min-height: 42px; padding: 0 12px; font-size: 11px; z-index: 22; }
   .mapPage:has(.resultCard.mobileExpanded) .plannerLauncher,
   .mapPage:has(.resultCard.mobileExpanded) .mapWeatherStatus { display: none; }

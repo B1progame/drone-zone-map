@@ -1,26 +1,8 @@
-const PORTUGAL_INDEX='https://dnt.anac.pt/json/?';
-let portugalUrl:Promise<string>|undefined;
-
-function portugalVersionScore(href:string){
- const match=decodeURIComponent(href).match(/UASZoneVersion\D*(\d{2})(\d{2})(\d{4})(\d{2})(\d{2})(\d{2})/i);
- if(!match)return 0;
- const [,day,month,year,hour,minute,second]=match;
- return Number(`${year}${month}${day}${hour}${minute}${second}`);
-}
-
+// ANAC publishes its ED-269 file at https://dnt.anac.pt/index.php?action=download-json-ed269 without CORS headers,
+// so browsers cannot read it directly. Aeris ships a dated snapshot (ANAC version 28 Sep 2026) and the file name
+// is versioned: refresh public/data/zones/PT.ed269.json from that URL to update.
 export function latestPortugalEd269Url(){
- if(!portugalUrl)portugalUrl=fetch(PORTUGAL_INDEX).then(async response=>{
-  if(!response.ok)throw new Error(`Portugal ED-269 directory failed (${response.status})`);
-  const html=await response.text(),document=new DOMParser().parseFromString(html,'text/html');
-  const links=[...document.querySelectorAll('a[href]')]
-   .map(link=>link.getAttribute('href')??'')
-   .filter(href=>/UASZoneVersion.*\.json$/i.test(decodeURIComponent(href)))
-   .sort((left,right)=>portugalVersionScore(left)-portugalVersionScore(right));
-  const href=links.at(-1);
-  if(!href)throw new Error('Portugal ED-269 directory contained no zone file');
-  return new URL(href,PORTUGAL_INDEX).href;
- }).catch(error=>{portugalUrl=undefined;throw error});
- return portugalUrl;
+ return Promise.resolve(`${import.meta.env.BASE_URL}data/zones/PT.ed269.json`);
 }
 
 function circleGeometry(center:number[],radiusMetres:number,segments=96){

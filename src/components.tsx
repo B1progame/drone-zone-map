@@ -1,14 +1,15 @@
+import { homeCopy } from './uiCopy';
 import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Bot, ChevronDown, CloudSun, Heart, Home, Layers3, LocateFixed, Map, MapPin, Search, Settings, Share, ShieldAlert, Sparkles, X } from 'lucide-react';
 import type { Page, Location, Weather, ZoneInfo } from './types';
 import { sources, sourceFor, type Source } from './data/sources';
-import { formatForecastTime, searchLocation, searchLocationSuggestions, type LocationSuggestion } from './services';
+import { formatForecastTime, recentPlaces, rememberPlace, searchLocation, searchLocationSuggestions, type LocationSuggestion } from './services';
 import { t } from './languages';
 import { zoneDisclaimer, zoneText, zoneWeatherDetailCopy, zoneWeatherMetrics, zoneWeatherQuality } from './zoneTranslations';
 import { countryRuleSet } from './countryRules';
 import {ZoneImportPanel} from './ZoneImportPanel';
 
-export function Logo({compact=false}:{compact?:boolean}) { return <div className="brand logoGlass" aria-label="Aeris Airspace"><img src={`${import.meta.env.BASE_URL}aeris-logo.svg`} alt=""/>{!compact&&<span><b>AERIS</b><small>DRONE AIRSPACE</small></span>}</div> }
+export function Logo({compact=false}:{compact?:boolean}) { return <div className="brand" aria-label="Aeris"><img src={`${import.meta.env.BASE_URL}aeris-logo.svg`} alt="" width="28" height="28"/>{!compact&&<b>Aeris</b>}</div> }
 
 export const Disclaimer=({language='en'}:{language?:string})=> <div className="disclaimer"><ShieldAlert size={15}/><span>{zoneDisclaimer(language)}</span></div>;
 const pageMeta: {id:Page; icon:typeof Home}[]=[{id:'home',icon:Home},{id:'map',icon:Map},{id:'weather',icon:CloudSun},{id:'ai',icon:Bot},{id:'saved',icon:Heart}];
@@ -70,13 +71,13 @@ export function SearchBox({onLocation,hero=false,language='en',compact=false}:{o
     },220);
     return()=>{window.clearTimeout(timer);controller.abort()};
   },[value,language]);
-  const chooseSuggestion=(location:LocationSuggestion)=>{chosenValueRef.current=location.name;setValue(location.name);setSuggestions([]);setSuggestionsOpen(false);setError('');onLocation(location);closeSearch()};
+  const chooseSuggestion=(location:LocationSuggestion)=>{rememberPlace(location);chosenValueRef.current=location.name;setValue(location.name);setSuggestions([]);setSuggestionsOpen(false);setError('');onLocation(location);closeSearch()};
   const submit=async()=>{
     if(!value.trim())return inputRef.current?.focus();
     setBusy(true);setError('');
     try{
       const location=await searchLocation(value,language);
-      if(location){onLocation(location);setSuggestionsOpen(false);closeSearch()}
+      if(location){rememberPlace({...location,primary:location.name,secondary:''});onLocation(location);setSuggestionsOpen(false);closeSearch()}
       else setError(t(language,'noPlace'));
     }catch{setError(t(language,'searchError'))}
     finally{setBusy(false)}
@@ -84,7 +85,7 @@ export function SearchBox({onLocation,hero=false,language='en',compact=false}:{o
   const locate=()=>navigator.geolocation?.getCurrentPosition(position=>{onLocation({lat:position.coords.latitude,lng:position.coords.longitude,name:'My location'});closeSearch()},()=>setError('Location permission was not granted.'),{enableHighAccuracy:true,timeout:10000});
   const search=<div className={`searchWrap${hero?' heroSearch':''}${suggestionsOpen?' suggestionsOpen':''}`}>
     <Search size={19}/>
-    <input ref={inputRef} value={value} onChange={e=>{chosenValueRef.current='';setValue(e.target.value);setError('');setSuggestionsOpen(true)}} onFocus={()=>suggestions.length&&setSuggestionsOpen(true)} onBlur={()=>window.setTimeout(()=>setSuggestionsOpen(false),100)} onKeyDown={e=>{
+    <input ref={inputRef} value={value} onChange={e=>{chosenValueRef.current='';setValue(e.target.value);setError('');setSuggestionsOpen(true)}} onFocus={()=>{if(!value.trim()){const recent=recentPlaces();if(recent.length){setSuggestions(recent);setActiveSuggestion(0);setSuggestionsOpen(true)}}else if(suggestions.length)setSuggestionsOpen(true)}} onBlur={()=>window.setTimeout(()=>setSuggestionsOpen(false),100)} onKeyDown={e=>{
       if(e.key==='ArrowDown'&&suggestionsOpen){e.preventDefault();setActiveSuggestion(index=>Math.min(suggestions.length-1,index+1))}
       else if(e.key==='ArrowUp'&&suggestionsOpen){e.preventDefault();setActiveSuggestion(index=>Math.max(0,index-1))}
       else if(e.key==='Enter'){e.preventDefault();if(suggestionsOpen&&suggestions[activeSuggestion])chooseSuggestion(suggestions[activeSuggestion]);else void submit()}
@@ -103,7 +104,7 @@ export function SearchBox({onLocation,hero=false,language='en',compact=false}:{o
     <div className="compactSearchPopover">{search}</div>
   </div>;
 }
-export function ResultCard({location,weather,weatherError='',zoneInfo,onSave,onClose,language='en'}:{location:Location;weather?:Weather;weatherError?:string;zoneInfo?:ZoneInfo;onSave:()=>void;onClose:()=>void;language?:string}) {
+export function ResultCard({location,weather,weatherError='',zoneInfo,onSave,isSaved=false,onClose,language='en'}:{isSaved?:boolean;location:Location;weather?:Weather;weatherError?:string;zoneInfo?:ZoneInfo;onSave:()=>void;onClose:()=>void;language?:string}) {
  const [mobileExpanded,setMobileExpanded]=useState(false);
  useEffect(()=>setMobileExpanded(false),[location.lat,location.lng]);
  const loaded=zoneInfo?.status==='loaded';
@@ -150,12 +151,11 @@ export function ResultCard({location,weather,weatherError='',zoneInfo,onSave,onC
    <p className="countryRulesCaveat">{countryRules.caveat}</p>
    <div className="countryRulesLinks">{countryRules.links.map(link=><a key={link.url} href={link.url} target="_blank" rel="noreferrer">{link.label} ↗</a>)}</div>
   </section>}
-  <div className="cardActions"><button onClick={onSave}><Heart size={16}/> {zoneText(language,'save')}</button>{zoneInfo?.sourceUrl&&zoneInfo.sourceUrl!=='#'&&<a href={zoneInfo.sourceUrl} target="_blank" rel="noreferrer">{t(language,'official')} ↗</a>}</div><Disclaimer language={language}/>
+  <div className="cardActions"><button onClick={onSave} aria-pressed={isSaved} className={isSaved?'isSaved savePulse':''} key={String(isSaved)}><Heart size={16} fill={isSaved?'currentColor':'none'}/> {isSaved?homeCopy(language).saved:zoneText(language,'save')}</button>{zoneInfo?.sourceUrl&&zoneInfo.sourceUrl!=='#'&&<a href={zoneInfo.sourceUrl} target="_blank" rel="noreferrer">{t(language,'official')} ↗</a>}</div><Disclaimer language={language}/>
  </aside>;
 }
 
 export function SourcePanel(){const [registry,setRegistry]=useState<Source[]>(sources),[query,setQuery]=useState(''),[expanded,setExpanded]=useState(false);useEffect(()=>{fetch(`${import.meta.env.BASE_URL}data/sources/countries.json`).then(r=>r.ok?r.json():[]).then((rows:unknown[])=>setRegistry(rows.map((row:any)=>({code:row.countryCode,country:row.countryName,name:row.sourceName,status:String(row.status).replaceAll('_',' '),url:row.officialMapUrl,detail:row.warnings?.[0]})))).catch(()=>{})},[]);const shown=useMemo(()=>registry.filter(s=>(s.country+s.name).toLowerCase().includes(query.toLowerCase())),[registry,query]);const visible=expanded?shown:shown.slice(0,6);return <section className="sources liquid"><div className="sourceHead"><div><div className="eyebrow">OFFICIAL DIRECTORY · {registry.length} COUNTRIES</div><h2>Know what is actually loaded.</h2></div><Layers3/></div><ZoneImportPanel/><div className="sourceSearch"><Search size={16}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Find a country or authority"/></div><div className="sourceGrid">{visible.map(s=><article key={s.code}><div className="countryCode">{s.code}</div><div><b>{s.country}</b><span className="sourceStatus">{s.status}</span><p>{s.name}</p><a href={s.url} target="_blank" rel="noreferrer">Open official source ↗</a></div></article>)}</div>{shown.length>6&&<button className="wideButton" onClick={()=>setExpanded(!expanded)}>{expanded?'Show fewer sources':`Explore all ${shown.length} sources`}</button>}</section>}
-export function Preferences({close}:{close:()=>void}){const [open,setOpen]=useState(true);useEffect(()=>{if(localStorage.getItem('dzm-consent'))setOpen(false)},[]); if(!open)return null;const dismiss=()=>{localStorage.setItem('dzm-consent','yes');setOpen(false);close()};return <div className="consent liquid"><button className="icon" onClick={dismiss} aria-label="Close privacy notice"><X size={16}/></button><Sparkles size={20}/><b>Private by default.</b><p>Preferences and saved places stay on this device. No tracking cookies.</p><button onClick={dismiss}>Continue</button></div>}
 export function IosInstallPrompt(){
  const [open,setOpen]=useState(false);
  useEffect(()=>{

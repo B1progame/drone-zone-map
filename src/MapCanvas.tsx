@@ -11,6 +11,8 @@ import { latestPortugalEd269Url, normalizeEd269 } from './data/ed269';
 import { canadaAirportAdvisoryRing } from './data/canada';
 import { getBestOfflinePack, getOfflineMapTile, getOfflinePackageData, getOfflinePacks, getOfflineWorldPack, isOfflineTestMode, setOfflineTestMode, type OfflineBasemapType, type OfflinePack } from './offline';
 import { enrichZoneSemantics, filterUkDroneRelevant, type ZoneSemantic } from './zoneSemantics';
+import { mapCopy, screenCopy, weatherModeCopy } from './screenCopy';
+import { t } from './languages';
 
 type BaseMap = 'satellite' | 'streets';
 type WeatherLayer='weather'|'wind'|'temperature';
@@ -83,7 +85,7 @@ const ENAIRE_ALTITUDE_FILL=[55,125,255,55];
 const ENAIRE_ALTITUDE_OUTLINE=[85,165,255,235];
 const ENAIRE_NATURE_FILL=[38,210,105,90];
 const ENAIRE_NATURE_OUTLINE=[90,255,145,240];
-const FAA_UAS='https://services6.arcgis.com/ssFJjBXIUyZDrSYZ/arcgis/rest/services/FAA_UAS_FacilityMap_Data_V5/FeatureServer/0';
+const FAA_UAS='https://services6.arcgis.com/ssFJjBXIUyZDrSYZ/arcgis/rest/services/FAA_UAS_FacilityMap_Data/FeatureServer/0';
 const FAA_CLASS_AIRSPACE='https://services6.arcgis.com/ssFJjBXIUyZDrSYZ/arcgis/rest/services/Class_Airspace/FeatureServer/0';
 const FAA_SPECIAL_USE_AIRSPACE='https://services6.arcgis.com/ssFJjBXIUyZDrSYZ/arcgis/rest/services/Special_Use_Airspace/FeatureServer/0';
 const US_AIRSPACE_COVERAGE:[number,number,number,number][]=[[-125,24,-66,50],[-180,51,-129,72],[-161,18,-154,23],[-68,17,-64,19],[144,13,147,22],[-172,-15,-167,-10],[-178,28,-176,29],[166,19,168,20],[-162,5,-161,6]];
@@ -96,6 +98,7 @@ const DENMARK_NATURE='https://trafikstyrelsen.maps.arcgis.com/sharing/rest/conte
 const SWEDEN_POLYGON_SOURCES = ['mais-TIZ','mais-RSTA','mais-DNGA','mais-CTR','mais-ATZ','dynais-NOTAM','DAIM_TOPO-SUP','DAIM_TOPO-RWY5K','DAIM_TOPO-HKP1K'] as const;
 const SWEDEN_SOURCE_IDS=[...SWEDEN_POLYGON_SOURCES,'mais-ARP'] as const;
 const NATIONAL_GEOZONE_SOURCES=[
+ {id:'bermuda',file:'BM.geojson',bounds:[-64.9,32.15,-64.65,32.45],minzoom:6,attribution:'<a href="https://www.gov.bm/theofficialgazette/notices/gn0387/2019" target="_blank">BCAA restricted flying area · Government of Bermuda Gazette</a>'},
  {id:'netherlands',file:'NL.geojson',bounds:[3.2,50.7,7.25,53.7],minzoom:5,attribution:'<a href="https://www.rijksoverheid.nl/vraag-en-antwoord/drone/waar-mag-ik-vliegen-met-een-drone" target="_blank">UAS zones © Ministerie van Infrastructuur en Waterstaat</a>'},
  {id:'finland',file:'FI.geojson',bounds:[19,59.5,31.6,70.2],minzoom:4,attribution:'<a href="https://www.traficom.fi/en/news/spatial-dataset-material/use-and-licences-data" target="_blank">Source: Traficom · modified · CC BY 4.0</a>'},
  {id:'estonia',url:'https://utm.eans.ee/avm/utm/uas.geojson',bounds:[21.5,57.3,28.3,60.1],minzoom:5,attribution:'<a href="https://transpordiamet.ee/en/aviation-and-aviation-safety/flying-drones-estonia/geographical-zones" target="_blank">Live UAS zones © Transport Administration / EANS</a>'},
@@ -277,7 +280,7 @@ function loadVisibleVectorSources(map:MapLibreMap,hooks?:OverlayHooks){
 function weatherData(location?:Location,weather?:Weather,hourIndex=0,visible=true){
  const hour=weather?.hourly[hourIndex];
  if(!location||!weather||!visible)return {type:'FeatureCollection' as const,features:[]};
- const score=hour?.score??weather.score,color=score>=70?'#78f5a4':score>=45?'#ffd463':'#ff6b6b';
+ const score=hour?.score??weather.score,color=score>=70?'#539bee':score>=45?'#ffd463':'#ff6b6b';
  return {type:'FeatureCollection' as const,features:[{type:'Feature' as const,properties:{color,score},geometry:{type:'Point' as const,coordinates:[location.lng,location.lat]}}]};
 }
 
@@ -483,30 +486,30 @@ function loadWeatherGrid(map:MapLibreMap,hourIndex:number,visible:boolean,detail
  }).catch(error=>{if(keys.get('weather-grid')===key&&!(error instanceof Error&&error.message.includes('superseded'))&&Date.now()>=weatherGridRetryAfter)console.warn(error)}).finally(()=>hooks?.finish(key));
 }
 
-const geozoneColor=['match',['get','restriction'],'PROHIBITED','#ff405d','REQ_AUTHORISATION','#ff9e43','REQ_AUTHORIZATION','#ff9e43','CONDITIONAL','#ffd45d','NO_RESTRICTION','#56d78d','#7fb4ff'] as any;
+const geozoneColor=['match',['get','restriction'],'PROHIBITED','#ff405d','REQ_AUTHORISATION','#ff9e43','REQ_AUTHORIZATION','#ff9e43','CONDITIONAL','#ffd45d','NO_RESTRICTION','#3d80cc','#7fb4ff'] as any;
 const geozoneOpacity=['match',['get','restriction'],'NO_RESTRICTION',.075,'CONDITIONAL',.16,.24] as any;
-const semanticFillColor=(fallback:any)=>['match',['get','_aerisSemantic'],'altitude','#4387f5','nature','#26c96f',fallback] as any;
-const semanticLineColor=(fallback:any)=>['match',['get','_aerisSemantic'],'altitude','#3f91ff','nature','#72efaa',fallback] as any;
+const semanticFillColor=(fallback:any)=>['match',['get','_aerisSemantic'],'altitude','#4387f5','nature','#2565ad',fallback] as any;
+const semanticLineColor=(fallback:any)=>['match',['get','_aerisSemantic'],'altitude','#3f91ff','nature','#5096e7',fallback] as any;
 const terrainDemSource=()=>({type:'raster-dem' as const,url:'https://tiles.mapterhorn.com/tilejson.json',tileSize:512,attribution:'<a href="https://tiles.mapterhorn.com/" target="_blank">Elevation © Mapterhorn</a>'});
 const buildingSource=()=>({type:'vector' as const,url:'https://tiles.openfreemap.org/planet',attribution:'<a href="https://openfreemap.org/" target="_blank">Buildings © OpenStreetMap · OpenMapTiles · OpenFreeMap</a>'});
-const terrainHillshadeLayer=()=>({id:'terrain-hillshade',type:'hillshade' as const,source:'terrain-dem',layout:{visibility:'visible' as const},paint:{'hillshade-shadow-color':'#15241e','hillshade-highlight-color':'#d7edce','hillshade-accent-color':'#6c806f','hillshade-exaggeration':.35}});
-const buildingLayer=()=>({id:'3d-buildings',type:'fill-extrusion' as const,source:'openfreemap-buildings','source-layer':'building',minzoom:14.5,filter:['!=',['get','hide_3d'],true] as any,layout:{visibility:'visible' as const},paint:{'fill-extrusion-color':['interpolate',['linear'],['coalesce',['get','render_height'],6],0,'#cfd8d2',20,'#e2d9ca',80,'#c6d4d2',200,'#a8c6c2'] as any,'fill-extrusion-height':['interpolate',['linear'],['zoom'],14.5,0,15.2,['coalesce',['get','render_height'],6]] as any,'fill-extrusion-base':['interpolate',['linear'],['zoom'],14.5,0,15.2,['coalesce',['get','render_min_height'],0]] as any,'fill-extrusion-opacity':.82,'fill-extrusion-vertical-gradient':true}});
+const terrainHillshadeLayer=()=>({id:'terrain-hillshade',type:'hillshade' as const,source:'terrain-dem',layout:{visibility:'visible' as const},paint:{'hillshade-shadow-color':'#191a1d','hillshade-highlight-color':'#98b6d7','hillshade-accent-color':'#6e6f72','hillshade-exaggeration':.35}});
+const buildingLayer=()=>({id:'3d-buildings',type:'fill-extrusion' as const,source:'openfreemap-buildings','source-layer':'building',minzoom:14.5,filter:['!=',['get','hide_3d'],true] as any,layout:{visibility:'visible' as const},paint:{'fill-extrusion-color':['interpolate',['linear'],['coalesce',['get','render_height'],6],0,'#cdd1da',20,'#e2d9ca',80,'#c6cbd4',200,'#adb4c1'] as any,'fill-extrusion-height':['interpolate',['linear'],['zoom'],14.5,0,15.2,['coalesce',['get','render_height'],6]] as any,'fill-extrusion-base':['interpolate',['linear'],['zoom'],14.5,0,15.2,['coalesce',['get','render_min_height'],0]] as any,'fill-extrusion-opacity':.82,'fill-extrusion-vertical-gradient':true}});
 const offlineBasemapSource=(tiles=['aeris-offline://none/none/{z}/{x}/{y}'],maxzoom=12)=>({type:'vector' as const,tiles,minzoom:0,maxzoom,attribution:'<a href="https://openfreemap.org" target="_blank">OpenFreeMap</a> · <a href="https://www.openmaptiles.org/" target="_blank">© OpenMapTiles</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank">© OpenStreetMap contributors</a>'});
 const offlineSatelliteSource=(tiles=['aeris-offline-raster://none/none/{z}/{x}/{y}'],maxzoom=13)=>({type:'raster' as const,tiles,tileSize:256,minzoom:0,maxzoom,attribution:'<a href="https://s2maps.eu/" target="_blank">Sentinel-2 cloudless</a> by <a href="https://eox.at/" target="_blank">EOX</a> · modified Copernicus Sentinel data 2016/2017 · CC BY 4.0'});
 const offlineBasemapLayers=(visibility:'visible'|'none'='none'):any[]=>[
-  {id:'offline-map-background',type:'background',layout:{visibility},paint:{'background-color':'#07130f'}},
-  {id:'offline-map-landcover',type:'fill',source:'offline-basemap','source-layer':'landcover',layout:{visibility},paint:{'fill-color':['match',['get','class'],'wood','#183d2b','grass','#244834','farmland','#343f2a','ice','#a7c8c3','sand','#655c3a','#173326'],'fill-opacity':.9}},
-  {id:'offline-map-landuse',type:'fill',source:'offline-basemap','source-layer':'landuse',layout:{visibility},paint:{'fill-color':['match',['get','class'],'residential','#22332d','industrial','#313432','cemetery','#23402f','hospital','#293b35','school','#2d4037','#1d3029'],'fill-opacity':.82}},
-  {id:'offline-map-park',type:'fill',source:'offline-basemap','source-layer':'park',layout:{visibility},paint:{'fill-color':'#245336','fill-opacity':.72}},
+  {id:'offline-map-background',type:'background',layout:{visibility},paint:{'background-color':'#0b0c0e'}},
+  {id:'offline-map-landcover',type:'fill',source:'offline-basemap','source-layer':'landcover',layout:{visibility},paint:{'fill-color':['match',['get','class'],'wood','#24262d','grass','#2f3138','farmland','#2f3134','ice','#adb4c2','sand','#655c3a','#202126'],'fill-opacity':.9}},
+  {id:'offline-map-landuse',type:'fill',source:'offline-basemap','source-layer':'landuse',layout:{visibility},paint:{'fill-color':['match',['get','class'],'residential','#26272a','industrial','#313432','cemetery','#2c2d32','hospital','#2d2e32','school','#323336','#222327'],'fill-opacity':.82}},
+  {id:'offline-map-park',type:'fill',source:'offline-basemap','source-layer':'park',layout:{visibility},paint:{'fill-color':'#33363e','fill-opacity':.72}},
   {id:'offline-map-water',type:'fill',source:'offline-basemap','source-layer':'water',layout:{visibility},paint:{'fill-color':'#17495a'}},
   {id:'offline-map-waterway',type:'line',source:'offline-basemap','source-layer':'waterway',layout:{visibility},paint:{'line-color':'#26718a','line-width':['interpolate',['linear'],['zoom'],5,.5,12,2]}},
   {id:'offline-map-building',type:'fill',source:'offline-basemap','source-layer':'building',minzoom:12,layout:{visibility},paint:{'fill-color':'#647068','fill-opacity':.62,'fill-outline-color':'#89958d'}},
-  {id:'offline-map-road-casing',type:'line',source:'offline-basemap','source-layer':'transportation',minzoom:4,layout:{visibility,'line-cap':'round','line-join':'round'},paint:{'line-color':'#101b18','line-width':['interpolate',['linear'],['zoom'],4,1.2,8,2.5,12,7]}},
+  {id:'offline-map-road-casing',type:'line',source:'offline-basemap','source-layer':'transportation',minzoom:4,layout:{visibility,'line-cap':'round','line-join':'round'},paint:{'line-color':'#131416','line-width':['interpolate',['linear'],['zoom'],4,1.2,8,2.5,12,7]}},
   {id:'offline-map-roads',type:'line',source:'offline-basemap','source-layer':'transportation',minzoom:4,layout:{visibility,'line-cap':'round','line-join':'round'},paint:{'line-color':['match',['get','class'],'motorway','#d9b75e','trunk','#c9a955','primary','#b4a36b','secondary','#89968a','rail','#788b84','#687a73'],'line-width':['interpolate',['linear'],['zoom'],4,.5,8,1.2,12,4.5]}},
-  {id:'offline-map-boundary',type:'line',source:'offline-basemap','source-layer':'boundary',layout:{visibility},paint:{'line-color':'#7d9b8d','line-width':['interpolate',['linear'],['zoom'],3,.5,10,1.4],'line-dasharray':[3,2],'line-opacity':.65}}
+  {id:'offline-map-boundary',type:'line',source:'offline-basemap','source-layer':'boundary',layout:{visibility},paint:{'line-color':'#818389','line-width':['interpolate',['linear'],['zoom'],3,.5,10,1.4],'line-dasharray':[3,2],'line-opacity':.65}}
 ];
 const offlineSatelliteLayers=(visibility:'visible'|'none'='none'):any[]=>[
-  {id:'offline-map-background',type:'background',layout:{visibility},paint:{'background-color':'#07130f'}},
+  {id:'offline-map-background',type:'background',layout:{visibility},paint:{'background-color':'#0b0c0e'}},
   {id:'offline-map-satellite',type:'raster',source:'offline-basemap',layout:{visibility},paint:{'raster-opacity':1,'raster-fade-duration':0}}
 ];
 const OFFLINE_BASEMAP_LAYER_IDS=[...new Set([...offlineBasemapLayers(),...offlineSatelliteLayers()].map(layer=>layer.id))];
@@ -518,12 +521,12 @@ function mapStyle(baseMap: BaseMap, zonesVisible: boolean): StyleSpecification {
   const nationalGeozoneLayers=NATIONAL_GEOZONE_SOURCES.flatMap(source=>{
     const filter=source.id==='estonia'?{filter:['!=',['get','identifier'],'EERZout'] as FilterSpecification}:{};
     const fillColor=source.id==='estonia'
-      ? ['match',['get','restriction'],'PROHIBITED','#ff6670','REQ_AUTHORISATION','#f4dc4b','REQ_AUTHORIZATION','#f4dc4b','NO_RESTRICTION','#60c878','#9db7d8']
+      ? ['match',['get','restriction'],'PROHIBITED','#ff6670','REQ_AUTHORISATION','#f4dc4b','REQ_AUTHORIZATION','#f4dc4b','NO_RESTRICTION','#497ebc','#9db7d8']
       : source.id==='portugal'
         ? ['match',['get','restriction'],'PROHIBITED','#ff2a35','#ffeb19']
       : geozoneColor;
     const lineColor=source.id==='estonia'
-      ? ['match',['get','restriction'],'PROHIBITED','#ff2f3f','REQ_AUTHORISATION','#235bd6','REQ_AUTHORIZATION','#235bd6','NO_RESTRICTION','#2c9d52','#5479a8']
+      ? ['match',['get','restriction'],'PROHIBITED','#ff2f3f','REQ_AUTHORISATION','#235bd6','REQ_AUTHORIZATION','#235bd6','NO_RESTRICTION','#545a6b','#5479a8']
       : source.id==='portugal'
         ? ['match',['get','restriction'],'PROHIBITED','#ff1f2d','#fff000']
       : geozoneColor;
@@ -543,7 +546,7 @@ function mapStyle(baseMap: BaseMap, zonesVisible: boolean): StyleSpecification {
   return {
     version: 8,
     projection:{type:'globe'},
-    sky:{'atmosphere-blend':['interpolate',['linear'],['zoom'],0,1,5,.9,7,0] as any},
+    sky:{'sky-color':'#0a1330','horizon-color':'#4f8cff','fog-color':'#12172a','sky-horizon-blend':.55,'horizon-fog-blend':.6,'fog-ground-blend':.4,'atmosphere-blend':['interpolate',['linear'],['zoom'],0,1,5,.9,7,0] as any},
     sources: {
       basemap: {
         type: 'raster',
@@ -553,7 +556,7 @@ function mapStyle(baseMap: BaseMap, zonesVisible: boolean): StyleSpecification {
         tileSize: 256,
         maxzoom: satellite ? 19 : 19,
         attribution: satellite
-          ? 'Tiles © Esri — Source: Esri, Maxar, Earthstar Geographics, and the GIS User Community'
+          ? 'Tiles © Esri, Source: Esri, Maxar, Earthstar Geographics, and the GIS User Community'
           : '© OpenStreetMap contributors'
       },
       'terrain-dem':terrainDemSource(),
@@ -609,11 +612,11 @@ function mapStyle(baseMap: BaseMap, zonesVisible: boolean): StyleSpecification {
       {...terrainHillshadeLayer(),layout:{visibility:'none'}},
       {...buildingLayer(),layout:{visibility:'none'}},
       ...offlineBasemapLayers(),
-      {id:'offline-package-fill',type:'fill',source:'offline-package',filter:['match',['geometry-type'],['Polygon','MultiPolygon'],true,false] as any,paint:{'fill-color':semanticFillColor(['match',['get','_aerisOfflineCategory'],'restricted','#ff405d','airports','#ffb34d','controlled','#d678ff','nature','#5bdc86','warnings','#ffe067','basic','#8db8b0','#6fcfff']),'fill-opacity':.27}},
-      {id:'offline-package-line',type:'line',source:'offline-package',paint:{'line-color':semanticLineColor(['match',['get','_aerisOfflineCategory'],'restricted','#ff7182','airports','#ffd078','controlled','#e5a2ff','nature','#80efa4','warnings','#ffea94','basic','#b1cbc5','#9ee3ff']),'line-width':['interpolate',['linear'],['zoom'],4,.7,12,2.2] as any,'line-opacity':.96}},
-      {id:'offline-package-points',type:'circle',source:'offline-package',filter:['==',['geometry-type'],'Point'],paint:{'circle-radius':['interpolate',['linear'],['zoom'],5,2.5,12,6] as any,'circle-color':semanticFillColor(['match',['get','_aerisOfflineCategory'],'restricted','#ff405d','airports','#ffb34d','controlled','#d678ff','nature','#5bdc86','warnings','#ffe067','basic','#8db8b0','#6fcfff']),'circle-stroke-color':'#06100d','circle-stroke-width':1.2}},
-      {id:'offline-coverage-fill',type:'fill',source:'offline-coverage',layout:{visibility:'none'},paint:{'fill-color':'#b7ff9c','fill-opacity':.025}},
-      {id:'offline-coverage-line',type:'line',source:'offline-coverage',layout:{visibility:'none'},paint:{'line-color':'#b7ff9c','line-width':['interpolate',['linear'],['zoom'],2,1,12,2.5] as any,'line-dasharray':[3,2],'line-opacity':.95}},
+      {id:'offline-package-fill',type:'fill',source:'offline-package',filter:['match',['geometry-type'],['Polygon','MultiPolygon'],true,false] as any,paint:{'fill-color':semanticFillColor(['match',['get','_aerisOfflineCategory'],'restricted','#ff405d','airports','#ffb34d','controlled','#d678ff','nature','#4084d2','warnings','#ffe067','basic','#9597a0','#6fcfff']),'fill-opacity':.27}},
+      {id:'offline-package-line',type:'line',source:'offline-package',paint:{'line-color':semanticLineColor(['match',['get','_aerisOfflineCategory'],'restricted','#ff7182','airports','#ffd078','controlled','#e5a2ff','nature','#5d9de6','warnings','#ffea94','basic','#b5bbc7','#9ee3ff']),'line-width':['interpolate',['linear'],['zoom'],4,.7,12,2.2] as any,'line-opacity':.96}},
+      {id:'offline-package-points',type:'circle',source:'offline-package',filter:['==',['geometry-type'],'Point'],paint:{'circle-radius':['interpolate',['linear'],['zoom'],5,2.5,12,6] as any,'circle-color':semanticFillColor(['match',['get','_aerisOfflineCategory'],'restricted','#ff405d','airports','#ffb34d','controlled','#d678ff','nature','#4084d2','warnings','#ffe067','basic','#9597a0','#6fcfff']),'circle-stroke-color':'#090a0c','circle-stroke-width':1.2}},
+      {id:'offline-coverage-fill',type:'fill',source:'offline-coverage',layout:{visibility:'none'},paint:{'fill-color':'#6eb0fb','fill-opacity':.025}},
+      {id:'offline-coverage-line',type:'line',source:'offline-coverage',layout:{visibility:'none'},paint:{'line-color':'#6eb0fb','line-width':['interpolate',['linear'],['zoom'],2,1,12,2.5] as any,'line-dasharray':[3,2],'line-opacity':.95}},
       {id:'local-import-fill',type:'fill',source:'local-import',layout:{visibility:zonesVisible?'visible':'none'},paint:{'fill-color':geozoneColor,'fill-opacity':.25}},
       {id:'local-import-line',type:'line',source:'local-import',layout:{visibility:zonesVisible?'visible':'none'},paint:{'line-color':geozoneColor,'line-width':2}},
       { id: 'dipul-zones', type: 'raster', source: 'dipul', layout: { visibility: zonesVisible ? 'visible' : 'none' }, paint: { 'raster-opacity': 0.78, 'raster-fade-duration': 150 } },
@@ -643,41 +646,41 @@ function mapStyle(baseMap: BaseMap, zonesVisible: boolean): StyleSpecification {
       }},
       {id:'swiss-zones',type:'fill',source:'switzerland',minzoom:5,layout:{visibility:zonesVisible?'visible':'none'},paint:{'fill-color':semanticFillColor(['coalesce',['get','fill'],'#b11313']),'fill-opacity':['interpolate',['linear'],['zoom'],5,.2,10,.34,15,.42]}},
       {id:'swiss-lines',type:'line',source:'switzerland',minzoom:5,layout:{visibility:zonesVisible?'visible':'none'},paint:{'line-color':semanticLineColor(['coalesce',['get','stroke'],['get','fill'],'#ff6b6b']),'line-width':['interpolate',['linear'],['zoom'],5,.7,12,2.1],'line-opacity':.92}},
-      {id:'us-class-airspace-fill',type:'fill',source:'us-class-airspace',minzoom:4.5,layout:{visibility:zonesVisible?'visible':'none'},paint:{'fill-color':['match',['get','CLASS'],'B','#845dff','C','#4e8fff','D','#31bde0','E','#58d1a5','#8e9fac'],'fill-opacity':['interpolate',['linear'],['zoom'],4.5,.035,8,.08,12,.12]}},
-      {id:'us-class-airspace-line',type:'line',source:'us-class-airspace',minzoom:4.5,layout:{visibility:zonesVisible?'visible':'none'},paint:{'line-color':['match',['get','CLASS'],'B','#b7a1ff','C','#83b5ff','D','#83e6ff','E','#a0f0ce','#b9c6d2'],'line-width':['interpolate',['linear'],['zoom'],4.5,.65,11,1.8],'line-opacity':.88}},
+      {id:'us-class-airspace-fill',type:'fill',source:'us-class-airspace',minzoom:4.5,layout:{visibility:zonesVisible?'visible':'none'},paint:{'fill-color':['match',['get','CLASS'],'B','#845dff','C','#4e8fff','D','#31bde0','E','#407ec6','#8e9fac'],'fill-opacity':['interpolate',['linear'],['zoom'],4.5,.035,8,.08,12,.12]}},
+      {id:'us-class-airspace-line',type:'line',source:'us-class-airspace',minzoom:4.5,layout:{visibility:zonesVisible?'visible':'none'},paint:{'line-color':['match',['get','CLASS'],'B','#b7a1ff','C','#83b5ff','D','#83e6ff','E','#79ace7','#b9c6d2'],'line-width':['interpolate',['linear'],['zoom'],4.5,.65,11,1.8],'line-opacity':.88}},
       {id:'us-special-use-fill',type:'fill',source:'us-special-use',minzoom:5.5,layout:{visibility:zonesVisible?'visible':'none'},paint:{'fill-color':'#ef5260','fill-opacity':['interpolate',['linear'],['zoom'],5.5,.08,9,.17,13,.24]}},
       {id:'us-special-use-line',type:'line',source:'us-special-use',minzoom:5.5,layout:{visibility:zonesVisible?'visible':'none'},paint:{'line-color':'#ff7880','line-width':['interpolate',['linear'],['zoom'],5.5,.8,12,2],'line-opacity':.94}},
       {id:'us-facility-fill',type:'fill',source:'us-facility',minzoom:7,layout:{visibility:zonesVisible?'visible':'none'},paint:{'fill-color':['step',['to-number',['get','CEILING']], '#ff4056',1,'#ff7c4d',100,'#ffb44e',300,'#ffe069'],'fill-opacity':.2}},
       {id:'us-facility-line',type:'line',source:'us-facility',minzoom:7,layout:{visibility:zonesVisible?'visible':'none'},paint:{'line-color':['step',['to-number',['get','CEILING']], '#ff4056',1,'#ff7c4d',100,'#ffb44e',300,'#ffe069'],'line-width':['interpolate',['linear'],['zoom'],7,.45,13,1.5],'line-opacity':.9}},
-      {id:'canada-national-parks',type:'fill',source:'canada-national-parks',minzoom:3,layout:{visibility:zonesVisible?'visible':'none'},paint:{'fill-color':'#26c96f','fill-opacity':['interpolate',['linear'],['zoom'],3,.13,7,.2,12,.28]}},
-      {id:'canada-national-park-lines',type:'line',source:'canada-national-parks',minzoom:3,layout:{visibility:zonesVisible?'visible':'none'},paint:{'line-color':'#72efaa','line-width':['interpolate',['linear'],['zoom'],3,.65,12,2.1],'line-opacity':.94}},
+      {id:'canada-national-parks',type:'fill',source:'canada-national-parks',minzoom:3,layout:{visibility:zonesVisible?'visible':'none'},paint:{'fill-color':'#2565ad','fill-opacity':['interpolate',['linear'],['zoom'],3,.13,7,.2,12,.28]}},
+      {id:'canada-national-park-lines',type:'line',source:'canada-national-parks',minzoom:3,layout:{visibility:zonesVisible?'visible':'none'},paint:{'line-color':'#5096e7','line-width':['interpolate',['linear'],['zoom'],3,.65,12,2.1],'line-opacity':.94}},
       {id:'canada-airport-rings',type:'fill',source:'canada-airports',minzoom:6,filter:['==',['geometry-type'],'Polygon'],layout:{visibility:zonesVisible?'visible':'none'},paint:{'fill-color':'#ffb548','fill-opacity':['interpolate',['linear'],['zoom'],6,.075,9,.14,12,.2]}},
       {id:'canada-airport-lines',type:'line',source:'canada-airports',minzoom:6,filter:['==',['geometry-type'],'Polygon'],layout:{visibility:zonesVisible?'visible':'none'},paint:{'line-color':'#ffd37c','line-width':['interpolate',['linear'],['zoom'],6,.5,12,1.5],'line-opacity':.82}},
       {id:'canada-airports',type:'circle',source:'canada-airports',minzoom:4,filter:['==',['geometry-type'],'Point'],layout:{visibility:zonesVisible?'visible':'none'},paint:{'circle-radius':['interpolate',['linear'],['zoom'],4,2.5,11,7],'circle-color':'#f7f4e8','circle-stroke-color':'#ffb548','circle-stroke-width':2}},
       { id:'luxembourg-zones', type:'fill', source:'luxembourg', layout:{visibility:zonesVisible?'visible':'none'}, paint:{'fill-color':semanticFillColor(['match',['get','restriction'],'PROHIBITED','#ff4d57','REQ_AUTHORIZATION','#ff9e43','#ffd75e']),'fill-opacity':.42,'fill-outline-color':'#fff2d0'} },
-      { id:'ireland-zones',type:'fill',source:'ireland',minzoom:5,layout:{visibility:zonesVisible?'visible':'none'},paint:{'fill-color':semanticFillColor(['match',['get','type'],'PROHIBITED','#ff455d','REQ_AUTHORIZATION','#ffb84d','CONDITIONAL','#55dff0','NO_RESTRICTION','#61df91','#9bc4ff']),'fill-opacity':['match',['get','type'],'NO_RESTRICTION',.1,.24]}},
-      { id:'ireland-lines',type:'line',source:'ireland',minzoom:5,layout:{visibility:zonesVisible?'visible':'none'},paint:{'line-color':semanticLineColor(['match',['get','type'],'PROHIBITED','#ff6a7c','REQ_AUTHORIZATION','#ffd16a','CONDITIONAL','#76e7f3','NO_RESTRICTION','#79eea4','#a7caff']),'line-width':['interpolate',['linear'],['zoom'],5,.7,12,2.2],'line-opacity':.9}},
+      { id:'ireland-zones',type:'fill',source:'ireland',minzoom:5,layout:{visibility:zonesVisible?'visible':'none'},paint:{'fill-color':semanticFillColor(['match',['get','type'],'PROHIBITED','#ff455d','REQ_AUTHORIZATION','#ffb84d','CONDITIONAL','#3689e8','NO_RESTRICTION','#4588d5','#9bc4ff']),'fill-opacity':['match',['get','type'],'NO_RESTRICTION',.1,.24]}},
+      { id:'ireland-lines',type:'line',source:'ireland',minzoom:5,layout:{visibility:zonesVisible?'visible':'none'},paint:{'line-color':semanticLineColor(['match',['get','type'],'PROHIBITED','#ff6a7c','REQ_AUTHORIZATION','#ffd16a','CONDITIONAL','#529aeb','NO_RESTRICTION','#5799e5','#a7caff']),'line-width':['interpolate',['linear'],['zoom'],5,.7,12,2.2],'line-opacity':.9}},
       {id:'denmark-zones',type:'fill',source:'denmark',minzoom:5,layout:{visibility:zonesVisible?'visible':'none'},paint:{'fill-color':semanticFillColor(['match',['to-string',['get','Farve']],'1','#ff455d','4','#4f8cff','5','#ff9d43','#ffd15c']),'fill-opacity':.24}},
       {id:'denmark-lines',type:'line',source:'denmark',minzoom:5,layout:{visibility:zonesVisible?'visible':'none'},paint:{'line-color':semanticLineColor(['match',['to-string',['get','Farve']],'1','#ff7182','4','#73a5ff','5','#ffb56f','#ffe08a']),'line-width':['interpolate',['linear'],['zoom'],5,.7,12,2.2],'line-opacity':.92}},
-      {id:'denmark-nature',type:'fill',source:'denmark-nature',minzoom:7,filter:['==',['get','Aktiv'],'JA'],layout:{visibility:zonesVisible?'visible':'none'},paint:{'fill-color':'#50d982','fill-opacity':.13}},
-      {id:'denmark-nature-lines',type:'line',source:'denmark-nature',minzoom:7,filter:['==',['get','Aktiv'],'JA'],layout:{visibility:zonesVisible?'visible':'none'},paint:{'line-color':'#78efa0','line-width':1.1,'line-opacity':.85}},
+      {id:'denmark-nature',type:'fill',source:'denmark-nature',minzoom:7,filter:['==',['get','Aktiv'],'JA'],layout:{visibility:zonesVisible?'visible':'none'},paint:{'fill-color':'#377ecf','fill-opacity':.13}},
+      {id:'denmark-nature-lines',type:'line',source:'denmark-nature',minzoom:7,filter:['==',['get','Aktiv'],'JA'],layout:{visibility:zonesVisible?'visible':'none'},paint:{'line-color':'#5599e7','line-width':1.1,'line-opacity':.85}},
       ...nationalGeozoneLayers,
       ...swedenLayers,
       {id:'sweden-airports',type:'circle',source:'sweden-mais-ARP',minzoom:8,layout:{visibility:zonesVisible?'visible':'none'},paint:{'circle-radius':['interpolate',['linear'],['zoom'],8,2.5,11,6],'circle-color':'#ffdc69','circle-stroke-color':'#2b2110','circle-stroke-width':1}},
-      {id:'weather-clouds',type:'heatmap',source:'weather-grid',filter:['==',['get','kind'],'cell'],paint:{'heatmap-weight':['*',['/', ['get','clouds'],100],['coalesce',['get','opacity'],1]] as any,'heatmap-intensity':['interpolate',['linear'],['zoom'],0,.4,8,.65,14,.9] as any,'heatmap-radius':['interpolate',['linear'],['zoom'],0,48,6,72,12,104] as any,'heatmap-opacity':.25,'heatmap-color':['interpolate',['linear'],['heatmap-density'],0,'rgba(255,255,255,0)',.18,'rgba(218,233,238,.1)',.45,'rgba(230,241,244,.25)',.75,'rgba(255,255,255,.43)',1,'rgba(255,255,255,.58)'] as any}},
-      {id:'weather-rain',type:'heatmap',source:'weather-grid',filter:['==',['get','kind'],'cell'],paint:{'heatmap-weight':['*',['get','rainIntensity'],['coalesce',['get','opacity'],1]] as any,'heatmap-intensity':['interpolate',['linear'],['zoom'],0,.62,10,.95] as any,'heatmap-radius':['interpolate',['linear'],['zoom'],0,16,7,40,13,68] as any,'heatmap-opacity':.6,'heatmap-color':['interpolate',['linear'],['heatmap-density'],0,'rgba(35,169,255,0)',.06,'rgba(42,145,255,.16)',.18,'rgba(40,197,255,.48)',.38,'rgba(39,225,181,.68)',.58,'rgba(255,222,82,.8)',.78,'rgba(255,132,58,.9)',1,'rgba(226,57,82,.97)'] as any}},
-      {id:'weather-isobars-halo',type:'line',source:'weather-grid',filter:['==',['get','kind'],'isobar'],layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#071727','line-width':3,'line-opacity':['*',.72,['coalesce',['get','opacity'],1]] as any}},
-      {id:'weather-isobars',type:'line',source:'weather-grid',filter:['==',['get','kind'],'isobar'],layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':['interpolate',['linear'],['get','pressure'],980,'#f15c70',1000,'#ff9a88',1012,'#d7e2e8',1024,'#77c8ed',1040,'#478cff'] as any,'line-width':1.2,'line-opacity':['*',.9,['coalesce',['get','opacity'],1]] as any}},
-      {id:'weather-pressure-labels',type:'symbol',source:'weather-grid',filter:['==',['get','kind'],'pressure-label'],layout:{'text-field':['concat',['get','label'],' ',['to-string',['get','pressure']]] as any,'text-font':['Open Sans Semibold','Arial Unicode MS Regular'],'text-size':10,'text-allow-overlap':true,'text-ignore-placement':true},paint:{'text-color':['match',['get','label'],'H','#75c8ff','#ff6d75'] as any,'text-halo-color':'#06121d','text-halo-width':1.5,'text-opacity':['coalesce',['get','opacity'],1] as any}},
-      {id:'weather-temperature',type:'heatmap',source:'weather-grid',filter:['==',['get','kind'],'cell'],layout:{visibility:'none'},paint:{'heatmap-weight':['*',['interpolate',['linear'],['get','temperature'],-20,0,0,.2,15,.55,30,.9,40,1],['coalesce',['get','opacity'],1]] as any,'heatmap-intensity':['interpolate',['linear'],['zoom'],0,.5,8,1,14,1.3] as any,'heatmap-radius':['interpolate',['linear'],['zoom'],0,38,8,58,14,78] as any,'heatmap-opacity':.72,'heatmap-color':['interpolate',['linear'],['heatmap-density'],0,'rgba(55,145,255,0)',.18,'rgba(72,167,255,.3)',.4,'rgba(54,218,211,.52)',.62,'rgba(255,226,88,.72)',.82,'rgba(255,133,66,.86)',1,'rgba(229,60,79,.94)'] as any}},
+      {id:'weather-clouds',type:'heatmap',source:'weather-grid',filter:['==',['get','kind'],'cell'],paint:{'heatmap-weight':['*',['/', ['get','clouds'],100],['coalesce',['get','opacity'],1]] as any,'heatmap-intensity':['interpolate',['linear'],['zoom'],0,.4,8,.65,14,.9] as any,'heatmap-radius':['interpolate',['linear'],['zoom'],0,48,6,72,12,104] as any,'heatmap-opacity':.32,'heatmap-color':['interpolate',['linear'],['heatmap-density'],0,'rgba(255,255,255,0)',.18,'rgba(200,215,240,.1)',.45,'rgba(230,241,244,.25)',.75,'rgba(255,255,255,.43)',1,'rgba(255,255,255,.58)'] as any}},
+      {id:'weather-rain',type:'heatmap',source:'weather-grid',filter:['==',['get','kind'],'cell'],paint:{'heatmap-weight':['*',['get','rainIntensity'],['coalesce',['get','opacity'],1]] as any,'heatmap-intensity':['interpolate',['linear'],['zoom'],0,.62,10,.95] as any,'heatmap-radius':['interpolate',['linear'],['zoom'],0,16,7,40,13,68] as any,'heatmap-opacity':.6,'heatmap-color':['interpolate',['linear'],['heatmap-density'],0,'rgba(35,169,255,0)',.06,'rgba(42,145,255,.16)',.18,'rgba(40,197,255,.48)',.38,'rgba(33,111,200,.68)',.58,'rgba(255,222,82,.8)',.78,'rgba(255,132,58,.9)',1,'rgba(226,57,82,.97)'] as any}},
+      {id:'weather-isobars-halo',type:'line',source:'weather-grid',filter:['==',['get','kind'],'isobar'],layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#05080f','line-width':2.4,'line-opacity':['*',.45,['coalesce',['get','opacity'],1]] as any}},
+      {id:'weather-isobars',type:'line',source:'weather-grid',filter:['==',['get','kind'],'isobar'],layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':['interpolate',['linear'],['get','pressure'],980,'#ff7a8a',1000,'#c9d6ff',1012,'#e8eefc',1024,'#8ec5ff',1040,'#5a9bff'] as any,'line-width':.9,'line-opacity':['*',.5,['coalesce',['get','opacity'],1]] as any}},
+      {id:'weather-pressure-labels',type:'symbol',source:'weather-grid',filter:['==',['get','kind'],'pressure-label'],layout:{'text-field':['concat',['get','label'],' ',['to-string',['get','pressure']]] as any,'text-font':['Open Sans Semibold','Arial Unicode MS Regular'],'text-size':10,'text-allow-overlap':true,'text-ignore-placement':true},paint:{'text-color':['match',['get','label'],'H','#75c8ff','#ff6d75'] as any,'text-halo-color':'#05080f','text-halo-width':1.5,'text-opacity':['coalesce',['get','opacity'],1] as any}},
+      {id:'weather-temperature',type:'heatmap',source:'weather-grid',filter:['==',['get','kind'],'cell'],layout:{visibility:'none'},paint:{'heatmap-weight':['*',['interpolate',['linear'],['get','temperature'],-20,0,0,.2,15,.55,30,.9,40,1],['coalesce',['get','opacity'],1]] as any,'heatmap-intensity':['interpolate',['linear'],['zoom'],0,.5,8,1,14,1.3] as any,'heatmap-radius':['interpolate',['linear'],['zoom'],0,38,8,58,14,78] as any,'heatmap-opacity':.72,'heatmap-color':['interpolate',['linear'],['heatmap-density'],0,'rgba(55,145,255,0)',.18,'rgba(72,167,255,.3)',.4,'rgba(41,114,198,.52)',.62,'rgba(255,226,88,.72)',.82,'rgba(255,133,66,.86)',1,'rgba(229,60,79,.94)'] as any}},
       { id:'weather-field', type:'circle', source:'weather-location', paint:{'circle-radius':['interpolate',['linear'],['zoom'],4,28,10,150,15,280],'circle-color':['get','color'],'circle-opacity':.1,'circle-blur':.82} },
       { id:'weather-halo', type:'circle', source:'weather-location', paint:{'circle-radius':['interpolate',['linear'],['zoom'],4,12,10,56,15,105],'circle-color':['get','color'],'circle-opacity':.17,'circle-blur':.45,'circle-stroke-width':2,'circle-stroke-color':['get','color'],'circle-stroke-opacity':.7} },
       { id:'weather-core', type:'circle', source:'weather-location', paint:{'circle-radius':['interpolate',['linear'],['zoom'],4,3,10,8,15,13],'circle-color':['get','color'],'circle-opacity':.9,'circle-stroke-width':3,'circle-stroke-color':'#ffffff','circle-stroke-opacity':.85} },
-      {id:'flight-range-fill',type:'fill',source:'flight-range',paint:{'fill-color':'#8dff66','fill-opacity':.075}},
-      {id:'flight-range-line',type:'line',source:'flight-range',paint:{'line-color':'#b7ff9c','line-width':['interpolate',['linear'],['zoom'],3,1,14,2.4],'line-opacity':.94,'line-dasharray':[2.5,1.8]}},
-      {id:'flight-plan-halo',type:'line',source:'flight-plan',filter:['==',['geometry-type'],'LineString'],paint:{'line-color':'#07120f','line-width':['interpolate',['linear'],['zoom'],3,5,14,10],'line-opacity':.75}},
-      {id:'flight-plan-line',type:'line',source:'flight-plan',filter:['==',['geometry-type'],'LineString'],paint:{'line-color':'#b7ff9c','line-width':['interpolate',['linear'],['zoom'],3,2,14,4],'line-opacity':.98,'line-dasharray':[2,1.1]}},
-      {id:'flight-plan-points',type:'circle',source:'flight-plan',filter:['==',['geometry-type'],'Point'],paint:{'circle-radius':['interpolate',['linear'],['zoom'],3,5,14,10],'circle-color':['case',['get','last'],'#ffffff','#b7ff9c'],'circle-stroke-color':'#102017','circle-stroke-width':3}}
+      {id:'flight-range-fill',type:'fill',source:'flight-range',paint:{'fill-color':'#4097fa','fill-opacity':.075}},
+      {id:'flight-range-line',type:'line',source:'flight-range',paint:{'line-color':'#6eb0fb','line-width':['interpolate',['linear'],['zoom'],3,1,14,2.4],'line-opacity':.94,'line-dasharray':[2.5,1.8]}},
+      {id:'flight-plan-halo',type:'line',source:'flight-plan',filter:['==',['geometry-type'],'LineString'],paint:{'line-color':'#0b0b0d','line-width':['interpolate',['linear'],['zoom'],3,5,14,10],'line-opacity':.75}},
+      {id:'flight-plan-line',type:'line',source:'flight-plan',filter:['==',['geometry-type'],'LineString'],paint:{'line-color':'#6eb0fb','line-width':['interpolate',['linear'],['zoom'],3,2,14,4],'line-opacity':.98,'line-dasharray':[2,1.1]}},
+      {id:'flight-plan-points',type:'circle',source:'flight-plan',filter:['==',['geometry-type'],'Point'],paint:{'circle-radius':['interpolate',['linear'],['zoom'],3,5,14,10],'circle-color':['case',['get','last'],'#ffffff','#6eb0fb'],'circle-stroke-color':'#151619','circle-stroke-width':3}}
     ]
   };
 }
@@ -829,6 +832,8 @@ async function downloadCleanSnapshot(map:MapLibreMap,name?:string){
 }
 
 export const MapCanvas=forwardRef<MapCanvasHandle,{ location?: Location; weather?:Weather; weatherError?:string; onPick: (location: Location) => void; settings:AppSettings; planPoints?:Location[]; plannerMode?:boolean; flightRadiusKm?:number; onPlanPoint?:(location:Location)=>void }>(function MapCanvas({ location, weather, weatherError='', onPick, settings, planPoints=[], plannerMode=false, flightRadiusKm=20, onPlanPoint },ref) {
+  const labels=mapCopy(settings.language);
+  const modeLabels=weatherModeCopy(settings.language),flightLabels=screenCopy(settings.language);
   const mapRef = useRef<MapLibreMap | null>(null);
   const hostRef = useRef<HTMLDivElement>(null);
   const markerRef = useRef<Marker | null>(null);
@@ -845,37 +850,32 @@ export const MapCanvas=forwardRef<MapCanvasHandle,{ location?: Location; weather
   const [revealedMapControl,setRevealedMapControl]=useState<string|null>(null);
   const [mapControlRevealVersion,setMapControlRevealVersion]=useState(0);
   const mapControlTimerRef=useRef<number|undefined>(undefined);
-  const mapControlStartWidthRef=useRef(44);
+  const lastAnimatedMapControlRef=useRef<string|null>(null);
   const scheduleMapControlCollapse=()=>{
     if(mapControlTimerRef.current!==undefined)window.clearTimeout(mapControlTimerRef.current);
     mapControlTimerRef.current=window.setTimeout(()=>{setRevealedMapControl(null);mapControlTimerRef.current=undefined},4000);
   };
   const revealMapControl=(control:string)=>{
-    const button=hostRef.current?.querySelector<HTMLButtonElement>(`[data-map-control="${control}"]`);
-    mapControlStartWidthRef.current=button?.getBoundingClientRect().width??44;
     setRevealedMapControl(control);
     setMapControlRevealVersion(version=>version+1);
     if(mapControlTimerRef.current!==undefined)window.clearTimeout(mapControlTimerRef.current);
   };
   useLayoutEffect(()=>{
     if(!revealedMapControl)return;
-    if(window.innerWidth>1100||settings.reducedMotion||window.matchMedia('(prefers-reduced-motion: reduce)').matches){scheduleMapControlCollapse();return}
-    const button=hostRef.current?.querySelector<HTMLButtonElement>(`[data-map-control="${revealedMapControl}"]`);
+    if(window.innerWidth>680||settings.reducedMotion||window.matchMedia('(prefers-reduced-motion: reduce)').matches){scheduleMapControlCollapse();return}
+    const button=document.querySelector<HTMLButtonElement>(`.mapStyleControl [data-map-control="${revealedMapControl}"]`);
     const label=button?.querySelector<HTMLElement>('span');
     if(!button||!label){scheduleMapControlCollapse();return}
-    const collapsedWidth=parseFloat(getComputedStyle(button).minWidth)||44;
-    const targetWidth=Math.min(label.scrollWidth+collapsedWidth+8,parseFloat(getComputedStyle(button).maxWidth)||window.innerWidth-32);
-    const targetLabelWidth=targetWidth-collapsedWidth-8;
-    const startWidth=mapControlStartWidthRef.current;
-    const alreadyExpanded=startWidth>collapsedWidth+1;
-    button.style.setProperty('--map-reveal-width',`${targetWidth}px`);
+    const targetWidth=button.getBoundingClientRect().width;
+    const targetLabelWidth=Math.min(label.scrollWidth,Math.max(48,window.innerWidth-116));
+    const collapsedWidth=window.matchMedia('(max-width: 380px)').matches?42:44;
+    const alreadyExpanded=lastAnimatedMapControlRef.current===revealedMapControl;
+    lastAnimatedMapControlRef.current=revealedMapControl;
     button.classList.add('gsapOpening');
-    const context=gsap.context(()=>{
-      const opening=gsap.timeline({onComplete:()=>{button.classList.remove('gsapOpening');scheduleMapControlCollapse()}});
-      opening.fromTo(button,{width:startWidth},{width:targetWidth,duration:.36,ease:'power3.out',clearProps:'width'});
-      opening.fromTo(label,{maxWidth:alreadyExpanded?Math.max(0,startWidth-collapsedWidth-8):0,opacity:alreadyExpanded?.7:0},{maxWidth:targetLabelWidth,opacity:1,duration:.24,ease:'power2.out',clearProps:'maxWidth,opacity'},'<0.04');
-    },button);
-    return()=>{context.revert();button.classList.remove('gsapOpening')};
+    const opening=gsap.timeline({onComplete:()=>{button.classList.remove('gsapOpening');scheduleMapControlCollapse()}});
+    opening.fromTo(button,{width:alreadyExpanded?targetWidth:collapsedWidth,x:alreadyExpanded?0:9,scale:alreadyExpanded?.98:.96},{width:targetWidth,x:0,scale:1,duration:.46,ease:'back.out(1.55)',clearProps:'width,x,scale'});
+    opening.fromTo(label,{maxWidth:alreadyExpanded?targetLabelWidth:0,opacity:alreadyExpanded?1:0,x:alreadyExpanded?0:-5},{maxWidth:targetLabelWidth,opacity:1,x:0,duration:.27,ease:'power2.out',clearProps:'maxWidth,opacity,x'},'<0.1');
+    return()=>{opening.kill();button.classList.remove('gsapOpening')};
   },[revealedMapControl,mapControlRevealVersion,settings.reducedMotion]);
   useEffect(()=>()=>{if(mapControlTimerRef.current!==undefined)window.clearTimeout(mapControlTimerRef.current)},[]);
   const [zonesVisible, setZonesVisible] = useState(true);
@@ -1048,6 +1048,44 @@ export const MapCanvas=forwardRef<MapCanvasHandle,{ location?: Location; weather
     map.addControl(new maplibregl.NavigationControl({ showCompass: true }), 'top-right');
     map.addControl(new maplibregl.GlobeControl(), 'top-right');
     map.addControl(new maplibregl.ScaleControl({ unit: 'metric' }), 'bottom-left');
+    const nativeRevealTimers=new Map<HTMLButtonElement,number>();
+    const nativeRevealAnimations=new Map<HTMLButtonElement,gsap.core.Timeline>();
+    const nativeControlButtons=Array.from(hostRef.current.querySelectorAll<HTMLButtonElement>('.maplibregl-ctrl-top-right button'));
+    const nativeButtonLabels=new Map<HTMLButtonElement,HTMLElement>();
+    const nativeButtonHandlers=new Map<HTMLButtonElement,()=>void>();
+    const collapseNativeControl=(button:HTMLButtonElement)=>{
+      const timer=nativeRevealTimers.get(button);if(timer!==undefined)window.clearTimeout(timer);
+      nativeRevealTimers.delete(button);nativeRevealAnimations.get(button)?.kill();nativeRevealAnimations.delete(button);
+      button.classList.remove('mobileControlOpening','mobileControlRevealed');
+    };
+    nativeControlButtons.forEach((button,index)=>{
+      const label=button.getAttribute('aria-label')||button.title||(index===3?'Globe view':'Map control');
+      const shortLabel=/rotate north/i.test(label)||/rotate map/i.test(label)?'Reset north':/globe/i.test(label)?'Globe view':label;
+      const copy=document.createElement('span');copy.className='mobileNavControlLabel';copy.textContent=shortLabel;copy.setAttribute('aria-hidden','true');button.append(copy);
+      nativeButtonLabels.set(button,copy);
+      const reveal=()=>{
+        if(window.innerWidth>680)return;
+        nativeControlButtons.forEach(other=>{if(other!==button)collapseNativeControl(other)});
+        const prior=nativeRevealTimers.get(button);if(prior!==undefined)window.clearTimeout(prior);
+        nativeRevealAnimations.get(button)?.kill();
+        button.classList.add('mobileControlRevealed','mobileControlOpening');
+        if(settingsRef.current.reducedMotion||window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+          button.classList.remove('mobileControlOpening');
+          nativeRevealTimers.set(button,window.setTimeout(()=>collapseNativeControl(button),4000));
+          return;
+        }
+        const timeline=gsap.timeline({onComplete:()=>{
+          button.classList.remove('mobileControlOpening');
+          nativeRevealTimers.set(button,window.setTimeout(()=>collapseNativeControl(button),4000));
+        }});
+        nativeRevealAnimations.set(button,timeline);
+        const width=Math.min(Math.max(142,copy.scrollWidth+54),window.innerWidth-24);
+        timeline.fromTo(button,{width:44,x:8,scale:.96},{width,x:0,scale:1,duration:.46,ease:'back.out(1.55)',clearProps:'width,x,scale'});
+        timeline.fromTo(copy,{maxWidth:0,opacity:0,x:-5},{maxWidth:Math.max(48,width-54),opacity:1,x:0,duration:.27,ease:'power2.out',clearProps:'maxWidth,opacity,x'},'<0.1');
+      };
+      button.addEventListener('click',reveal);
+      nativeButtonHandlers.set(button,reveal);
+    });
     map.touchZoomRotate.enable();
     map.dragPan.enable();
     const refresh=()=>{const detail=settingsRef.current.renderDetail,hooks=hooksRef.current??undefined,state=weatherStateRef.current;if(!mapShouldUseOffline()){loadVisibleVectorSources(map,hooks);loadDynamicCountrySources(map,detail,hooks);ensureRadar(map,state.visible,state.hour,hooks,hasWeatherLayer(state.layers,'weather'));loadWeatherGrid(map,state.hour,state.visible,detail,state.visible,hooks,!settingsRef.current.reducedMotion)}else void syncOfflinePackage()};
@@ -1079,6 +1117,11 @@ export const MapCanvas=forwardRef<MapCanvasHandle,{ location?: Location; weather
     return () => {
       window.removeEventListener(ZONES_CHANGED,refreshImports);
       resize.disconnect();
+      nativeControlButtons.forEach(button=>{
+        const handler=nativeButtonHandlers.get(button);if(handler)button.removeEventListener('click',handler);
+        collapseNativeControl(button);nativeButtonLabels.get(button)?.remove();
+      });
+      nativeRevealTimers.clear();nativeRevealAnimations.clear();
       const weatherFrame=weatherGridFrames.get(map);if(weatherFrame)cancelAnimationFrame(weatherFrame);
       weatherGridFrames.delete(map);weatherGridDisplayed.delete(map);
       markerRef.current?.remove();
@@ -1117,7 +1160,7 @@ export const MapCanvas=forwardRef<MapCanvasHandle,{ location?: Location; weather
       const cameraOffset:[number,number]=[viewportWidth>680?(viewportWidth<=1100?-225:-230):0,-10];
       map.flyTo({ center: [location.lng, location.lat], offset:cameraOffset, zoom: Math.max(map.getZoom(), settingsRef.current.terrain3d?15.2:13), pitch:settingsRef.current.terrain3d?58:map.getPitch(), duration:reducedMotion?0:1800, curve:1.55, essential: !reducedMotion });
       markerRef.current?.remove();
-      markerRef.current = new maplibregl.Marker({ color: '#b6ff94' })
+      markerRef.current = new maplibregl.Marker({ color: '#68acfb' })
         .setLngLat([location.lng, location.lat])
         .addTo(map);
     };
@@ -1125,11 +1168,11 @@ export const MapCanvas=forwardRef<MapCanvasHandle,{ location?: Location; weather
   }, [location?.lat,location?.lng,loaded]);
 
   const weatherModes:{id:string;label:string;layers:WeatherLayer[];icon:typeof CloudSun}[]=[
-    {id:'weather',label:'Weather',layers:['weather'],icon:CloudSun},
-    {id:'wind',label:'Wind',layers:['wind'],icon:Wind},
-    {id:'both',label:'Weather + Wind',layers:['weather','wind'],icon:Wind},
-    {id:'temperature',label:'Temperature',layers:['temperature'],icon:Thermometer},
-    {id:'off',label:'Weather off',layers:[],icon:Ban}
+    {id:'weather',label:t(settings.language,'weather'),layers:['weather'],icon:CloudSun},
+    {id:'wind',label:flightLabels.wind,layers:['wind'],icon:Wind},
+    {id:'both',label:labels.weatherWind,layers:['weather','wind'],icon:Wind},
+    {id:'temperature',label:modeLabels.temperature,layers:['temperature'],icon:Thermometer},
+    {id:'off',label:modeLabels.off,layers:[],icon:Ban}
   ];
   const activeWeatherMode=weatherModes.find(mode=>mode.layers.length===weatherLayers.length&&mode.layers.every(layer=>hasWeatherLayer(weatherLayers,layer)))??weatherModes[0];
   const cycleWeatherMode=()=>{const index=weatherModes.findIndex(mode=>mode.id===activeWeatherMode.id);setWeatherLayers(weatherModes[(index+1)%weatherModes.length].layers)};
@@ -1163,16 +1206,16 @@ export const MapCanvas=forwardRef<MapCanvasHandle,{ location?: Location; weather
     {loaded&&overlayProgress&&<div className="overlayProgress" role="status"><div><Layers3/><span>Loading {overlayProgress.label}…</span><b>{Math.round(overlayProgress.done/Math.max(1,overlayProgress.total)*100)}%</b></div><i><b style={{width:`${Math.max(8,overlayProgress.done/Math.max(1,overlayProgress.total)*100)}%`}}/></i></div>}
     {error && <div className="mapError" role="status"><span>Map imagery is temporarily unavailable.</span>{baseMap==='satellite'?<button onClick={()=>setBaseMap('streets')}>Use Streets</button>:<span>Check your connection.</span>}</div>}
     {weatherVisible&&hasWeatherLayer(weatherLayers,'wind')&&<div className={`windFieldOverlay${settings.reducedMotion?' reduced':''}`} aria-hidden="true">{windGlyphs.map(glyph=><i className="windFieldArrow" key={glyph.id} style={{left:glyph.x,top:glyph.y,'--wind-angle':`${glyph.angle}deg`,'--wind-duration':`${glyph.duration}s`,'--wind-delay':`${glyph.delay}s`,'--wind-color':glyph.speed<20?'#a8efff':glyph.speed<40?'#ffe08a':'#ff9583'} as React.CSSProperties}/>)}</div>}
-    <div className="mapHint">Click or tap anywhere · pinch to zoom · zoom out for globe</div>
-    {weatherVisible&&location&&!weather&&!weatherError&&<div className="mapWeatherStatus loading"><span/> Loading live weather…</div>}
+    <div className="mapHint">{labels.tapMap} · pinch to zoom · zoom out for globe</div>
+    {weatherVisible&&location&&!weather&&!weatherError&&<div className="mapWeatherStatus loading"><span/> {labels.weatherLoading}</div>}
     {weatherVisible&&weatherError&&<div className="mapWeatherStatus error"><CloudRain/> {weatherError}</div>}
     {weatherVisible&&radarNotice&&<div className="mapWeatherStatus warning"><CloudRain/> {radarNotice}</div>}
     {offlineNotice&&<div className="mapOfflineStatus"><WifiOff/> {offlineNotice}{navigator.onLine&&isOfflineTestMode()&&<button onClick={()=>setOfflineTestMode(false)}>Exit test</button>}</div>}
-    <div className="mapStyleControl" role="toolbar" aria-label="Map display controls">
-      <button data-map-control="satellite" className={`${baseMap === 'satellite' ? 'active ' : ''}${revealedMapControl==='satellite'?'revealed':''}`} onClick={() => {setBaseMap('satellite');revealMapControl('satellite')}} aria-label="Satellite map"><Satellite size={16}/><span>Satellite</span></button>
-      <button data-map-control="streets" className={`${baseMap === 'streets' ? 'active ' : ''}${revealedMapControl==='streets'?'revealed':''}`} onClick={() => {setBaseMap('streets');revealMapControl('streets')}} aria-label="Street map"><MapIcon size={16}/><span>Streets</span></button>
-      <button data-map-control="zones" className={`${zonesVisible ? 'active zones ' : ''}${revealedMapControl==='zones'?'revealed':''}`} onClick={() => {setZonesVisible(value => !value);revealMapControl('zones')}} aria-pressed={zonesVisible} aria-label="Toggle verified official drone zones"><Layers3 size={16}/><span>Zones</span></button>
-      <button data-map-control="weather" className={`${weatherVisible?'active weather ':''}${revealedMapControl==='weather'?'revealed':''}`} onClick={() => {cycleWeatherMode();revealMapControl('weather')}} aria-pressed={weatherVisible} aria-label={`${activeWeatherMode.label}. Click to switch to ${weatherModes[(weatherModes.findIndex(mode=>mode.id===activeWeatherMode.id)+1)%weatherModes.length].label}`} title={`Weather mode: ${activeWeatherMode.label} · click to cycle`}><activeWeatherMode.icon size={16}/><span>{activeWeatherMode.label}</span></button>
+    <div className="mapStyleControl" aria-label="Map display controls">
+      <button data-map-control="satellite" className={`${baseMap === 'satellite' ? 'active ' : ''}${revealedMapControl==='satellite'?'revealed':''}`} onClick={() => {setBaseMap('satellite');revealMapControl('satellite')}} aria-label={labels.satellite}><Satellite size={16}/><span>{labels.satellite}</span></button>
+      <button data-map-control="streets" className={`${baseMap === 'streets' ? 'active ' : ''}${revealedMapControl==='streets'?'revealed':''}`} onClick={() => {setBaseMap('streets');revealMapControl('streets')}} aria-label={labels.streets}><MapIcon size={16}/><span>{labels.streets}</span></button>
+      <button data-map-control="zones" className={`${zonesVisible ? 'active zones ' : ''}${revealedMapControl==='zones'?'revealed':''}`} onClick={() => {setZonesVisible(value => !value);revealMapControl('zones')}} aria-pressed={zonesVisible} aria-label={labels.zones}><Layers3 size={16}/><span>{labels.zones}</span></button>
+      <button data-map-control="weather" className={`${weatherVisible?'active weather ':''}${revealedMapControl==='weather'?'revealed':''}`} onClick={() => {cycleWeatherMode();revealMapControl('weather')}} aria-pressed={weatherVisible} aria-label={`${activeWeatherMode.label}. ${modeLabels.switchTo} ${weatherModes[(weatherModes.findIndex(mode=>mode.id===activeWeatherMode.id)+1)%weatherModes.length].label}`} title={`${modeLabels.mode}: ${activeWeatherMode.label} · ${modeLabels.switchTo}`}><activeWeatherMode.icon size={16}/><span>{activeWeatherMode.label}</span></button>
     </div>
     {weather&&location&&<div className={`mapWeatherControl liquid${weatherVisible?'':' weatherModeOff'}`}>
       {!weatherVisible&&<div className="weatherOffNote"><Ban/> Weather overlays are off</div>}
@@ -1180,8 +1223,8 @@ export const MapCanvas=forwardRef<MapCanvasHandle,{ location?: Location; weather
       <div className="weatherReadout">
         {weatherCodeKind(weather.hourly[weatherHour]?.weatherCode)==='thunderstorm'?<CloudLightning/>:weatherCodeKind(weather.hourly[weatherHour]?.weatherCode)==='snow'?<Snowflake/>:weatherCodeKind(weather.hourly[weatherHour]?.weatherCode)==='rain'?<CloudRain/>:weatherCodeKind(weather.hourly[weatherHour]?.weatherCode)==='clear'?<CloudSun/>:<Cloud/>}
         <div className="weatherReadoutCopy">
-          <small>{mapShouldUseOffline()?'OFFLINE':weather.stale?'CACHED':'LIVE MODEL'} <i>·</i> {weatherHour===0?'NOW':`+${weatherHour}H`}</small>
-          <span>{hasWeatherLayer(weatherLayers,'wind')&&<><Wind/> {typeof windScreenVector.speed==='number'?windScreenVector.speed:'—'} km/h{typeof windScreenVector.bearing==='number'&&<> <DirectionArrow className="windDirectionIcon" style={{transform:`rotate(${windScreenVector.bearing}deg)`}}/> {['N','NE','E','SE','S','SW','W','NW'][Math.round(windScreenVector.bearing/45)%8]}</>}<small className="windMapTag">MAP</small></>}{hasWeatherLayer(weatherLayers,'temperature')&&<> <Thermometer/> {weather.hourly[weatherHour]?.temperature??weather.temperature}°</>}{hasWeatherLayer(weatherLayers,'weather')&&<>{hasWeatherLayer(weatherLayers,'wind')||hasWeatherLayer(weatherLayers,'temperature')?' · ':''}{weather.hourly[weatherHour]?.rainProbability??weather.rainProbability}% precip.</>}</span>
+          <small>{mapShouldUseOffline()?'Offline':weather.stale?'Cached':'Live model'} {weatherHour===0?'Now':`+${weatherHour} h`}</small>
+          <span>{hasWeatherLayer(weatherLayers,'wind')&&<><Wind/> {typeof windScreenVector.speed==='number'?windScreenVector.speed:'-'} km/h{typeof windScreenVector.bearing==='number'&&<> <DirectionArrow className="windDirectionIcon" style={{transform:`rotate(${windScreenVector.bearing}deg)`}}/> {['N','NE','E','SE','S','SW','W','NW'][Math.round(windScreenVector.bearing/45)%8]}</>}<small className="windMapTag">MAP</small></>}{hasWeatherLayer(weatherLayers,'temperature')&&<> <Thermometer/> {weather.hourly[weatherHour]?.temperature??weather.temperature}°</>}{hasWeatherLayer(weatherLayers,'weather')&&<>{hasWeatherLayer(weatherLayers,'wind')||hasWeatherLayer(weatherLayers,'temperature')?' · ':''}{weather.hourly[weatherHour]?.rainProbability??weather.rainProbability}% precip.</>}</span>
         </div>
         <div className="weatherScore"><b>{weather.hourly[weatherHour]?.score??weather.score}</b><small>/100</small></div>
         <button className="weatherPlay" onClick={()=>setWeatherPlaying(value=>!value)} aria-label={weatherPlaying?'Pause forecast animation':'Play forecast animation'}>{weatherPlaying?<Pause/>:<Play/>}</button>

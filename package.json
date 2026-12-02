@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
-    "test": "python -m unittest discover -s pipeline/tests -v",
+    "test": "python -m unittest discover -s pipeline/tests -v && node --experimental-strip-types --test tests/country-coverage.test.mjs",
     "typecheck": "tsc -b",
     "data:discover": "python pipeline/world.py discover",
     "data:update": "python pipeline/update_country.py",
@@ -24,19 +24,19 @@
     "zones:refresh": "python pipeline/zone_map_tool.py refresh-swiss"
   },
   "dependencies": {
-    "@vitejs/plugin-react": "latest",
+    "@vitejs/plugin-react": "^6.0.3",
     "animejs": "^4.5.0",
     "gsap": "^3.15.0",
-    "lucide-react": "latest",
-    "maplibre-gl": "latest",
-    "react": "latest",
-    "react-dom": "latest",
-    "typescript": "latest",
-    "vite": "latest"
+    "lucide-react": "^1.24.0",
+    "maplibre-gl": "^5.24.0",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1"
   },
   "devDependencies": {
-    "@types/node": "latest",
-    "@types/react": "latest",
-    "@types/react-dom": "latest"
+    "@types/node": "^26.1.1",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3"
   }
 }

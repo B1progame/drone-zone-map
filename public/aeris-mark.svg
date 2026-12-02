@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Aeris">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22262f"/><stop offset="1" stop-color="#0a0b0e"/></linearGradient>
+    <linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#6cb4ff"/></linearGradient>
+    <radialGradient id="glow" cx="50%" cy="30%" r="60%"><stop offset="0" stop-color="#3b82f6" stop-opacity=".45"/><stop offset="1" stop-color="#3b82f6" stop-opacity="0"/></radialGradient>
+    <clipPath id="front"><rect x="0" y="70" width="128" height="40"/></clipPath>
+  </defs>
+  <rect width="128" height="128" rx="30" fill="url(#bg)"/>
+  <rect width="128" height="128" rx="30" fill="url(#glow)"/>
+  <ellipse cx="64" cy="74" rx="44" ry="14" fill="none" stroke="#6cb4ff" stroke-opacity=".35" stroke-width="2.5" transform="rotate(-14 64 74)"/>
+  <path d="M30 100 64 26 98 100" fill="none" stroke="url(#a)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="64" cy="74" rx="44" ry="14" fill="none" stroke="#6cb4ff" stroke-width="3" transform="rotate(-14 64 74)" clip-path="url(#front)"/>
+  <circle cx="104" cy="64" r="6" fill="#ffffff"/>
+  <circle cx="104" cy="64" r="11" fill="#6cb4ff" fill-opacity=".35"/>
+</svg>

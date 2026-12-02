@@ -29,8 +29,11 @@ export function isCompleteWeatherGridSample(sample:{precipitationProbability:unk
 const severeWeather=(code:number)=>code===56||code===57||code===65||code===66||code===67||code===75||code===82||code===86||(code>=95&&code<=99);
 const finiteArray=(hourly:any,key:string,length:number)=>Array.isArray(hourly?.[key])&&hourly[key].length>=length&&hourly[key].slice(0,length).every((value:any)=>typeof value==='number'&&Number.isFinite(value));
 const scoreFor=(wind:number,gusts:number,rain:number,rainProbability:number,cloud:number,visibility:number,temp:number,wind80:number|null,weatherCode:number)=>{
- const sustainedWind=Math.max(wind,wind80??wind),base=Math.max(0,Math.min(100,Math.round(100-sustainedWind*1.25-gusts*.55-rain*20-rainProbability*.18-Math.max(0,cloud-80)*.12-Math.max(0,3000-visibility)/120-Math.max(0,-temp)*2-Math.max(0,temp-38)*2)));
- return severeWeather(weatherCode)?Math.min(base,20):base;
+ const sustainedWind=Math.max(wind,wind80??wind),base=Math.max(0,Math.min(100,Math.round(100-sustainedWind*1.25-gusts*.55-rain*20-rainProbability*.18-Math.max(0,cloud-80)*.12-Math.max(0,5000-visibility)/70-Math.max(0,-temp)*2-Math.max(0,temp-38)*2)));
+ if(severeWeather(weatherCode))return Math.min(base,20);
+ // Fog and rime fog (45, 48) break visual line of sight: never rate them as favourable.
+ if(weatherCode===45||weatherCode===48)return Math.min(base,45);
+ return base;
 };
 export function parseCoordinates(input:string): Location | null {
  const m = input.trim().match(/^\s*(-?\d{1,2}(?:\.\d+)?)\s*[, ]\s*(-?\d{1,3}(?:\.\d+)?)\s*$/);
@@ -38,20 +41,27 @@ export function parseCoordinates(input:string): Location | null {
  return Math.abs(lat)<=90 && Math.abs(lng)<=180 ? {lat,lng,name:`${lat.toFixed(5)}, ${lng.toFixed(5)}`} : null;
 }
 export type LocationSuggestion=Location&{primary:string;secondary:string};
+const suggestionCache=new Map<string,LocationSuggestion[]>();
+const placeKinds:Record<string,string>={AIRP:'Airport',AIRF:'Air base',AIRQ:'Airfield',PPLC:'Capital',PPLA:'Region seat',PPLA2:'City',PPL:'Place',ADM1:'Region',ADM2:'District',MT:'Mountain',ISL:'Island',LK:'Lake',PRK:'Park'};
+export function recentPlaces():LocationSuggestion[]{try{return JSON.parse(localStorage.getItem('aeris-recent')||'[]').slice(0,5)}catch{return[]}}
+export function rememberPlace(place:LocationSuggestion){try{const next=[place,...recentPlaces().filter(item=>item.name!==place.name)].slice(0,5);localStorage.setItem('aeris-recent',JSON.stringify(next))}catch{}}
 export async function searchLocationSuggestions(input:string,language=navigator.language.split('-')[0]||'en',signal?:AbortSignal):Promise<LocationSuggestion[]>{
  const coordinates=parseCoordinates(input);
  if(coordinates)return[{...coordinates,primary:coordinates.name,secondary:'Coordinates'}];
  const query=input.trim();if(query.length<2)return[];
- const response=await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(query)}&count=6&language=${encodeURIComponent(language)}&format=json`,{signal});
+ const cacheKey=`${language}|${query.toLowerCase()}`,cached=suggestionCache.get(cacheKey);if(cached)return cached;
+ const response=await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(query)}&count=10&language=${encodeURIComponent(language)}&format=json`,{signal});
  if(!response.ok)throw new Error('Location search unavailable');
  const seen=new Set<string>(),items:LocationSuggestion[]=[];
  for(const item of (await response.json()).results??[]){
-  const primary=String(item.name??'').trim(),secondary=[item.admin1,item.country].filter(Boolean).join(', ');
+  const primary=String(item.name??'').trim(),kind=placeKinds[String(item.feature_code??'')],secondary=[kind,item.admin1,item.country].filter(Boolean).join(', ');
   const key=`${Number(item.latitude).toFixed(5)},${Number(item.longitude).toFixed(5)}`;
   if(!primary||seen.has(key))continue;seen.add(key);
-  items.push({lat:item.latitude,lng:item.longitude,name:[primary,secondary].filter(Boolean).join(', '),primary,secondary});
+  items.push({lat:item.latitude,lng:item.longitude,name:[primary,[item.admin1,item.country].filter(Boolean).join(', ')].filter(Boolean).join(', '),primary,secondary});
  }
- return items;
+ const airportFirst=/^[a-z]{3,4}$/i.test(query)?items.sort((a,b)=>Number(b.secondary.startsWith('Airport'))-Number(a.secondary.startsWith('Airport'))):items;
+ const result=airportFirst.slice(0,7);suggestionCache.set(cacheKey,result);
+ return result;
 }
 export async function getWeather(location:Location):Promise<Weather> {
  const fresh=readWeatherCache(location,20*60*1000);if(fresh)return{...fresh.weather,retrievedAt:fresh.weather.retrievedAt??fresh.savedAt,stale:false};

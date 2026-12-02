@@ -1,39 +1,62 @@
-# Aeris · Drone Airspace
+<p align="center">
+  <img src="public/aeris-logo.svg" alt="Aeris" width="112" height="112">
+</p>
 
-[![Deploy to GitHub Pages](https://github.com/B1progame/drone-zone-map/actions/workflows/deploy.yml/badge.svg)](https://github.com/B1progame/drone-zone-map/actions/workflows/deploy.yml)
-[![Open the live website](https://img.shields.io/badge/open-live%20website-b6ff94?style=flat&logo=googleearth&logoColor=102017)](https://b1progame.github.io/drone-zone-map/)
-[![License](https://img.shields.io/badge/license-free%20use%20%C2%B7%20no%20redistribution-102017?style=flat)](LICENSE)
+<h1 align="center">Aeris</h1>
 
-**Aeris is a privacy-first drone planning workspace for understanding the sky before takeoff.** Search a place, inspect official airspace context, compare weather, plan a route, save it locally, and download Street and/or Satellite map packages for offline use.
+<p align="center"><b>Check the sky before you launch.</b><br>Official drone airspace and a 36-hour forecast for any spot on Earth.</p>
+
+<p align="center">
+  <a href="https://b1progame.github.io/drone-zone-map/"><img alt="Open the live site" src="https://img.shields.io/badge/open-live%20site-0a84ff?style=for-the-badge&labelColor=0b0c0f"></a>
+  <a href="https://github.com/B1progame/drone-zone-map/actions/workflows/deploy.yml"><img alt="Deploy" src="https://img.shields.io/github/actions/workflow/status/B1progame/drone-zone-map/deploy.yml?style=for-the-badge&label=deploy&labelColor=0b0c0f"></a>
+  <a href="LICENSE"><img alt="Licence" src="https://img.shields.io/badge/licence-free%20use-6cb4ff?style=for-the-badge&labelColor=0b0c0f"></a>
+</p>
+
+<p align="center"><img src="public/screenshots/home.jpg" alt="The Aeris homepage" width="860"></p>
 
 > Planning and situational awareness only. Aeris is not an aviation authority and never grants permission to fly. Check the responsible official source before every flight.
 
-## See it first
+## What it does
 
-[![Open Aeris](https://img.shields.io/badge/▶%20open%20Aeris-live%20website-b6ff94?style=for-the-badge&labelColor=102017)](https://b1progame.github.io/drone-zone-map/)
+Pick a place, get two answers.
 
-![Aeris homepage](public/screenshots/home.jpg)
+- **Airspace.** National drone zones drawn on a globe and checked against your exact point. Each result names the authority, the legal reference and links to the official source.
+- **Weather.** Wind, gusts, rain and visibility for the next 36 hours, scored hour by hour, with the best daylight windows first.
 
-The site is deployed from `main` at [b1progame.github.io/drone-zone-map](https://b1progame.github.io/drone-zone-map/). The UI keeps saved places, routes, preferences, and downloaded packages in the browser by default.
+Then plan a route with a range ring, save places and routes on your device, or download a map area with its zones so it still works when the signal drops.
 
-## Why I built it
+<table>
+  <tr>
+    <td width="50%"><img src="public/screenshots/map.jpg" alt="Airspace check at Munich airport"><br><sub>A point inside the Munich control zone, with the official source.</sub></td>
+    <td width="50%"><img src="public/screenshots/weather.jpg" alt="36-hour forecast"><br><sub>The 36-hour forecast and the best flying windows.</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="public/screenshots/offline-package.jpg" alt="Offline map download"><br><sub>Offline areas with their zones.</sub></td>
+    <td width="50%" align="center"><img src="public/screenshots/mobile.jpg" alt="Aeris on a phone" width="220"><br><sub>Built for the phone first.</sub></td>
+  </tr>
+</table>
 
-I built Aeris to make the moment before a flight calmer and more honest: the official source should stay visible, weather should be understandable, and offline planning should remain useful when connectivity is poor. It deliberately separates planning context from legal clearance and records source limitations instead of filling gaps with guesses.
+## Coverage, stated plainly
 
-Coverage is still growing. Aeris directly maps 16 countries, provides official-map hand-offs for 37 more, and does not yet support the remaining 196 ISO regions in its current 249-region audit. See [map coverage](wiki/Map-coverage.md) for the complete, country-by-country status and official links; a missing overlay never means it is legal to fly.
+| | Countries and regions |
+| --- | --- |
+| Live zones drawn on the map | **21** |
+| Official authority page linked | **203** |
+| No source found yet | **25** |
 
-## What is included
+A blank map never means you may fly. Where Aeris has no geometry it sends you to the authority instead of guessing. Country detection uses real borders, not bounding boxes.
 
-- MapLibre globe and map views with Street/Satellite display controls
-- Official-source coverage and direct authority links across Europe, North America, and additional registry entries
-- Search, browser geolocation, weather context, route planning, saved places, and a local flight-context assistant
-- Offline packages with independent Street and Satellite selection, automatic large-area splitting, browser storage checks, verification, and download ETA
-- Responsive standalone web-app metadata, service-worker shell caching, and Apple Home Screen support
-- Current-viewport GeoJSON export and clean map/overlay image capture
+## Highlights
 
-## Local-only setup
+- Globe and flat map with satellite, street and terrain views, tuned for phones and desktops.
+- Search that understands places, coordinates and airport codes, and remembers your last few spots.
+- Weather score that penalises low visibility, strong gusts and rain, and shows daylight hours only in best windows.
+- Route planner with a range ring, saved routes and one-tap check of every waypoint.
+- Offline packages, GeoJSON export and clean map image capture.
+- 30 languages (five of them partly translated). No account, no tracking cookies, nothing sent anywhere except the public data services listed below.
+- An animated startup, a few transitions, and one tiny drone that flies around. Tap it. Try the Konami code.
 
-This project is designed to run locally while developing. No account or API key is required for the basic app.
+## Run it
 
 ```powershell
 git clone https://github.com/B1progame/drone-zone-map.git
@@ -42,44 +65,40 @@ npm ci
 npm run dev
 ```
 
-Open the local URL printed by Vite. For a production check:
-
 ```powershell
 npm run build
 npm test
 ```
 
-The offline workflow can request large amounts of storage and network data. Choose a smaller area first, grant browser persistence when prompted, and verify the package before relying on it. Never start a multi-gigabyte download without checking available device storage.
+No API key is needed. The site deploys from `main` to GitHub Pages with the included workflow.
 
-## GitHub Pages deployment
+## Brand and motion
 
-The included workflow builds and publishes `dist` from `main`. In repository settings, select **Pages → GitHub Actions**. The deployment base is `/drone-zone-map/`; local Vite development uses `/`.
+The logo is a chevron A with a drone in orbit. The 3 second logo film is built twice, once in HyperFrames and once in Remotion, under [`brand/`](brand/).
 
-## Data and attribution
+## Data and credit
 
-Aeris does not own the aviation data it displays. Each provider remains subject to its own terms, licence, rate limits, attribution, and freshness. The repository keeps source notes in [`reports/SOURCE_LICENSES.md`](reports/SOURCE_LICENSES.md), the generated registry in [`public/data/sources/countries.json`](public/data/sources/countries.json), and provider-specific documentation in [`docs/`](docs/).
+Aeris does not own the aviation data it shows. Each provider keeps its own terms, licence, rate limits and attribution. The site lists every source on its homepage under Data sources and credits.
 
-Photography is credited in the app and in [`public/media/CREDITS.md`](public/media/CREDITS.md). Map, satellite, weather, and aviation-source credits remain visible in the app. Missing data is never treated as permission to fly.
+- Forecasts and place search: [Open-Meteo](https://open-meteo.com/) (CC BY 4.0)
+- Radar: [RainViewer](https://www.rainviewer.com/)
+- Satellite imagery: Esri, Maxar, Earthstar Geographics
+- Street map: [OpenFreeMap](https://openfreemap.org/), OpenMapTiles and [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors (ODbL)
+- Terrain: [Mapterhorn](https://mapterhorn.com/)
+- Borders: [Natural Earth](https://www.naturalearthdata.com/) (public domain)
+- Map engine: [MapLibre GL JS](https://maplibre.org/)
+- Airspace: DIPUL and DFS, ENAIRE, FAA, Transport Canada, ANAC Portugal and the national authorities linked per country
+
+More in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) and [`reports/SOURCE_LICENSES.md`](reports/SOURCE_LICENSES.md).
 
 ## Documentation
 
-The documentation is kept in [`wiki/`](wiki/) so it works immediately from the repository, can be reviewed in pull requests, and can be copied into the native GitHub Wiki after its first page is initialized:
+Setup, coverage and licence notes live in [`wiki/`](wiki/).
 
-- [`wiki/Home.md`](wiki/Home.md) — project orientation
-- [`wiki/Local-setup.md`](wiki/Local-setup.md) — setup and verification from a clean machine
-- [`wiki/Why-Aeris.md`](wiki/Why-Aeris.md) — motivation, privacy, and design choices
-- [`wiki/Offline-maps.md`](wiki/Offline-maps.md) — Street/Satellite packages and storage behavior
-- [`wiki/Map-coverage.md`](wiki/Map-coverage.md) — directly mapped countries, official hand-offs, and every unsupported ISO region
-- [`wiki/License-and-attribution.md`](wiki/License-and-attribution.md) — usage boundaries and third-party notices
+## Licence
 
-GitHub’s native Wiki is enabled, but its first page must be created once in the [Wiki editor](https://github.com/B1progame/drone-zone-map/wiki/_new). GitHub only provisions the separate wiki repository after that first save.
-
-## License
-
-Free use is permitted for personal, educational, research, and internal organisational purposes. Redistribution, resale, sublicensing, repackaging, and offering the project as a separate hosted/downloadable product are not permitted without written permission. Read [`LICENSE`](LICENSE) and [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) before using or modifying the repository.
-
-This is a source-available custom licence, not an OSI-approved open-source licence. Third-party datasets and media are not relicensed by it.
+Free use for personal, educational, research and internal organisational purposes. Redistribution, resale, sublicensing and repackaging are not permitted. This is a source-available custom licence, not an OSI open-source licence, and third-party data keeps its own terms. See [`LICENSE`](LICENSE).
 
 ## Contact
 
-The project is maintained by [B1progame](https://github.com/B1progame). Issues and improvement ideas belong on the repository’s [Issues](https://github.com/B1progame/drone-zone-map/issues) page.
+Made by [B1progame](https://github.com/B1progame). Ideas and bugs go to [Issues](https://github.com/B1progame/drone-zone-map/issues).

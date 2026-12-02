@@ -12,17 +12,17 @@
   padding: 94px 5vw 106px;
 }
 .homeCinematic .heroShade {
-  background: linear-gradient(105deg, rgb(3 12 10 / 72%) 0%, rgb(3 12 10 / 45%) 45%, rgb(3 12 10 / 12%) 100%),
-    linear-gradient(0deg, rgb(3 12 10 / 37%), transparent 38%) !important;
+  background: linear-gradient(105deg, rgb(6,7,8/ 72%) 0%, rgb(6,7,8/ 45%) 45%, rgb(6,7,8/ 12%) 100%),
+    linear-gradient(0deg, rgb(6,7,8/ 37%), transparent 38%) !important;
 }
 .homeCinematic .hero {
   width: min(780px, 58vw);
   max-width: none;
   margin-left: 2vw;
   padding: clamp(28px, 3.1vw, 46px);
-  border: 1px solid rgb(238 255 246 / 29%);
+  border: 1px solid rgb(116,179,251/ 29%);
   border-radius: 34px 52px 34px 52px;
-  background: linear-gradient(145deg, rgb(225 255 240 / 18%), rgb(16 37 30 / 62%) 42%, rgb(5 18 14 / 57%));
+  background: linear-gradient(145deg, rgb(116,179,251/ 18%), rgb(23,24,28/ 62%) 42%, rgb(10,10,12/ 57%));
   box-shadow: inset 0 1px rgb(255 255 255 / 34%), inset 0 -1px rgb(0 0 0 / 20%), 0 28px 100px rgb(0 0 0 / 48%);
   -webkit-backdrop-filter: blur(30px) saturate(155%);
   backdrop-filter: blur(30px) saturate(155%);
@@ -33,9 +33,9 @@ header .brand.logoGlass {
   overflow: hidden;
   gap: 10px;
   padding: 4px 14px 4px 6px;
-  border: 1px solid rgb(238 255 246 / 27%);
+  border: 1px solid rgb(116,179,251/ 27%);
   border-radius: 24px;
-  background: linear-gradient(145deg, rgb(222 255 240 / 17%), rgb(12 30 24 / 55%));
+  background: linear-gradient(145deg, rgb(116,179,251/ 17%), rgb(18,19,22/ 55%));
   box-shadow: inset 0 1px rgb(255 255 255 / 28%), 0 10px 28px rgb(0 0 0 / 25%);
   -webkit-backdrop-filter: blur(22px) saturate(165%);
   backdrop-filter: blur(22px) saturate(165%);
@@ -58,7 +58,7 @@ header .brand.logoGlass::after {
   left: -48%;
   width: 38%;
   border-radius: 999px;
-  background: linear-gradient(105deg, transparent 0%, rgb(231 255 241 / 3%) 24%, rgb(231 255 241 / 23%) 50%, rgb(231 255 241 / 5%) 76%, transparent 100%);
+  background: linear-gradient(105deg, transparent 0%, rgb(116,179,251/ 3%) 24%, rgb(116,179,251/ 23%) 50%, rgb(116,179,251/ 5%) 76%, transparent 100%);
   filter: blur(2px);
   transform: translateX(-150%) skewX(-14deg);
   animation: logoGlassSweep 5.2s cubic-bezier(.42, 0, .24, 1) infinite;
@@ -80,8 +80,8 @@ header .brand.logoGlass > img {
   78%, 100% { transform: translateX(560%) skewX(-14deg); opacity: 0; }
 }
 @keyframes logoEmblemGlow {
-  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 1px rgb(190 255 155 / 12%)); }
-  50% { transform: scale(1.045); filter: drop-shadow(0 0 5px rgb(190 255 155 / 52%)); }
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 1px rgb(110,176,251/ 12%)); }
+  50% { transform: scale(1.045); filter: drop-shadow(0 0 5px rgb(110,176,251/ 52%)); }
 }
 .reducedMotion header .brand.logoGlass::after,
 .reducedMotion header .brand.logoGlass > img { animation: none !important; }
@@ -90,10 +90,10 @@ header .brand.logoGlass > img {
   header .brand.logoGlass > img { animation: none !important; }
 }
 .finalCtaPhoto {
-  background-image: url('https://images.pexels.com/photos/12883671/pexels-photo-12883671.jpeg?auto=compress&cs=tinysrgb&w=2200') !important;
+  background-image: linear-gradient(#0000,#0000) !important;
 }
 .weatherPage:before {
-  background-image: linear-gradient(180deg, #07110ec9, #07110ff2 64%, #07110f), url('https://images.pexels.com/photos/16731805/pexels-photo-16731805.jpeg?auto=compress&cs=tinysrgb&w=2200') !important;
+  background-image: linear-gradient(180deg, #0a0b0dc9, #0a0b0df2 64%, #0a0b0d), linear-gradient(#0000,#0000) !important;
 }
 
 /* Wind arrows follow local forecast samples in the current viewport. */
@@ -123,7 +123,7 @@ header .brand.logoGlass > img {
   height: 2px;
   border-radius: 999px;
   background: linear-gradient(90deg, transparent, currentColor 52%);
-  box-shadow: 0 0 0 1px rgb(4 14 11 / 60%), 0 0 8px color-mix(in srgb, currentColor 66%, transparent);
+  box-shadow: 0 0 0 1px rgb(8,8,10/ 60%), 0 0 8px color-mix(in srgb, currentColor 66%, transparent);
 }
 .windFieldArrow::after {
   content: "";
@@ -134,7 +134,7 @@ header .brand.logoGlass > img {
   height: 6px;
   border-top: 1.8px solid currentColor;
   border-right: 1.8px solid currentColor;
-  filter: drop-shadow(0 0 2px rgb(4 14 11 / 90%));
+  filter: drop-shadow(0 0 2px rgb(8,8,10/ 90%));
   transform: rotate(45deg);
 }
 @keyframes windSampleFlow {
@@ -146,7 +146,7 @@ header .brand.logoGlass > img {
   width: 11px;
   height: 11px;
   margin-left: 4px;
-  color: #b9f4e9;
+  color: #86b4e9;
 }
 
 /* Keep the search field itself visually quiet; focus feedback belongs to its glass shell. */
@@ -167,7 +167,7 @@ header .brand.logoGlass > img {
   outline: 0 !important;
   box-shadow: none !important;
   background: transparent !important;
-  color: #f5f8f6;
+  color: #f5f6f8;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -179,8 +179,8 @@ header .brand.logoGlass > img {
   box-shadow: none !important;
 }
 .searchWrap:focus-within {
-  border-color: rgb(194 234 212 / 75%);
-  box-shadow: 0 0 0 3px rgb(194 234 212 / 17%), 0 18px 54px rgb(1 8 7 / 38%);
+  border-color: rgb(151,181,217/ 75%);
+  box-shadow: 0 0 0 3px rgb(151,181,217/ 17%), 0 18px 54px rgb(4,4,5/ 38%);
 }
 
 /* Search results are a dark glass menu, never primary-action buttons. */
@@ -190,19 +190,19 @@ header .brand.logoGlass > img {
   border-radius: 12px !important;
   background: transparent !important;
   box-shadow: none !important;
-  color: #edf5f0 !important;
+  color: #eff0f3 !important;
   text-align: left;
   transform: none !important;
 }
-.searchWrap .searchSuggestions button b { color: #f2f7f4 !important; }
-.searchWrap .searchSuggestions button small { color: #b1c2b9 !important; }
-.searchWrap .searchSuggestions button i { color: #9eb3a8 !important; }
+.searchWrap .searchSuggestions button b { color: #f3f4f6 !important; }
+.searchWrap .searchSuggestions button small { color: #b0b6c3 !important; }
+.searchWrap .searchSuggestions button i { color: #9d9fa3 !important; }
 .searchWrap .searchSuggestions button:hover,
 .searchWrap .searchSuggestions button.active,
 .searchWrap .searchSuggestions button[aria-selected="true"] {
-  border-color: rgb(170 227 191 / 38%) !important;
-  background: linear-gradient(100deg, rgb(105 173 133 / 27%), rgb(107 164 130 / 15%)) !important;
-  box-shadow: inset 3px 0 #a9e3be !important;
+  border-color: rgb(136,172,213/ 38%) !important;
+  background: linear-gradient(100deg, rgb(123,128,141/ 27%), rgb(121,125,136/ 15%)) !important;
+  box-shadow: inset 3px 0 #87acd5 !important;
   color: #fff !important;
 }
 .searchWrap .searchSuggestions button:hover b,
@@ -210,7 +210,7 @@ header .brand.logoGlass > img {
 .searchWrap .searchSuggestions button[aria-selected="true"] b { color: #fff !important; }
 .searchWrap .searchSuggestions button:hover small,
 .searchWrap .searchSuggestions button.active small,
-.searchWrap .searchSuggestions button[aria-selected="true"] small { color: #d2e4d9 !important; }
+.searchWrap .searchSuggestions button[aria-selected="true"] small { color: #d6d9e0 !important; }
 
 /* GSAP owns this transition so its spring runs on every route change. */
 .pageTransition { animation: none !important; }
@@ -245,57 +245,57 @@ header .brand.logoGlass > img {
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
-  scrollbar-color: rgb(206 244 225 / 38%) transparent;
-  border: 1px solid rgb(222 255 238 / 34%);
+  scrollbar-color: rgb(141,181,227/ 38%) transparent;
+  border: 1px solid rgb(116,179,251/ 34%);
   border-radius: 28px 28px 22px 22px;
-  background: linear-gradient(148deg, rgb(219 250 231 / 22%), rgb(28 52 43 / 76%) 42%, rgb(6 22 19 / 84%));
+  background: linear-gradient(148deg, rgb(132,180,235/ 22%), rgb(35,37,41/ 76%) 42%, rgb(12,13,15/ 84%));
   -webkit-backdrop-filter: blur(34px) saturate(165%);
   backdrop-filter: blur(34px) saturate(165%);
-  box-shadow: 0 28px 80px rgb(0 0 0 / 42%), inset 0 1px 0 rgb(255 255 255 / 28%), inset 0 -1px 0 rgb(228 255 240 / 8%);
+  box-shadow: 0 28px 80px rgb(0 0 0 / 42%), inset 0 1px 0 rgb(255 255 255 / 28%), inset 0 -1px 0 rgb(116,179,251/ 8%);
 }
 .mapPage .resultCard::-webkit-scrollbar { width: 7px; }
-.mapPage .resultCard::-webkit-scrollbar-thumb { border: 2px solid transparent; border-radius: 99px; background: rgb(206 244 225 / 30%); background-clip: padding-box; }
+.mapPage .resultCard::-webkit-scrollbar-thumb { border: 2px solid transparent; border-radius: 99px; background: rgb(141,181,227/ 30%); background-clip: padding-box; }
 .mapPage .resultCard .zoneResults { max-height: none; overflow: visible; margin: 14px 0; }
-.mapPage .resultCard .zoneResults details { border-color: rgb(227 255 240 / 15%); background: linear-gradient(125deg, rgb(230 255 241 / 10%), rgb(4 17 14 / 56%)); }
-.mapPage .resultCard .zoneResults details[open] { border-color: rgb(198 242 215 / 28%); }
+.mapPage .resultCard .zoneResults details { border-color: rgb(116,179,251/ 15%); background: linear-gradient(125deg, rgb(116,179,251/ 10%), rgb(9,9,11/ 56%)); }
+.mapPage .resultCard .zoneResults details[open] { border-color: rgb(141,181,226/ 28%); }
 .mapPage .resultCard .zoneResults summary { align-items: center; gap: 10px; padding: 12px 13px; }
 .mapPage .resultCard .zoneResults summary > div { min-width: 0; gap: 4px; }
-.mapPage .resultCard .zoneResults summary b { color: #f0f8f3; font-size: 12px; line-height: 1.4; overflow-wrap: anywhere; }
-.mapPage .resultCard .zoneResults summary span { color: #c3e7d0; font-size: 10px; line-height: 1.35; }
-.mapPage .resultCard .zoneResults summary i { display: grid; place-items: center; flex: 0 0 26px; width: 26px; height: 26px; border: 1px solid rgb(233 255 243 / 18%); border-radius: 50%; color: #d9f8e5; font-size: 15px; transition: transform 180ms ease, background 180ms ease; }
-.mapPage .resultCard .zoneResults details[open] summary i { transform: rotate(180deg); background: rgb(220 255 235 / 9%); }
+.mapPage .resultCard .zoneResults summary b { color: #f2f3f6; font-size: 12px; line-height: 1.4; overflow-wrap: anywhere; }
+.mapPage .resultCard .zoneResults summary span { color: #cfd3db; font-size: 10px; line-height: 1.35; }
+.mapPage .resultCard .zoneResults summary i { display: grid; place-items: center; flex: 0 0 26px; width: 26px; height: 26px; border: 1px solid rgb(116,179,251/ 18%); border-radius: 50%; color: #89b4e6; font-size: 15px; transition: transform 180ms ease, background 180ms ease; }
+.mapPage .resultCard .zoneResults details[open] summary i { transform: rotate(180deg); background: rgb(116,179,251/ 9%); }
 .mapPage .resultCard .zoneBody { padding: 3px 13px 13px; background: transparent; }
-.mapPage .resultCard .zoneBody p { color: #d8e9df; font-size: 12px !important; line-height: 1.55 !important; overflow-wrap: anywhere; }
+.mapPage .resultCard .zoneBody p { color: #dcdfe5; font-size: 12px !important; line-height: 1.55 !important; overflow-wrap: anywhere; }
 .mapPage .resultCard .zoneBody dl { grid-template-columns: minmax(82px, .38fr) minmax(0, 1fr); gap: 7px 12px; margin: 12px 0 0; font-size: 11px; line-height: 1.45; }
-.mapPage .resultCard .zoneBody dt { color: #a9c2b3; }
-.mapPage .resultCard .zoneBody dd { color: #f0f7f2; overflow-wrap: anywhere; }
-.mapPage .resultCard .zoneBody a { color: #c7f2d5; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.mapPage .resultCard .zoneBody dt { color: #abb2c0; }
+.mapPage .resultCard .zoneBody dd { color: #f2f3f5; overflow-wrap: anywhere; }
+.mapPage .resultCard .zoneBody a { color: #8db5e2; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .mapPage .resultCard .status { display: inline-flex; align-items: center; gap: 7px; border: 1px solid rgb(255 222 159 / 18%); border-radius: 999px; padding: 7px 11px; line-height: 1.35; }
 .mapPage .resultCard .status > span { flex: 0 0 7px; width: 7px; height: 7px; border-radius: 50%; background: #ffd182; box-shadow: 0 0 12px rgb(255 209 130 / 65%); }
-.mapPage .resultCard .cardActions { position: sticky; bottom: -1px; padding: 12px 0 2px; background: linear-gradient(180deg, transparent, rgb(15 34 28 / 94%) 35%); }
-.mapPage .resultDataSection { margin: 13px 0; padding: 12px; border: 1px solid rgb(227 255 240 / 13%); border-radius: 16px; background: rgb(4 18 15 / 28%); }
-.mapPage .resultSectionHeading { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; color: #c9f3d9; font: 700 9px/1.3 'DM Mono', monospace; letter-spacing: .12em; }
-.mapPage .resultSectionHeading svg { color: #a8efa0; }
+.mapPage .resultCard .cardActions { position: sticky; bottom: -1px; padding: 12px 0 2px; background: linear-gradient(180deg, transparent, rgb(21,22,26/ 94%) 35%); }
+.mapPage .resultDataSection { margin: 13px 0; padding: 12px; border: 1px solid rgb(116,179,251/ 13%); border-radius: 16px; background: rgb(9,10,12/ 28%); }
+.mapPage .resultSectionHeading { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; color: #8cb5e3; font: 700 9px/1.3 'DM Mono', monospace; letter-spacing:0; }
+.mapPage .resultSectionHeading svg { color: #7aace5; }
 .mapPage .resultDataSection .weatherline { justify-content: space-between; gap: 12px; padding: 9px 10px; }
 .mapPage .weatherline > div { display: grid; gap: 3px; }
-.mapPage .weatherline > div span { color: #c0d6c9; }
-.mapPage .weatherSourceBadge { flex: none; padding: 4px 7px; border: 1px solid rgb(213 255 230 / 15%); border-radius: 999px; color: #b9ddc7; font: 700 8px/1 'DM Mono', monospace; letter-spacing: .08em; }
+.mapPage .weatherline > div span { color: #c4c9d2; }
+.mapPage .weatherSourceBadge { flex: none; padding: 4px 7px; border: 1px solid rgb(116,179,251/ 15%); border-radius: 999px; color: #c4c9d2; font: 700 8px/1 'DM Mono', monospace; letter-spacing:0; }
 .mapPage .resultMetricGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-top: 8px; }
-.mapPage .resultMetricGrid > div { display: grid; gap: 4px; min-width: 0; padding: 9px 10px; border: 1px solid rgb(227 255 240 / 9%); border-radius: 11px; background: rgb(235 255 243 / 4%); }
-.mapPage .resultMetricGrid span, .mapPage .resultGeneralDetails dt { color: #a9c2b3; font-size: 10px; }
-.mapPage .resultMetricGrid b, .mapPage .resultGeneralDetails dd { color: #f0f7f2; font-size: 11px; font-weight: 700; overflow-wrap: anywhere; }
-.mapPage .resultDataFoot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 7px 12px; margin-top: 9px; color: #a9c2b3; font-size: 9px; }
+.mapPage .resultMetricGrid > div { display: grid; gap: 4px; min-width: 0; padding: 9px 10px; border: 1px solid rgb(116,179,251/ 9%); border-radius: 11px; background: rgb(116,179,251/ 4%); }
+.mapPage .resultMetricGrid span, .mapPage .resultGeneralDetails dt { color: #abb2c0; font-size: 10px; }
+.mapPage .resultMetricGrid b, .mapPage .resultGeneralDetails dd { color: #f2f3f5; font-size: 11px; font-weight: 700; overflow-wrap: anywhere; }
+.mapPage .resultDataFoot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 7px 12px; margin-top: 9px; color: #abb2c0; font-size: 9px; }
 .mapPage .resultDataFoot a { font-size: 9px; }
-.mapPage .resultDataNote, .mapPage .resultDataState { margin: 9px 0 0; color: #d4e4da; font-size: 11px; line-height: 1.45; }
+.mapPage .resultDataNote, .mapPage .resultDataState { margin: 9px 0 0; color: #d7dae1; font-size: 11px; line-height: 1.45; }
 .mapPage .resultGeneralDetails { display: grid; grid-template-columns: minmax(85px, .42fr) minmax(0, 1fr); gap: 7px 12px; margin: 0; }
 .mapPage .resultGeneralDetails dd { margin: 0; }
-.mapPage .countryRulesScope { display: block; margin: -3px 0 10px; color: #a9c2b3; font-size: 10px; }
+.mapPage .countryRulesScope { display: block; margin: -3px 0 10px; color: #abb2c0; font-size: 10px; }
 .mapPage .countryRulesList { display: grid; grid-template-columns: minmax(85px, .42fr) minmax(0, 1fr); gap: 9px 12px; margin: 0; }
-.mapPage .countryRulesList dt { color: #a9c2b3; font-size: 10px; }
-.mapPage .countryRulesList dd { display: grid; gap: 3px; margin: 0; color: #f0f7f2; font-size: 11px; line-height: 1.4; }
+.mapPage .countryRulesList dt { color: #abb2c0; font-size: 10px; }
+.mapPage .countryRulesList dd { display: grid; gap: 3px; margin: 0; color: #f2f3f5; font-size: 11px; line-height: 1.4; }
 .mapPage .countryRulesList dd b { font-size: 11px; font-weight: 650; }
-.mapPage .countryRulesList dd small { color: #b9cbbf; font-size: 10px; }
-.mapPage .countryRulesCaveat { margin: 12px 0 8px; color: #c2d5ca; font-size: 10px; line-height: 1.5; }
+.mapPage .countryRulesList dd small { color: #b9bfcb; font-size: 10px; }
+.mapPage .countryRulesCaveat { margin: 12px 0 8px; color: #c4c9d3; font-size: 10px; line-height: 1.5; }
 .mapPage .countryRulesLinks { display: flex; flex-wrap: wrap; gap: 8px 14px; font-size: 10px; }
 @media (max-width: 680px) {
   .mapPage .resultCard { max-height: min(68dvh, 760px) !important; padding: 18px 16px 15px; border-radius: 26px; }
@@ -321,11 +321,11 @@ header .brand.logoGlass > img {
 /* Let scroll-linked image motion stay exact, with darkness reserved for the caption itself. */
 .homeCinematic.motion-ready .missionPhoto img { transition: none !important; }
 .homeCinematic .missionPhoto::after {
-  background: linear-gradient(0deg, rgb(3 16 13 / 94%) 0%, rgb(3 16 13 / 70%) 10%, rgb(3 16 13 / 18%) 25%, transparent 34%),
-    linear-gradient(120deg, rgb(9 36 25 / 30%), transparent 54%);
+  background: linear-gradient(0deg, rgb(8,8,10/ 94%) 0%, rgb(8,8,10/ 70%) 10%, rgb(8,8,10/ 18%) 25%, transparent 34%),
+    linear-gradient(120deg, rgb(19,20,24/ 30%), transparent 54%);
 }
 .homeCinematic .homeFinalCta::after {
-  background: linear-gradient(90deg, rgb(4 15 13 / 94%) 3%, rgb(4 15 13 / 72%) 50%, rgb(4 15 13 / 16%) 100%);
+  background: linear-gradient(90deg, rgb(8,8,10/ 94%) 3%, rgb(8,8,10/ 72%) 50%, rgb(8,8,10/ 16%) 100%);
 }
 
 /* Keep the app dock mounted over every view and give its liquid lens a slow light sweep. */
@@ -357,7 +357,7 @@ header .brand.logoGlass > img {
   }
   .homeCinematic .hero h1 { font-size: clamp(47px, 12vw, 62px); }
   .homeCinematic .heroShade {
-    background: linear-gradient(180deg, rgb(3 12 10 / 46%), rgb(3 12 10 / 32%) 45%, rgb(3 12 10 / 65%)) !important;
+    background: linear-gradient(180deg, rgb(6,7,8/ 46%), rgb(6,7,8/ 32%) 45%, rgb(6,7,8/ 65%)) !important;
   }
   header .brand.logoGlass { padding-right: 11px; }
   .homeCinematic .homeBelow > .featureGrid {

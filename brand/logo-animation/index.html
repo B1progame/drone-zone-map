@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root { --ground:#050608; --ink:#f5f5f7; --accent:#6cb4ff; --font-display:"Inter",sans-serif; }
+      *{margin:0;padding:0;box-sizing:border-box}
+      html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:var(--ground)}
+      #root{position:relative;width:100%;height:100%;font-family:var(--font-display);background:radial-gradient(ellipse 60% 55% at 50% 50%,#0d1220 0%,var(--ground) 70%)}
+      #lockup{position:absolute;left:50%;top:50%;width:1000px;height:440px;margin:-220px 0 0 -500px}
+      #tile{position:absolute;left:0;top:0;width:440px;height:440px}
+      #word{position:absolute;left:520px;top:128px;font-size:190px;font-weight:700;letter-spacing:-0.045em;color:var(--ink);line-height:1;opacity:0}
+      #sub{position:absolute;left:526px;top:318px;font-size:40px;font-weight:500;color:#8e8e93;letter-spacing:-0.01em;opacity:0}
+      #halo{position:absolute;left:-160px;top:-160px;width:760px;height:760px;border-radius:50%;background:radial-gradient(circle,rgba(59,130,246,.55) 0%,rgba(59,130,246,0) 62%);opacity:0}
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="3" data-width="1920" data-height="1080">
+      <div id="lockup" class="clip" data-start="0" data-duration="3" data-track-index="0">
+        <div id="halo"></div>
+        <svg id="tile" viewBox="0 0 128 128">
+          <defs>
+            <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22262f"/><stop offset="1" stop-color="#0a0b0e"/></linearGradient>
+            <linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#6cb4ff"/></linearGradient>
+            <clipPath id="front"><rect x="0" y="70" width="128" height="40"/></clipPath>
+          </defs>
+          <rect id="tileBg" width="128" height="128" rx="30" fill="url(#bg)" stroke="#ffffff" stroke-opacity=".08"/>
+          <ellipse id="orbitBack" cx="64" cy="74" rx="44" ry="14" fill="none" stroke="#6cb4ff" stroke-opacity=".35" stroke-width="2.5" transform="rotate(-14 64 74)" pathLength="1"/>
+          <path id="chev" d="M30 100 64 26 98 100" fill="none" stroke="url(#ag)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/>
+          <ellipse id="orbitFront" cx="64" cy="74" rx="44" ry="14" fill="none" stroke="#6cb4ff" stroke-width="3" transform="rotate(-14 64 74)" clip-path="url(#front)" pathLength="1"/>
+          <g id="drone"><circle id="dGlow" r="11" fill="#6cb4ff" fill-opacity=".35"/><circle id="dCore" r="6" fill="#fff"/></g>
+        </svg>
+        <div id="word">Aeris</div>
+        <div id="sub">Check the sky before you launch.</div>
+      </div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const rot = -14 * Math.PI / 180, cx = 64, cy = 74;
+      const pos = (a) => { const x = 44 * Math.cos(a), y = 14 * Math.sin(a); return [cx + x * Math.cos(rot) - y * Math.sin(rot), cy + x * Math.sin(rot) + y * Math.cos(rot)]; };
+      const state = { a: 0 };
+      const place = () => { const [x, y] = pos(state.a); const g = document.getElementById("drone"); g.setAttribute("transform", `translate(${x} ${y})`); };
+      place();
+      gsap.set("#chev", { strokeDasharray: 1, strokeDashoffset: 1 });
+      gsap.set(["#orbitBack", "#orbitFront"], { strokeDasharray: 1, strokeDashoffset: 1 });
+      gsap.set("#drone", { opacity: 0 });
+      gsap.set("#tile", { scale: 0.8, opacity: 0, transformOrigin: "50% 50%" });
+      gsap.set("#lockup", { x: 0 });
+      tl.to("#tile", { scale: 1, opacity: 1, duration: 0.5, ease: "expo.out" }, 0.05);
+      tl.to("#halo", { opacity: 1, duration: 0.9, ease: "power2.out" }, 0.3);
+      tl.to("#chev", { strokeDashoffset: 0, duration: 0.75, ease: "power3.inOut" }, 0.3);
+      tl.to(["#orbitBack", "#orbitFront"], { strokeDashoffset: 0, duration: 0.7, ease: "power2.inOut" }, 0.8);
+      tl.to("#drone", { opacity: 1, duration: 0.15 }, 1.05);
+      tl.to(state, { a: Math.PI * 2, duration: 1.0, ease: "power2.inOut", onUpdate: place }, 1.05);
+      tl.fromTo("#dGlow", { attr: { r: 11 } }, { attr: { r: 18 }, duration: 0.25, yoyo: true, repeat: 1, ease: "sine.inOut" }, 2.0);
+      tl.to("#lockup", { x: -150, duration: 0.7, ease: "power3.inOut" }, 1.9);
+      tl.to("#halo", { x: 60, opacity: 0.45, duration: 0.7, ease: "power3.inOut" }, 1.9);
+      tl.fromTo("#word", { x: -40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 2.1);
+      tl.to("#sub", { opacity: 1, duration: 0.5, ease: "power2.out" }, 2.4);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

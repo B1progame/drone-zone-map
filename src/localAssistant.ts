@@ -32,7 +32,7 @@ export function answerFlightQuestion({ question, location, weather, zoneInfo }: 
     const startsAtGround=/^0(?:[.,]0+)?\s*m?\s*AGL/i.test(zone.lower??'');
     const vertical=[zone.lower&&`lower ${zone.lower}`,zone.upper&&`upper ${zone.upper}`].filter(Boolean).join(', ');
     const meaning=startsAtGround?'It starts at ground level; that describes its vertical extent and does not by itself mean every flight is prohibited.':vertical||'No verified vertical limit was supplied.';
-    return `- **${zone.name} — ${zone.type}:** ${meaning}${zone.message?` ${zone.message}`:''}`;
+    return `- **${zone.name}, ${zone.type}:** ${meaning}${zone.message?` ${zone.message}`:''}`;
   }).join('\n')??'';
   const standardAnswer=(quick:string,extra:string[]=[])=>
     `### Quick answer\n${quick}\n\n### What matters\n- ${weatherSummary}\n- **Airspace:** ${zoneSummary}${zoneDetails?`\n${zoneDetails}`:''}${extra.length?`\n${extra.map(item=>`- ${item}`).join('\n')}`:''}\n\n### Before takeoff\n- ${officialLink}\n- Recheck temporary restrictions, local rules, landowner permission and your aircraft limits immediately before flight.`;
