@@ -58,7 +58,7 @@ class NetherlandsIenwAdapter:
         return FetchResult(
             normalize_ed269(payload, attribution=self.attribution, source_url=self.source_page),
             [
-                "Official ED-269 geozones published by the Dutch government; check Aeret and current NOTAMs before flight.",
+                "Official ED-269 geozones published by the Dutch government; check Aeris and current NOTAMs before flight.",
                 "The former PDOK Drone No-Fly Zones services were retired on 1 July 2026 and are not used.",
             ],
         )

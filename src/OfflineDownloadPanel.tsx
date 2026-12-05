@@ -68,7 +68,7 @@ export function OfflineDownloadPanel({location,weather,zoneInfo,onClose,onSaved}
  return <div className="modalShade offlineShade" role="dialog" aria-modal="true" aria-labelledby="offline-title">
   <section className="settings offlineBuilder liquid">
    <button className="close" onClick={onClose} aria-label="Close offline download"><X/></button>
-   <div className="eyebrow">OFFLINE FLIGHT PACKAGE · {OFFLINE_COUNTRIES[country].name.toUpperCase()}</div>
+   <div className="eyebrow">Offline flight package, {OFFLINE_COUNTRIES[country].name}</div>
    <h2 id="offline-title">Download this area</h2>
    <p>There is no app-imposed total download limit. Very large selections are split into as many connected offline sections as needed and continue until the browser storage or network itself stops the download.</p>
    <label>Country<select value={country} onChange={event=>chooseCountry(event.target.value as OfflineCountryCode)} disabled={Boolean(progress)}>{(Object.keys(OFFLINE_COUNTRIES) as OfflineCountryCode[]).map(code=><option value={code} key={code}>{OFFLINE_COUNTRIES[code].name}</option>)}</select></label>

@@ -258,7 +258,7 @@ const copy:Record<string,HomeCopy>={
 
 export const COVERAGE={a:__COVERAGE__.live,b:__COVERAGE__.handoff,c:__COVERAGE__.none};
 export function homeCopy(language:string):HomeCopy{return copy[language]??en}
-export function fillCoverage(text:string){return text.replace('{a}',String(COVERAGE.a)).replace('{b}',String(COVERAGE.b)).replace('{c}',String(COVERAGE.c))}
+export function fillCoverage(text:string){const t=COVERAGE.c===0?text.replace(/[^.]*\{c\}[^.]*\.\s*/,''):text;return t.replace('{a}',String(COVERAGE.a)).replace('{b}',String(COVERAGE.b)).replace('{c}',String(COVERAGE.c))}
 
 const coverageLabels:Record<string,[string,string,string]>={
  en:['Live zones','Official links','No source yet'],de:['Live-Zonen','Behördenlinks','Noch keine Quelle'],es:['Zonas en vivo','Enlaces oficiales','Sin fuente aún'],

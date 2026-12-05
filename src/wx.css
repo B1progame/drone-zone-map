@@ -77,3 +77,11 @@
 
 .wxPage>*,.libPage>*{min-width:0}.libGrid>*{min-width:0}.libCounts{flex-wrap:wrap}
 @media(max-width:560px){.libTabs{width:100%}.libTabs button{padding:10px 12px}.libHead p{font-size:15px}}
+
+/* Sources and zone import: graphite, not green */
+.zoneImport{border:1px solid var(--line)!important;background:var(--surf2,#18181c)!important;border-radius:20px!important}
+.zoneImportFile{background:rgba(255,255,255,.06)!important;border:1px dashed rgba(255,255,255,.22);cursor:pointer;color:var(--hx-ink);min-height:44px;display:flex!important;align-items:center}
+.zoneImportFile input{display:none}
+.sourceStatus{white-space:nowrap;display:inline-block}
+.sources .eyebrow{text-transform:none;letter-spacing:0;font-size:13px;color:var(--hx-muted)}
+@media(max-width:560px){.libTabs{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;overflow:visible}.libTabs button{padding:10px 4px;justify-content:center;gap:5px;font-size:14px}.libTabs button svg{display:none}.libTabs em{display:none}.sourceGrid article{grid-template-columns:44px 1fr}.sourceGrid article b{display:block}.sourceStatus{margin:4px 0 0!important}}
