@@ -147,7 +147,7 @@ export function ResultCard({location,weather,weatherError='',zoneInfo,onSave,isS
   </section>
   {!countryRules&&heightLimit(zoneInfo?.countryCode)&&(()=>{const h=heightLimit(zoneInfo?.countryCode)!;return <section className="resultDataSection countryRulesSection" aria-label="Height limit">
    <div className="resultSectionHeading"><ShieldAlert size={15}/><span>Height limit</span></div>
-   <dl className="countryRulesList"><dt>Maximum height</dt><dd><b>{h.m} m</b><small>Above ground, general rule for light drones.</small></dd>{h.a&&<><dt>Airports</dt><dd><small>{h.a}</small></dd></>}</dl>
+   <dl className="countryRulesList"><dt>Maximum height</dt><dd><b>{h.m} m</b><small>Above ground, general rule for light drones.</small></dd>{h.k&&<><dt>Airports</dt><dd><b>{h.k} km</b><small>Keep this distance from airports unless authorised. Shown as a ring on the map for larger airports.</small></dd></>}{h.a&&<><dt>Airport rule</dt><dd><small>{h.a}</small></dd></>}</dl>
    <div className="countryRulesLinks"><a href={h.u} target="_blank" rel="noreferrer">{h.s}<ExternalLink size={11} className="extIcon" aria-hidden="true"/></a></div>
   </section>})()}
   {countryRules&&<section className="resultDataSection countryRulesSection" aria-label={countryRules.heading}>

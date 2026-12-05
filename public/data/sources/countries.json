@@ -544,7 +544,8 @@
     "supportsFeatureInfo": false,
     "supportsOffline": false,
     "warnings": [
-      "SARPAS requires operator and aircraft registration for access requests. Aeris does not automate or bypass the authenticated operational service."
+      "SARPAS requires operator and aircraft registration for access requests. Aeris does not automate or bypass the authenticated operational service.",
+      "DECEA serves general restricted airspace polygons without stated terms; these are not drone-specific zones, so Aeris links to the official map."
     ]
   },
   {
@@ -955,7 +956,8 @@
     "supportsOffline": false,
     "lastCheckedAt": "2026-09-25",
     "warnings": [
-      "The Department of Civil Aviation publishes a versioned KMZ for pilots to download. No redistribution licence was verified, so Aeris links to the official map and download instead of rehosting its zone data."
+      "The Department of Civil Aviation publishes a versioned KMZ for pilots to download. No redistribution licence was verified, so Aeris links to the official map and download instead of rehosting its zone data.",
+      "The Cyprus DCA publishes an ED-269 zone file, but it is marked all rights reserved, so Aeris links to the official map instead of bundling it."
     ]
   },
   {
@@ -1271,7 +1273,8 @@
     "supportsOffline": false,
     "lastCheckedAt": "2026-10-14",
     "warnings": [
-      "Vága Airport links Dronusonur as the official Faroe Islands drone-zone map. Its entry page requires acceptance of terms and warns that the map does not display every place where UAS flight is prohibited. No reusable vector feed or redistribution permission was verified. Check the live map, Faroese Orders BEK 113 and BEK 114/2024, AIP and current notices."
+      "Vága Airport links Dronusonur as the official Faroe Islands drone-zone map. Its entry page requires acceptance of terms and warns that the map does not display every place where UAS flight is prohibited. No reusable vector feed or redistribution permission was verified. Check the live map, Faroese Orders BEK 113 and BEK 114/2024, AIP and current notices.",
+      "Trafikstyrelsen zones for the Faroe Islands are for personal use only, so Aeris links to the official map."
     ]
   },
   {
@@ -2619,17 +2622,20 @@
   {
     "countryCode": "NO",
     "countryName": "Norway",
-    "sourceName": "Avinor drone map",
+    "sourceName": "Luftfartstilsynet / dronesoner.no",
     "officialMapUrl": "https://experience.arcgis.com/experience/9d098dbc738e436f9525fdb4ef443f61",
-    "sourceType": "official_map",
-    "status": "official_link_only",
-    "supportsVector": false,
+    "sourceType": "ED-269 JSON converted to GeoJSON (NLOD 2.0, bundled snapshot)",
+    "status": "vector_supported",
+    "supportsVector": true,
     "supportsWms": false,
-    "supportsFeatureInfo": false,
+    "supportsFeatureInfo": true,
     "supportsOffline": false,
     "warnings": [
-      "Link only. Avinor's terms prohibit scraping, copying and redistributing its service data."
-    ]
+      "Bundled daily snapshot of dronesoner.no, refreshed with releases. Check the official map for current restrictions."
+    ],
+    "endpointUrl": "https://dronesoner.no/",
+    "attribution": "Kilde: Luftfartstilsynet / dronesoner.no (NLOD 2.0)",
+    "lastCheckedAt": "2026-12-05"
   },
   {
     "countryCode": "NP",
@@ -2942,7 +2948,8 @@
     "supportsFeatureInfo": false,
     "supportsOffline": false,
     "warnings": [
-      "The Romanian CAA publishes prohibited/restricted UAS areas, contacts and an interactive map, but no stable reusable zone feed or reuse licence was verified."
+      "The Romanian CAA publishes prohibited/restricted UAS areas, contacts and an interactive map, but no stable reusable zone feed or reuse licence was verified.",
+      "ROMATSA publishes a GeoJSON zone file without a stated licence, so Aeris links to the official map instead of bundling it."
     ]
   },
   {
@@ -3104,24 +3111,27 @@
     "supportsFeatureInfo": false,
     "supportsOffline": false,
     "warnings": [
-      "CAA publishes permanent zones in a 2D map and a downloadable package for its 3D app. The official map explicitly prohibits commercial reuse of the data and excludes temporary/ad hoc zones; Aeris does not copy it."
+      "CAA publishes permanent zones in a 2D map and a downloadable package for its 3D app. The official map explicitly prohibits commercial reuse of the data and excludes temporary/ad hoc zones; Aeris does not copy it.",
+      "A public ArcGIS layer exists but is marked all rights reserved, so Aeris links to the official map."
     ]
   },
   {
     "countryCode": "SJ",
     "countryName": "Svalbard and Jan Mayen",
-    "sourceName": "Luftfartstilsynet (Norwegian Civil Aviation Authority); Sysselmesteren (Governor of Svalbard) for protected areas",
+    "sourceName": "Luftfartstilsynet / dronesoner.no",
     "officialMapUrl": "https://luftfartstilsynet.no/en/drones/about-dronesrpas/regulations-of-drones",
-    "endpointUrl": "https://luftfartstilsynet.no/en/drones/about-dronesrpas/regulations-of-drones",
-    "sourceType": "official drone regulations and authority handoff",
-    "status": "official_link_only",
-    "supportsVector": false,
+    "endpointUrl": "https://dronesoner.no/",
+    "sourceType": "ED-269 JSON converted to GeoJSON (NLOD 2.0, bundled snapshot)",
+    "status": "vector_supported",
+    "supportsVector": true,
     "supportsWms": false,
-    "supportsFeatureInfo": false,
+    "supportsFeatureInfo": true,
     "supportsOffline": false,
     "warnings": [
-      "Norway's regulation on unmanned aircraft applies on Svalbard; the Governor's page confirms a 5 km no-fly zone around Longyearbyen airport, bans in protected areas, and a wildlife-disturbance rule. The official map is an ArcGIS viewer with no confirmed download. Jan Mayen has a Russian-operator ban and a 2026 draft permanent restricted area, which was not confirmed as adopted. No public zone map or reusable geometry download was verified; confirm the planned area and permissions with the authority before flight."
-    ]
+      "Bundled daily snapshot of dronesoner.no, refreshed with releases. Check the official map for current restrictions."
+    ],
+    "attribution": "Kilde: Luftfartstilsynet / dronesoner.no (NLOD 2.0)",
+    "lastCheckedAt": "2026-12-05"
   },
   {
     "countryCode": "SK",
@@ -3135,7 +3145,8 @@
     "supportsFeatureInfo": false,
     "supportsOffline": false,
     "warnings": [
-      "The official page publishes a dated KML ZIP. Aeris can discover and inventory every placemark and style locally, but does not redistribute geometry while reuse terms remain unstated."
+      "The official page publishes a dated KML ZIP. Aeris can discover and inventory every placemark and style locally, but does not redistribute geometry while reuse terms remain unstated.",
+      "A zone KML exists but states no terms and changes URL with each update, so Aeris links to the official map."
     ]
   },
   {
