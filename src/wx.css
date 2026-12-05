@@ -85,3 +85,4 @@
 .sourceStatus{white-space:nowrap;display:inline-block}
 .sources .eyebrow{text-transform:none;letter-spacing:0;font-size:13px;color:var(--hx-muted)}
 @media(max-width:560px){.libTabs{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;overflow:visible}.libTabs button{padding:10px 4px;justify-content:center;gap:5px;font-size:14px}.libTabs button svg{display:none}.libTabs em{display:none}.sourceGrid article{grid-template-columns:44px 1fr}.sourceGrid article b{display:block}.sourceStatus{margin:4px 0 0!important}}
+.extIcon{display:inline-block;vertical-align:-1px;margin-left:4px}

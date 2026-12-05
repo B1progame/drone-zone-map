@@ -6,6 +6,7 @@ import { isUkDroneRelevant } from './zoneSemantics';
 import { localizeZoneInfo } from './zoneTranslations';
 import { dachCountry, inDachRegion, aroundBodensee, geometryContains, currentZones, zoneValidity } from './zoneGeometry';
 import {localZonesAt,localZonePacks} from './localZones';
+import {extraZoneCodes,extraCountryZones} from './extraZones';
 import { franceSourceCodeForTerritory, frenchCaribbeanSourceAt } from './franceTerritories';
 
 const DIPUL_LAYERS=['bahnanlagen','behoerden','binnenwasserstrassen','bundesautobahnen','bundesstrassen','diplomatische_vertretungen','ffh-gebiete','flugbeschraenkungsgebiete','flughaefen','flugplaetze','freibaeder','haengegleiter','industrieanlagen','internationale_organisationen','justizvollzugsanstalten','kontrollzonen','kraftwerke','krankenhaeuser','labore','militaerische_anlagen','modellflugplaetze','nationalparks','naturschutzgebiete','polizei','schifffahrtsanlagen','seewasserstrassen','sicherheitsbehoerden','stromleitungen','temporaere_betriebseinschraenkungen','umspannwerke','vogelschutzgebiete','windkraftanlagen','wohngrundstuecke'];
@@ -608,6 +609,7 @@ export async function getOfficialZoneInfo(point:Location,requestedLanguage=langu
   else if(code==='CH'||code==='LI')result=await switzerland(point,code,requestedLanguage);
   else if(code==='US'||code==='AS')result=await unitedStates(point,code);
   else if(code==='CA')result=await canada(point);
+  else if(extraZoneCodes.has(code))result=(await extraCountryZones(point,code))!;
   else if(code in COUNTRY_SOURCES){const source=COUNTRY_SOURCES[code as keyof typeof COUNTRY_SOURCES];result={...base(code,source.name,source.source,source.url),status:'unsupported',warning:source.warning}}
   else result={...base(code,'Unknown','Official source directory','#'),status:'unsupported'};
   if(!aroundBodensee(point)&&code!=='AT'&&localDetails.length){if(result.status==='unsupported'){result.sourceName='Local zone import';result.countryCode=imported[0].properties._localCountry;result.countryName=result.countryCode;result.warning='Locally imported zone file. Verify current source conditions.'}result.zones=sortZones([...result.zones,...localDetails]);result.status='loaded'}

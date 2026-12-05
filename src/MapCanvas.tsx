@@ -109,7 +109,7 @@ const FRANCE_EXTENTS:[number,number,number,number][]=[
  [-56.6,46.7,-55.8,47.3],[44.9,-13.1,45.4,-12.5],[55,-21.6,56,-20.7],
  [39,-50,78,-11]
 ];
-const ZONE_LAYER_IDS = ['local-import-fill','local-import-line','offline-package-fill','offline-package-line','offline-package-points','dipul-zones','dipul-detail','enaire-nature','enaire-urban','enaire-infrastructure','enaire-aero-zones','enaire-notam','enaire-altitude-infrastructure','enaire-altitude-aero','enaire-altitude-notam','enaire-aero-sites','france-zones','uk-zones','uk-lines','swiss-zones','swiss-lines','us-class-airspace-fill','us-class-airspace-line','us-special-use-fill','us-special-use-line','us-facility-fill','us-facility-line','canada-national-parks','canada-national-park-lines','canada-airports','canada-airport-rings','canada-airport-lines','luxembourg-zones','ireland-zones','ireland-lines','denmark-zones','denmark-lines','denmark-nature','denmark-nature-lines',...NATIONAL_GEOZONE_SOURCES.flatMap(source=>[`${source.id}-zones`,`${source.id}-lines`]),...SWEDEN_POLYGON_SOURCES.flatMap(id=>[`sweden-${id}-fill`,`sweden-${id}-line`]),'sweden-airports'] as const;
+const ZONE_LAYER_IDS = [...AVIATION_LAYER_IDS,'local-import-fill','local-import-line','offline-package-fill','offline-package-line','offline-package-points','dipul-zones','dipul-detail','enaire-nature','enaire-urban','enaire-infrastructure','enaire-aero-zones','enaire-notam','enaire-altitude-infrastructure','enaire-altitude-aero','enaire-altitude-notam','enaire-aero-sites','france-zones','uk-zones','uk-lines','swiss-zones','swiss-lines','us-class-airspace-fill','us-class-airspace-line','us-special-use-fill','us-special-use-line','us-facility-fill','us-facility-line','canada-national-parks','canada-national-park-lines','canada-airports','canada-airport-rings','canada-airport-lines','luxembourg-zones','ireland-zones','ireland-lines','denmark-zones','denmark-lines','denmark-nature','denmark-nature-lines',...NATIONAL_GEOZONE_SOURCES.flatMap(source=>[`${source.id}-zones`,`${source.id}-lines`]),...SWEDEN_POLYGON_SOURCES.flatMap(id=>[`sweden-${id}-fill`,`sweden-${id}-line`]),'sweden-airports',...EXTRA_ZONE_SOURCES.flatMap(item=>[`extra-${item.code}-fill`,`extra-${item.code}-line`])] as const;
 const pendingVectorSources=new WeakMap<MapLibreMap,Set<string>>();
 const loadedVectorSources=new WeakMap<MapLibreMap,Set<string>>();
 const dynamicRequestKeys=new WeakMap<MapLibreMap,Map<string,string>>();
@@ -146,6 +146,8 @@ function swedenDisplayFilter(id:typeof SWEDEN_POLYGON_SOURCES[number]):FilterSpe
  return undefined;
 }
 
+import {ensureAviationLayers,AVIATION_LAYER_IDS} from './aviationLayers';
+import {EXTRA_ZONE_SOURCES,extraZoneUrl} from './extraZones';
 type VectorSourceConfig={id:string;url:string|(()=>Promise<string>);bounds:[number,number,number,number];transform?:(data:any)=>any;semantic?:ZoneSemantic};
 const vectorSources=():VectorSourceConfig[]=>[
  {id:'luxembourg',url:`${import.meta.env.BASE_URL}data/zones/LU.geojson`,bounds:[5.65,49.35,6.65,50.25]},
@@ -155,6 +157,7 @@ const vectorSources=():VectorSourceConfig[]=>[
  {id:'denmark',url:DENMARK_ZONES,bounds:[7.8,54.4,15.3,58]},
  {id:'denmark-nature',url:DENMARK_NATURE,bounds:[7.8,54.4,15.3,58],semantic:'nature'},
  ...NATIONAL_GEOZONE_SOURCES.map(source=>({id:source.id,url:'url' in source?source.url:`${import.meta.env.BASE_URL}data/zones/${source.file}`,bounds:source.bounds as [number,number,number,number],...('transform' in source?{transform:source.transform}:{})})),
+ ...EXTRA_ZONE_SOURCES.map(item=>({id:`extra-${item.code}`,url:extraZoneUrl(item),bounds:item.bounds})),
  ...SWEDEN_SOURCE_IDS.map(id=>({id:`sweden-${id}`,url:`${import.meta.env.BASE_URL}data/zones/sweden/${id}.geojson`,bounds:[10.4,55,24.5,69.2] as [number,number,number,number]}))
 ];
 
@@ -594,6 +597,7 @@ function mapStyle(baseMap: BaseMap, zonesVisible: boolean): StyleSpecification {
       'us-special-use':{type:'geojson',data:emptyGeoJson,attribution:'<a href="https://ais-faa.opendata.arcgis.com/datasets/dd0d1b726e504137ab3c41b21835d05b_0" target="_blank">FAA AIS Restricted and Prohibited Airspace</a>'},
       'canada-airports':{type:'geojson',data:emptyGeoJson,attribution:'<a href="https://open.canada.ca/data/en/dataset/3a1eb6ef-6054-4f9d-b1f6-c30322cd7abf" target="_blank">Transport Canada Open Government Licence</a>'},
       'canada-national-parks':{type:'geojson',data:emptyGeoJson,attribution:'<a href="https://open.canada.ca/data/en/dataset/9e1507cd-f25c-4c64-995b-6563bf9d65bd" target="_blank">Natural Resources Canada · Open Government Licence</a>'},
+      ...Object.fromEntries(EXTRA_ZONE_SOURCES.map(item=>[`extra-${item.code}`,{type:'geojson' as const,data:emptyGeoJson,attribution:`<a href="${item.url}" target="_blank">${item.source}</a>`}])),
       luxembourg: { type:'geojson', data:emptyGeoJson, attribution:'Direction de l’Aviation Civile Luxembourg · CC0' },
       ireland: { type:'geojson', data:emptyGeoJson, attribution:'<a href="https://www.iaa.ie/general-aviation/drones/uas-geographic-zones" target="_blank">Irish Aviation Authority UAS zones</a>' },
       denmark:{type:'geojson',data:emptyGeoJson,attribution:'<a href="https://www.droneregler.dk/dronezoner/dronezoner-data-vejledninger/data-downloads" target="_blank">Drone zones © Trafikstyrelsen</a>'},
@@ -657,6 +661,10 @@ function mapStyle(baseMap: BaseMap, zonesVisible: boolean): StyleSpecification {
       {id:'canada-airport-rings',type:'fill',source:'canada-airports',minzoom:6,filter:['==',['geometry-type'],'Polygon'],layout:{visibility:zonesVisible?'visible':'none'},paint:{'fill-color':'#ffb548','fill-opacity':['interpolate',['linear'],['zoom'],6,.075,9,.14,12,.2]}},
       {id:'canada-airport-lines',type:'line',source:'canada-airports',minzoom:6,filter:['==',['geometry-type'],'Polygon'],layout:{visibility:zonesVisible?'visible':'none'},paint:{'line-color':'#ffd37c','line-width':['interpolate',['linear'],['zoom'],6,.5,12,1.5],'line-opacity':.82}},
       {id:'canada-airports',type:'circle',source:'canada-airports',minzoom:4,filter:['==',['geometry-type'],'Point'],layout:{visibility:zonesVisible?'visible':'none'},paint:{'circle-radius':['interpolate',['linear'],['zoom'],4,2.5,11,7],'circle-color':'#f7f4e8','circle-stroke-color':'#ffb548','circle-stroke-width':2}},
+      ...EXTRA_ZONE_SOURCES.flatMap(item=>[
+        {id:`extra-${item.code}-fill`,type:'fill' as const,source:`extra-${item.code}`,minzoom:4,layout:{visibility:zonesVisible?'visible' as const:'none' as const},paint:{'fill-color':semanticFillColor(['match',['get','sev'],'blocked','#ff455d','authorization','#ffb84d','conditional','#3689e8','#6cb4ff']),'fill-opacity':.24}},
+        {id:`extra-${item.code}-line`,type:'line' as const,source:`extra-${item.code}`,minzoom:4,layout:{visibility:zonesVisible?'visible' as const:'none' as const},paint:{'line-color':semanticLineColor(['match',['get','sev'],'blocked','#ff6a7c','authorization','#ffd16a','conditional','#529aeb','#9ccaff']),'line-width':1.4,'line-opacity':.9}}
+      ]) as any,
       { id:'luxembourg-zones', type:'fill', source:'luxembourg', layout:{visibility:zonesVisible?'visible':'none'}, paint:{'fill-color':semanticFillColor(['match',['get','restriction'],'PROHIBITED','#ff4d57','REQ_AUTHORIZATION','#ff9e43','#ffd75e']),'fill-opacity':.42,'fill-outline-color':'#fff2d0'} },
       { id:'ireland-zones',type:'fill',source:'ireland',minzoom:5,layout:{visibility:zonesVisible?'visible':'none'},paint:{'fill-color':semanticFillColor(['match',['get','type'],'PROHIBITED','#ff455d','REQ_AUTHORIZATION','#ffb84d','CONDITIONAL','#3689e8','NO_RESTRICTION','#4588d5','#9bc4ff']),'fill-opacity':['match',['get','type'],'NO_RESTRICTION',.1,.24]}},
       { id:'ireland-lines',type:'line',source:'ireland',minzoom:5,layout:{visibility:zonesVisible?'visible':'none'},paint:{'line-color':semanticLineColor(['match',['get','type'],'PROHIBITED','#ff6a7c','REQ_AUTHORIZATION','#ffd16a','CONDITIONAL','#529aeb','NO_RESTRICTION','#5799e5','#a7caff']),'line-width':['interpolate',['linear'],['zoom'],5,.7,12,2.2],'line-opacity':.9}},
@@ -1040,6 +1048,7 @@ export const MapCanvas=forwardRef<MapCanvasHandle,{ location?: Location; weather
       zoom: 5.1,
       attributionControl: { compact: true },
       maxZoom: 19,
+      pixelRatio: Math.min(window.devicePixelRatio||1,2),
       // Keep recently viewed zoom bands so returning to a sharper level can reuse its tiles.
       maxTileCacheZoomLevels: 8,
       canvasContextAttributes:{preserveDrawingBuffer:true,antialias:true}
@@ -1090,7 +1099,7 @@ export const MapCanvas=forwardRef<MapCanvasHandle,{ location?: Location; weather
     map.dragPan.enable();
     const refresh=()=>{const detail=settingsRef.current.renderDetail,hooks=hooksRef.current??undefined,state=weatherStateRef.current;if(!mapShouldUseOffline()){loadVisibleVectorSources(map,hooks);loadDynamicCountrySources(map,detail,hooks);ensureRadar(map,state.visible,state.hour,hooks,hasWeatherLayer(state.layers,'weather'));loadWeatherGrid(map,state.hour,state.visible,detail,state.visible,hooks,!settingsRef.current.reducedMotion)}else void syncOfflinePackage()};
     map.on('load', () => { map.setProjection({type:'globe'});applyTerrain(map,settingsRef.current.terrain3d&&!mapShouldUseOffline(),false);setLoaded(true); setError(''); map.resize();refresh();void syncOfflinePackage(weatherStateRef.current.location);applyWeatherLayerVisibility(map,weatherStateRef.current.layers,weatherStateRef.current.visible);applyWeather(map,weatherStateRef.current.location,weatherStateRef.current.weather,weatherStateRef.current.hour,weatherStateRef.current.visible);applyFlightRange(map,planPointsRef.current,flightRadiusRef.current);applyFlightPlan(map,planPointsRef.current); });
-    map.on('style.load',()=>{styleReadyRef.current=true;map.setProjection({type:'globe'});applyTerrain(map,settingsRef.current.terrain3d&&!mapShouldUseOffline(),false);loadedVectorSources.set(map,new Set());dynamicRequestKeys.set(map,new Map());setLoaded(true);setError('');map.resize();refresh();void syncOfflinePackage(weatherStateRef.current.location);applyWeatherLayerVisibility(map,weatherStateRef.current.layers,weatherStateRef.current.visible);applyWeather(map,weatherStateRef.current.location,weatherStateRef.current.weather,weatherStateRef.current.hour,weatherStateRef.current.visible);applyFlightRange(map,planPointsRef.current,flightRadiusRef.current);applyFlightPlan(map,planPointsRef.current)});
+    map.on('style.load',()=>{styleReadyRef.current=true;ensureAviationLayers(map,zonesVisibleRef.current);map.setProjection({type:'globe'});applyTerrain(map,settingsRef.current.terrain3d&&!mapShouldUseOffline(),false);loadedVectorSources.set(map,new Set());dynamicRequestKeys.set(map,new Map());setLoaded(true);setError('');map.resize();refresh();void syncOfflinePackage(weatherStateRef.current.location);applyWeatherLayerVisibility(map,weatherStateRef.current.layers,weatherStateRef.current.visible);applyWeather(map,weatherStateRef.current.location,weatherStateRef.current.weather,weatherStateRef.current.hour,weatherStateRef.current.visible);applyFlightRange(map,planPointsRef.current,flightRadiusRef.current);applyFlightPlan(map,planPointsRef.current)});
     const refreshImports=()=>{void localZoneMap().then(data=>{if(mapRef.current===map)(map.getSource('local-import') as maplibregl.GeoJSONSource|undefined)?.setData(enrichZoneSemantics(data))}).catch(error=>console.warn(error))};
     map.on('style.load',refreshImports);map.on('load',refreshImports);window.addEventListener(ZONES_CHANGED,refreshImports);
     map.on('moveend',refresh);

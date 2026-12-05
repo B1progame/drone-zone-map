@@ -1,7 +1,7 @@
 import {ZoneImportPanel} from './ZoneImportPanel';
 import {ZONES_CHANGED} from './localZones';
 import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { ArrowRight, Bot, Camera, Check, CircleDot, Cloud, CloudLightning, CloudRain, CloudSun, Compass, Database, Download, Eye, Heart, Layers3, Map as MapIcon, Navigation, Pencil, RefreshCw, Route, Send, ShieldCheck, Snowflake, Sparkles, Star, Trash2, WifiOff, Wind, X } from 'lucide-react';
+import { ArrowRight, Bot, Camera, Check, CircleDot, Cloud, CloudLightning, CloudRain, CloudSun, Compass, Database, Download, Eye, ExternalLink, Heart, Layers3, Map as MapIcon, Navigation, Pencil, RefreshCw, Route, Send, ShieldCheck, Snowflake, Sparkles, Star, Trash2, WifiOff, Wind, X } from 'lucide-react';
 import type { AppSettings, Location, Page, SavedPlace, SavedRoute, Weather, WeatherHour, ZoneInfo } from './types';
 import { formatForecastTime, getWeather, quality, weatherCodeKind } from './services';
 import { getOfficialZoneInfo, getImportedZoneInfo } from './zoneInfo';
@@ -231,7 +231,7 @@ function MapPage({location,weather,weatherError,zoneInfo,choose,save,isSaved,sav
    <div className="eyebrow">Verified airspace directory</div>
    <div className="directoryStats"><span><b>{COVERAGE.a}</b> live maps</span><span><b>{COVERAGE.b}</b> handoffs</span><i><span className="liveDot"/> Active</i></div>
    <p>Official layers load only inside their national coverage. Import a zone file on this device to load its boundaries and explanations. {COVERAGE.c>0?`The remaining ${COVERAGE.c} ISO regions have no reviewed source yet. `:'Every ISO region has an entry. '}Street and Satellite basemaps work worldwide. Spain includes the Canary Islands; Portugal includes Madeira and the Azores. The UK layer is permanent AIRAC data, not temporary NOTAMs.</p>
-   <div className="directoryLinks"><a href="https://experience.arcgis.com/experience/9d098dbc738e436f9525fdb4ef443f61" target="_blank" rel="noreferrer">Norway official map ↗</a><a href="https://utm.dronespace.at/avm/" target="_blank" rel="noreferrer">Austria Dronespace ↗</a></div>
+   <div className="directoryLinks"><a href="https://experience.arcgis.com/experience/9d098dbc738e436f9525fdb4ef443f61" target="_blank" rel="noreferrer">Norway official map<ExternalLink size={11} className="extIcon" aria-hidden="true"/></a><a href="https://utm.dronespace.at/avm/" target="_blank" rel="noreferrer">Austria Dronespace<ExternalLink size={11} className="extIcon" aria-hidden="true"/></a></div>
    <ZoneImportPanel/><div className="directoryActions">
     <button onClick={()=>setOfflineBuilder(true)} disabled={!location}>{offline?<><Check/>Offline package saved</>:<><Download/>Download offline area</>}</button>
     <button onClick={()=>void runMapExport('geojson')} disabled={exporting}><Download/>{exporting?'Exporting…':'Download visible GeoJSON'}</button>
