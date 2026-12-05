@@ -1,1 +1,38 @@
-[]
+[
+ {
+  "code": "NZ",
+  "name": "New Zealand",
+  "source": "Department of Conservation",
+  "url": "https://www.doc.govt.nz/",
+  "file": "NZ.geojson",
+  "bounds": [
+   -178.92,
+   -52.62,
+   179.07,
+   -29.24
+  ],
+  "kind": "Aircraft access zones on conservation land",
+  "licence": "Creative Commons Attribution 3.0 New Zealand",
+  "licenceUrl": "https://www.doc.govt.nz/our-work/maps-and-data/terms-and-conditions/",
+  "updated": "2026-12-05",
+  "feed": "https://services1.arcgis.com/3JjYDyG3oajxU6HO/ArcGIS/rest/services/DOC_CMS_Air_Access_Zones/FeatureServer/0"
+ },
+ {
+  "code": "SG",
+  "name": "Singapore",
+  "source": "National Parks Board (NParks)",
+  "url": "https://www.nparks.gov.sg/",
+  "file": "SG.geojson",
+  "bounds": [
+   103.71,
+   1.21,
+   104.0,
+   1.45
+  ],
+  "kind": "No-drone nature reserves and parks",
+  "licence": "Singapore Open Data Licence v1.0",
+  "licenceUrl": "https://data.gov.sg/open-data-licence",
+  "updated": "2026-12-05",
+  "feed": "https://s3.ap-southeast-1.amazonaws.com/blobs.data.gov.sg/d_15457a8f67905fb6ed890fca2ebac5f7.geojson?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAU7LWPY2WP2WEXRHY%2F20261205%2Fap-southeast-1%2Fs3%2Faws4_request&X-Amz-Date=20261205T203514Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjENL%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaDmFwLXNvdXRoZWFzdC0xIkcwRQIgDnWbsMBctGWy9qwx2hTe8l9qpz01X6Wxnmt4KZnOB5ACIQDdaMBwVgbTdYHsP5WG4te1RTcziDxKwi3czajZCY6TsCqLBAib%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F8BEAQaDDM0MjIzNTI2ODc4MCIMf0X3zbiZeeIxW%2F6gKt8DXiHCR4S0NrpiUf6tUJpgK8YbchnQ%2B5co7hDF8zJFc1Yzf8V69IS0rsIlLH6Mm8Po0xUitKn7WyTyHR3iCDKwMbFLPW5B4yATu0f3c9ZW1Rt8NIwt%2FioDsE9GZzJ%2FifgPU1h4xULCOjIklfDouFO9C7nGf1LneWS4IQWACwFP890eEIW%2FdLjeLdM%2F2z3HDCPcYfcvcAUW0PgvabIDEkY%2F3FNsuGAc8WIpSpqecweJJ8q%2BZE1%2Bs8d%2BaTUTtzeNvJPBVR1%2Bzg2n7p%2BZYgJEMfCxFjOOZriNR03Aw8lRTikZTA4RUXy2r0GNUTxkR3e5YrMl%2B2UKZpPn02Y5LQV942fahg%2FgkZrcJnG2QcBZCuUNndB3r1FMJuWRc9o%2FvbcJdqgFq1upmmOVd5hPil5ZgLxAIp8eFDF51otttfHTMdzcjY0etxmpA%2F9FL97qck%2BLlFQw0U2NTLzaNa8dOfJvaNqPEHlIPwBsC9LZae%2BAoXJYIhL59IDUHPda3OGd81MCKh7ph6LxBSuvCAj4cjP%2BFJpL5dDTQwtDmvmIKLw%2FWTXfy0TvFTq%2FzR9PAVL6P62L80SQaj4OvT1fPo8NYGW0xquZNyXrn9o3FrUSp9gH12iY5kbVlJ45rDTs7n4g8guF7REw2ZzR2AY6pQF1NkYZfwI%2FJarGxTPxdkB5L89w95%2BNyWbYnUFIuBCqOCEN76Lt%2BHfdrJVbgAZjPn7S1ZdecJ2Nz4PORL366Qa9XYsGIl0QDCgiyPrOaYVC5zcSQ5vpC6mASRUeiViQCMslNVOjKRDkMpdDHha5tRq3CJ%2FRxfyAaqZ%2B2DNO5aHklHKpt3Jd%2FmU%2FHjIWOTujfFZd4TvHsbuWzb3ChY%2F18qjU9iG8278%3D&X-Amz-Signature=6c8ec533c25b13ac0fa1617a135cba3d5dccffb6f1f2475bd76dea6a556f36a8&X-Amz-SignedHeaders=host&response-content-disposition=attachment%3B%20filename%3D%22ProhibitedDroneflyingareasatNParksNatureReservesNatureParksandGardens.geojson%22&x-amz-checksum-mode=ENABLED&x-id=GetObject"
+ }
+]

@@ -1,0 +1,67 @@
+/* Motion layer: transform and opacity only, disabled for reduced motion */
+:root{--ease-out:cubic-bezier(.16,1,.3,1);--ease-spring:cubic-bezier(.34,1.56,.64,1)}
+@keyframes mxRise{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes mxPage{from{opacity:0;transform:translateY(14px);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes mxSheet{from{opacity:0;transform:translateY(36px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes mxPop{0%{opacity:0;transform:scale(.6)}60%{opacity:1;transform:scale(1.08)}100%{transform:scale(1)}}
+@keyframes mxShimmer{0%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+@keyframes mxGlow{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:1;transform:scale(1.12)}}
+@keyframes mxBounce{0%{transform:translateY(0) scale(1)}35%{transform:translateY(-5px) scale(1.14)}70%{transform:translateY(1px) scale(.96)}100%{transform:none}}
+@keyframes mxSweep{from{background-position:-200% 0}to{background-position:200% 0}}
+@keyframes mxFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes mxPin{0%{transform:translateY(-28px) scale(.5);opacity:0}60%{transform:translateY(3px) scale(1.1);opacity:1}100%{transform:none}}
+@keyframes mxRing{0%{transform:scale(.4);opacity:.7}100%{transform:scale(2.4);opacity:0}}
+
+@media (prefers-reduced-motion:no-preference){
+ /* pages */
+ .wxPage,.libPage,.page,.sourcesPage{animation:mxPage .7s var(--ease-out) backwards}
+ .wxTiles>*,.wxBest>*,.libStats>*,.libGrid>*,.wxStrip>*{animation:mxRise .65s var(--ease-out) backwards}
+ .wxTiles>*:nth-child(1),.libStats>*:nth-child(1),.libGrid>*:nth-child(1),.wxBest>*:nth-child(1){animation-delay:.05s}
+ .wxTiles>*:nth-child(2),.libStats>*:nth-child(2),.libGrid>*:nth-child(2),.wxBest>*:nth-child(2){animation-delay:.11s}
+ .wxTiles>*:nth-child(3),.libStats>*:nth-child(3),.libGrid>*:nth-child(3),.wxBest>*:nth-child(3){animation-delay:.17s}
+ .wxTiles>*:nth-child(4),.libGrid>*:nth-child(4){animation-delay:.23s}
+ .wxTiles>*:nth-child(n+5),.libGrid>*:nth-child(n+5){animation-delay:.29s}
+ .wxHero{animation:mxRise .8s var(--ease-out) backwards}
+ .wxEmpty{animation:mxRise .7s var(--ease-out) backwards}
+ .wxEmpty>svg{animation:mxFloat 4.5s ease-in-out infinite}
+ .wxPulse{position:relative;overflow:hidden}
+ .wxPulse::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);animation:mxShimmer 1.4s linear infinite}
+
+ /* home */
+ .hxHero h1{background:linear-gradient(100deg,#fff 30%,#9cc9ff 50%,#fff 70%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:mxSweep 6s ease-in-out 1.2s 2}
+ .hxHero .hxSub,.hxHero .hxSearch,.hxHero .hxActions{animation:mxRise .8s var(--ease-out) backwards}
+ .hxHero .hxSub{animation-delay:.12s}.hxHero .hxSearch{animation-delay:.22s}.hxHero .hxActions{animation-delay:.32s}
+ .hxShot{transition:transform .5s var(--ease-out),box-shadow .5s var(--ease-out),border-color .3s}
+ .hxShotBtn:hover .hxShot{transform:translateY(-4px) scale(1.012);box-shadow:0 30px 70px rgba(54,137,232,.22);border-color:rgba(120,180,255,.45)}
+ .hxShotBtn:active .hxShot{transform:scale(.992)}
+
+ /* dock */
+ .dock button{transition:transform .28s var(--ease-spring),color .2s}
+ .dock button:active{transform:scale(.9)}
+ .dock button[aria-current=page] .navIcon,.dock button.active .navIcon,.dock button[aria-selected=true] .navIcon{animation:mxBounce .6s var(--ease-spring)}
+ .dockSlider{transition:transform .45s var(--ease-spring),width .45s var(--ease-spring)}
+
+ /* controls */
+ button,.hxButton,a.hxButton{transition:transform .2s var(--ease-out),box-shadow .25s,background-color .2s,border-color .2s,opacity .2s}
+ button:not(:disabled):active{transform:scale(.96)}
+ .hxButton:hover,.cardActions button:hover{transform:translateY(-2px)}
+ .libCard,.wxTile,.wxBest>*{transition:transform .35s var(--ease-out),box-shadow .35s var(--ease-out),border-color .25s}
+ .libCard:hover,.wxTile:hover{transform:translateY(-3px);box-shadow:0 18px 44px rgba(0,0,0,.4);border-color:rgba(120,180,255,.35)}
+ .libTabs button{transition:background-color .25s,color .25s,transform .25s var(--ease-spring)}
+
+ /* map */
+ .resultCard{animation:mxSheet .6s var(--ease-out) backwards}
+ .zoneResults details{animation:mxRise .5s var(--ease-out) backwards}
+ .zoneResults details:nth-child(2){animation-delay:.08s}.zoneResults details:nth-child(3){animation-delay:.16s}
+ .maplibregl-marker svg{transform-origin:50% 100%;animation:mxPin .7s var(--ease-spring) backwards}
+ .mapStyleControl button{transition:transform .25s var(--ease-spring),background-color .25s}
+ .mapStyleControl button:active{transform:scale(.88)}
+ .modalShade{animation:hxFade .3s ease backwards}
+ .settings{animation:mxSheet .55s var(--ease-out) backwards}
+ .compactSearchTrigger,.mapDirectoryTrigger{transition:transform .25s var(--ease-spring)}
+ .compactSearchTrigger:active,.mapDirectoryTrigger:active{transform:scale(.9)}
+ .savePulse{animation:mxPop .5s var(--ease-spring)}
+ .extIcon{transition:transform .25s var(--ease-out)}
+ a:hover>.extIcon{transform:translate(2px,-2px)}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}

@@ -13,6 +13,7 @@ import './mobile-experience.css';
 import './home.css';
 import './wx.css';
 import './phone.css';
+import './motion.css';
 import App from './App';
 createRoot(document.getElementById('root')!).render(<StrictMode><App /></StrictMode>);
 const staleChunkRetryKey='aeris:stale-chunk-retry';

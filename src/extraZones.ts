@@ -2,7 +2,7 @@ import manifest from './data/extraZones.json';
 import type { Location, ZoneDetail, ZoneInfo } from './types';
 
 export type ExtraZoneSource={code:string;name:string;source:string;url:string;file:string;bounds:[number,number,number,number];kind:string;licence:string;licenceUrl:string;updated:string};
-export const EXTRA_ZONE_SOURCES=manifest as ExtraZoneSource[];
+export const EXTRA_ZONE_SOURCES=manifest as unknown as ExtraZoneSource[];
 export const extraZoneCodes=new Set(EXTRA_ZONE_SOURCES.map(item=>item.code));
 export const extraZoneUrl=(source:ExtraZoneSource)=>`${import.meta.env.BASE_URL}data/zones/extra/${source.file}`;
 
@@ -20,5 +20,5 @@ export async function extraCountryZones(point:Location,code:string):Promise<Zone
   const p=feature.properties??{},type=String(p.type??source.kind);
   return{id:String(p.id??`${code}-${index}`),name:String(p.name??`${source.name} zone`),type,severity:severityFor(`${type} ${p.restriction??''}`),message:p.message?String(p.message):undefined,lower:p.lower?String(p.lower):undefined,upper:p.upper?String(p.upper):undefined,pilotAction:'Review the official source, applicable conditions and legal references before flying.',authority:source.source,source:source.source,sourceUrl:source.url,updated:source.updated} as ZoneDetail;
  });
- return{countryCode:code,countryName:source.name,sourceName:source.source,sourceUrl:source.url,status:zones.length?'loaded':'none',zones,checkedAt:new Date().toISOString(),warning:`${source.kind==='drone zones'?'Official drone zones':'Official airspace restriction areas'} from ${source.source}, ${source.licence}. This is planning information, not legal clearance. Temporary restrictions and NOTAMs are not included.`} as ZoneInfo;
+ return{countryCode:code,countryName:source.name,sourceName:source.source,sourceUrl:source.url,status:zones.length?'loaded':'none',zones,checkedAt:new Date().toISOString(),warning:`${source.kind} from ${source.source} (${source.licence}). This layer is partial and does not replace the national aviation authority map. This is planning information, not legal clearance. Temporary restrictions and NOTAMs are not included.`} as ZoneInfo;
 }
