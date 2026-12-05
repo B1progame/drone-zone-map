@@ -6,6 +6,7 @@ export type AppSettings = {
   reducedMotion: boolean;
   terrain3d: boolean;
   showAi: boolean;
+  limitZoneZoom?: boolean;
   language: string;
 };
 export type Location = { lat: number; lng: number; name: string };

@@ -109,6 +109,19 @@ const FRANCE_EXTENTS:[number,number,number,number][]=[
  [-56.6,46.7,-55.8,47.3],[44.9,-13.1,45.4,-12.5],[55,-21.6,56,-20.7],
  [39,-50,78,-11]
 ];
+const WeatherWindIcon=({size=16}:{size?:number})=><svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><g transform="translate(2.6 -1.6) scale(.8)"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></g><path d="M2 19.2h8"/><path d="M13.5 19.2h3.2a1.9 1.9 0 1 1-1.9 1.9"/></svg>;
+const ZONE_FAR_ZOOM=6.5;
+const boundsHit=(view:{getWest():number;getEast():number;getSouth():number;getNorth():number},b:number[])=>!(b[2]<view.getWest()||b[0]>view.getEast()||b[3]<view.getSouth()||b[1]>view.getNorth());
+function applyZoneGate(map:MapLibreMap,zonesVisible:boolean,limit:boolean){
+  const far=limit&&map.getZoom()<ZONE_FAR_ZOOM,view=map.getBounds(),focus=limit&&map.getZoom()>=8;
+  for(const id of ZONE_LAYER_IDS){
+    const layer=map.getLayer(id);if(!layer||id.startsWith('offline-'))continue;
+    let show=zonesVisible&&!far;
+    if(show&&focus){const src:any=map.getSource((layer as any).source);const b=src?.bounds;if(Array.isArray(b)&&b.length===4&&!boundsHit(view,b))show=false}
+    const next=show?'visible':'none';
+    if(map.getLayoutProperty(id,'visibility')!==next)map.setLayoutProperty(id,'visibility',next);
+  }
+}
 const ZONE_LAYER_IDS = [...AVIATION_LAYER_IDS,'local-import-fill','local-import-line','offline-package-fill','offline-package-line','offline-package-points','dipul-zones','dipul-detail','enaire-nature','enaire-urban','enaire-infrastructure','enaire-aero-zones','enaire-notam','enaire-altitude-infrastructure','enaire-altitude-aero','enaire-altitude-notam','enaire-aero-sites','france-zones','uk-zones','uk-lines','swiss-zones','swiss-lines','us-class-airspace-fill','us-class-airspace-line','us-special-use-fill','us-special-use-line','us-facility-fill','us-facility-line','canada-national-parks','canada-national-park-lines','canada-airports','canada-airport-rings','canada-airport-lines','luxembourg-zones','ireland-zones','ireland-lines','denmark-zones','denmark-lines','denmark-nature','denmark-nature-lines',...NATIONAL_GEOZONE_SOURCES.flatMap(source=>[`${source.id}-zones`,`${source.id}-lines`]),...SWEDEN_POLYGON_SOURCES.flatMap(id=>[`sweden-${id}-fill`,`sweden-${id}-line`]),'sweden-airports',...EXTRA_ZONE_SOURCES.flatMap(item=>[`extra-${item.code}-fill`,`extra-${item.code}-line`])] as const;
 const pendingVectorSources=new WeakMap<MapLibreMap,Set<string>>();
 const loadedVectorSources=new WeakMap<MapLibreMap,Set<string>>();
@@ -588,7 +601,7 @@ function mapStyle(baseMap: BaseMap, zonesVisible: boolean): StyleSpecification {
       'enaire-altitude-aero':{type:'raster',tiles:[arcGisDynamicMapTiles(ENAIRE_AERO,[1,2,10].map(id=>arcGisSimpleFillLayer(id,ENAIRE_ALTITUDE_FILTER,ENAIRE_ALTITUDE_FILL,ENAIRE_ALTITUDE_OUTLINE)))],tileSize:256,bounds:ENAIRE_BOUNDS,attribution:'Altitude-only airspace © ENAIRE / AIS'},
       'enaire-altitude-notam':{type:'raster',tiles:[arcGisDynamicMapTiles(ENAIRE_NOTAM,[arcGisSimpleFillLayer(1,`LOWER_VAL_AGL >= ${ENAIRE_DEFAULT_ALTITUDE_M}`,ENAIRE_ALTITUDE_FILL,ENAIRE_ALTITUDE_OUTLINE)])],tileSize:256,bounds:ENAIRE_BOUNDS,attribution:'Altitude-only NOTAM display © ENAIRE / AIS'},
       'enaire-aero-sites':{type:'raster',tiles:[arcGisMapTiles(ENAIRE_AERO,[0,4])],tileSize:256,bounds:ENAIRE_BOUNDS,attribution:'Aerodromes and model-aircraft sites © ENAIRE / AIS'},
-      france: {type:'raster',tiles:[franceTiles],tileSize:256,bounds:[-63.7,-50,78,51.6],minzoom:6,maxzoom:18,attribution:'<a href="https://www.geoportail.gouv.fr/donnees/restrictions-uas-categorie-ouverte-et-aeromodelisme" target="_blank">Restrictions UAS © IGN / Géoportail</a>'},
+      france: {type:'raster',tiles:[franceTiles],tileSize:256,bounds:[-63.7,-50,78,51.6],minzoom:4,maxzoom:15,attribution:'<a href="https://www.geoportail.gouv.fr/donnees/restrictions-uas-categorie-ouverte-et-aeromodelisme" target="_blank">Restrictions UAS © IGN / Géoportail</a>'},
       uk:{type:'geojson',data:emptyGeoJson,attribution:'<a href="https://nats-uk.ead-it.com/cms-nats/opencms/en/uas-restriction-zones/" target="_blank">NATS UK AIS · effective 3 Sep 2026</a>'},
       'local-import':{type:'geojson',data:emptyGeoJson,attribution:'Local zone file · source details preserved on this device'},
       switzerland:{type:'geojson',data:emptyGeoJson,attribution:'<a href="https://opendata.swiss/en/dataset/geografische-uas-gebiete-der-schweiz" target="_blank">UAS zones © FOCA / geo.admin.ch</a>'},
@@ -853,7 +866,8 @@ export const MapCanvas=forwardRef<MapCanvasHandle,{ location?: Location; weather
   const settingsRef=useRef(settings);
   const overlayTasksRef=useRef({pending:new Set<string>(),done:0,total:0,label:'official overlays'});
   const styleReadyRef=useRef(false);
-  const [baseMap, setBaseMap] = useState<BaseMap>('satellite');
+  const [baseMap, setBaseMap] = useState<BaseMap>(()=>{try{return localStorage.getItem('aeris-basemap')==='streets'?'streets':'satellite'}catch{return 'satellite'}});
+  useEffect(()=>{try{localStorage.setItem('aeris-basemap',baseMap)}catch{}},[baseMap]);
   const baseMapRef=useRef<BaseMap>(baseMap);
   const [revealedMapControl,setRevealedMapControl]=useState<string|null>(null);
   const [mapControlRevealVersion,setMapControlRevealVersion]=useState(0);
@@ -1042,7 +1056,7 @@ export const MapCanvas=forwardRef<MapCanvasHandle,{ location?: Location; weather
     if (!hostRef.current || mapRef.current) return;
     const map = new maplibregl.Map({
       container: hostRef.current,
-      style: mapStyle('satellite', true),
+      style: mapStyle(baseMapRef.current, true),
       // Start from the overview so a selected search result gets a visible globe flight.
       center: [10.2,51.1],
       zoom: 5.1,
@@ -1146,14 +1160,17 @@ export const MapCanvas=forwardRef<MapCanvasHandle,{ location?: Location; weather
     const map=mapRef.current;
     if (!map||previousBaseMap===baseMap) return;
     styleReadyRef.current=false;
-    map.setStyle(mapStyle(baseMap, zonesVisible));
+    map.setStyle(mapStyle(baseMap, zonesVisible),{diff:false});
     if(mapShouldUseOffline())window.setTimeout(()=>void syncOfflinePackage(location),0);
   }, [baseMap]);
 
   useEffect(()=>{
     const map=mapRef.current;if(!map)return;
-    for(const id of ZONE_LAYER_IDS)if(map.getLayer(id))map.setLayoutProperty(id,'visibility',zonesVisible?'visible':'none');
-  },[zonesVisible,loaded,baseMap]);
+    applyZoneGate(map,zonesVisible,Boolean(settings.limitZoneZoom));
+    const onMove=()=>applyZoneGate(map,zonesVisibleRef.current,Boolean(settingsRef.current.limitZoneZoom));
+    map.on('zoomend',onMove);map.on('moveend',onMove);
+    return()=>{map.off('zoomend',onMove);map.off('moveend',onMove)};
+  },[zonesVisible,loaded,baseMap,settings.limitZoneZoom]);
 
   useEffect(() => {
     const map = mapRef.current;
@@ -1179,7 +1196,7 @@ export const MapCanvas=forwardRef<MapCanvasHandle,{ location?: Location; weather
   const weatherModes:{id:string;label:string;layers:WeatherLayer[];icon:typeof CloudSun}[]=[
     {id:'weather',label:t(settings.language,'weather'),layers:['weather'],icon:CloudSun},
     {id:'wind',label:flightLabels.wind,layers:['wind'],icon:Wind},
-    {id:'both',label:labels.weatherWind,layers:['weather','wind'],icon:Wind},
+    {id:'both',label:labels.weatherWind,layers:['weather','wind'],icon:WeatherWindIcon as unknown as typeof CloudSun},
     {id:'temperature',label:modeLabels.temperature,layers:['temperature'],icon:Thermometer},
     {id:'off',label:modeLabels.off,layers:[],icon:Ban}
   ];
@@ -1221,8 +1238,8 @@ export const MapCanvas=forwardRef<MapCanvasHandle,{ location?: Location; weather
     {weatherVisible&&radarNotice&&<div className="mapWeatherStatus warning"><CloudRain/> {radarNotice}</div>}
     {offlineNotice&&<div className="mapOfflineStatus"><WifiOff/> {offlineNotice}{navigator.onLine&&isOfflineTestMode()&&<button onClick={()=>setOfflineTestMode(false)}>Exit test</button>}</div>}
     <div className="mapStyleControl" aria-label="Map display controls">
-      <button data-map-control="satellite" className={`${baseMap === 'satellite' ? 'active ' : ''}${revealedMapControl==='satellite'?'revealed':''}`} onClick={() => {setBaseMap('satellite');revealMapControl('satellite')}} aria-label={labels.satellite}><Satellite size={16}/><span>{labels.satellite}</span></button>
-      <button data-map-control="streets" className={`${baseMap === 'streets' ? 'active ' : ''}${revealedMapControl==='streets'?'revealed':''}`} onClick={() => {setBaseMap('streets');revealMapControl('streets')}} aria-label={labels.streets}><MapIcon size={16}/><span>{labels.streets}</span></button>
+      <button data-map-control="satellite" className={`${baseMap === 'satellite' ? 'active ' : ''}${revealedMapControl==='satellite'?'revealed':''}`} onClick={() => {setBaseMap('satellite');revealMapControl('satellite')}} aria-pressed={baseMap==='satellite'} aria-label={labels.satellite}><Satellite size={16}/><span>{labels.satellite}</span></button>
+      <button data-map-control="streets" className={`${baseMap === 'streets' ? 'active ' : ''}${revealedMapControl==='streets'?'revealed':''}`} onClick={() => {setBaseMap('streets');revealMapControl('streets')}} aria-pressed={baseMap==='streets'} aria-label={labels.streets}><MapIcon size={16}/><span>{labels.streets}</span></button>
       <button data-map-control="zones" className={`${zonesVisible ? 'active zones ' : ''}${revealedMapControl==='zones'?'revealed':''}`} onClick={() => {setZonesVisible(value => !value);revealMapControl('zones')}} aria-pressed={zonesVisible} aria-label={labels.zones}><Layers3 size={16}/><span>{labels.zones}</span></button>
       <button data-map-control="weather" className={`${weatherVisible?'active weather ':''}${revealedMapControl==='weather'?'revealed':''}`} onClick={() => {cycleWeatherMode();revealMapControl('weather')}} aria-pressed={weatherVisible} aria-label={`${activeWeatherMode.label}. ${modeLabels.switchTo} ${weatherModes[(weatherModes.findIndex(mode=>mode.id===activeWeatherMode.id)+1)%weatherModes.length].label}`} title={`${modeLabels.mode}: ${activeWeatherMode.label} · ${modeLabels.switchTo}`}><activeWeatherMode.icon size={16}/><span>{activeWeatherMode.label}</span></button>
     </div>
