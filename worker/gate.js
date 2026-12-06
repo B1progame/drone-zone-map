@@ -144,6 +144,11 @@ export default {
       return loginPage(true);
     }
 
+    // Home-screen icons and manifest are fetched without the cookie; they hold only the logo.
+    if (request.method === 'GET' && /^\/(icons\/private-[\w-]+\.png|manifest-private\.webmanifest|favicon-private\.svg)$/.test(url.pathname)) {
+      return env.ASSETS.fetch(request);
+    }
+
     if (await validToken(env.GATE_PASSWORD, readCookie(request, COOKIE))) {
       const res = await env.ASSETS.fetch(request);
       const out = new Response(res.body, res);

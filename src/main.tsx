@@ -17,6 +17,10 @@ import './motion.css';
 import App from './App';
 if(__PRIVATE__){
  document.documentElement.classList.add('private-build');document.title='Aeris Private';
+ {const b=import.meta.env.BASE_URL;
+  document.querySelector<HTMLLinkElement>('link[rel="apple-touch-icon"]')?.setAttribute('href',`${b}icons/private-apple-touch-icon.png`);
+  document.querySelector<HTMLLinkElement>('link[rel="manifest"]')?.setAttribute('href',`${b}manifest-private.webmanifest`);
+  const t=document.createElement('meta');t.name='apple-mobile-web-app-title';t.content='Aeris Private';document.head.appendChild(t)}
  document.querySelectorAll<HTMLLinkElement>('link[rel="icon"],link[rel="shortcut icon"]').forEach(link=>{link.href=`${import.meta.env.BASE_URL}favicon-private.svg`});
  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  if(false){
