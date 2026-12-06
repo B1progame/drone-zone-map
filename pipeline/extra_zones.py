@@ -29,11 +29,11 @@ def fetch(feed, fmt):
         base = feed.split('?')[0].rstrip('/')
         if not base.endswith('/query'): base += '/query'
         while True:
-            q = urllib.parse.urlencode({'where': '1=1', 'outFields': '*', 'outSR': 4326, 'f': 'geojson', 'resultOffset': offset, 'resultRecordCount': 1000})
+            q = urllib.parse.urlencode({'where': '1=1', 'outFields': '*', 'outSR': 4326, 'f': 'geojson', 'resultOffset': offset, 'resultRecordCount': PAGE})
             page = json.loads(get(base + '?' + q))
             got = page.get('features', [])
             feats += got
-            if len(got) < 1 or not page.get('exceededTransferLimit') and len(got) < 1000: break
+            if len(got) < 1 or not page.get('exceededTransferLimit') and len(got) < PAGE: break
             offset += len(got)
             if offset > 50000: break
         return {'type': 'FeatureCollection', 'features': feats}
@@ -44,6 +44,8 @@ def circle(lng, lat, r, n=48):
     dl = r / (111320 * max(math.cos(math.radians(lat)), 0.01))
     dt = r / 110540
     return [[[lng + dl * math.cos(2 * math.pi * k / n), lat + dt * math.sin(2 * math.pi * k / n)] for k in range(n + 1)]]
+
+PAGE = int(__import__('os').environ.get('AERIS_PAGE', '1000'))
 
 def ed269(d):
     """EUROCAE ED-269 UAS geographical zone JSON -> GeoJSON features."""
@@ -88,7 +90,7 @@ def normalise(data, kind):
         g = f.get('geometry')
         if not g or g.get('type') not in ('Polygon', 'MultiPolygon'): continue
         p = f.get('properties') or {}
-        name = first(p, ['name', 'sitename', 'featurename', 'fna', 'nam', 'gna', 'unit_name', 'unitname', 'parkname', 'park_name', 'nomb_ap', 'nombre_anp', 'nom_anp', 'anp_nomb', 'name_e', 'prot_name', 'designation', 'nom', 'ident', 'identifier', 'title', 'zone_name', 'nombre', 'naam', 'nazwa', 'nazev', 'callsign', 'airspace_name', 'txtname', 'id']) or next((str(v) for v in p.values() if isinstance(v, str) and v.strip()), f'Zone {i+1}')
+        name = first(p, ['name', 'nca_name', 'nlcs_name', 'label', 'wildernessname', 'sitename', 'featurename', 'fna', 'nam', 'gna', 'unit_name', 'unitname', 'parkname', 'park_name', 'nomb_ap', 'nombre_anp', 'nom_anp', 'anp_nomb', 'name_e', 'prot_name', 'designation', 'nom', 'ident', 'identifier', 'title', 'zone_name', 'nombre', 'naam', 'nazwa', 'nazev', 'callsign', 'airspace_name', 'txtname', 'id']) or next((str(v) for v in p.values() if isinstance(v, str) and v.strip()), f'Zone {i+1}')
         typ = first(p, ['type', 'class', 'category', 'typ', 'restriction', 'zone_type', 'kind', 'airspace_class', 'classification', 'zonetype', 'codetype']) or kind
         lower = first(p, ['lower', 'lower_limit', 'lowerlimit', 'floor', 'min_alt', 'altitude_min', 'lowerlimitvalue'])
         upper = first(p, ['upper', 'upper_limit', 'upperlimit', 'ceiling', 'max_alt', 'altitude_max', 'upperlimitvalue'])

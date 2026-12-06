@@ -205,7 +205,7 @@ def europe():
         try: generic(*row)
         except BaseException as e: print(row[0], 'failed:', e)
 
-OPENAIP = {'AU':'Australia','JP':'Japan','CN':'China','HK':'Hong Kong','MY':'Malaysia','TH':'Thailand','PH':'Philippines','ID':'Indonesia','IN':'India','AE':'United Arab Emirates','SA':'Saudi Arabia','IL':'Israel','TR':'Turkey','QA':'Qatar','ZA':'South Africa','KE':'Kenya','MA':'Morocco','RW':'Rwanda','MU':'Mauritius','LK':'Sri Lanka','NP':'Nepal','PK':'Pakistan','LA':'Laos','MM':'Myanmar','MN':'Mongolia','KZ':'Kazakhstan','UZ':'Uzbekistan','BH':'Bahrain','OM':'Oman','IR':'Iran','TN':'Tunisia','DZ':'Algeria','NA':'Namibia','BW':'Botswana','MZ':'Mozambique','SN':'Senegal','CM':'Cameroon','MG':'Madagascar','PG':'Papua New Guinea','PF':'French Polynesia','NC':'New Caledonia','VU':'Vanuatu','MV':'Maldives','BN':'Brunei','TL':'Timor-Leste','LY':'Libya','AO':'Angola','IT':'Italy','BE':'Belgium','HR':'Croatia','BA':'Bosnia and Herzegovina','RS':'Serbia','MK':'North Macedonia','AL':'Albania','GR':'Greece','PL':'Poland','CZ':'Czechia','RO':'Romania','HU':'Hungary','LT':'Lithuania','EE':'Estonia','MD':'Moldova','IS':'Iceland','MT':'Malta','BY':'Belarus','MX':'Mexico','CL':'Chile','CO':'Colombia','UY':'Uruguay','PY':'Paraguay','VE':'Venezuela','AZ':'Azerbaijan','GE':'Georgia','AM':'Armenia','TJ':'Tajikistan','AF':'Afghanistan','SC':'Seychelles'}
+OPENAIP = {'AU':'Australia','JP':'Japan','CN':'China','HK':'Hong Kong','MY':'Malaysia','TH':'Thailand','PH':'Philippines','ID':'Indonesia','IN':'India','AE':'United Arab Emirates','SA':'Saudi Arabia','IL':'Israel','TR':'Turkey','QA':'Qatar','ZA':'South Africa','KE':'Kenya','MA':'Morocco','RW':'Rwanda','MU':'Mauritius','LK':'Sri Lanka','NP':'Nepal','PK':'Pakistan','LA':'Laos','MM':'Myanmar','MN':'Mongolia','KZ':'Kazakhstan','UZ':'Uzbekistan','BH':'Bahrain','OM':'Oman','IR':'Iran','TN':'Tunisia','DZ':'Algeria','NA':'Namibia','BW':'Botswana','MZ':'Mozambique','SN':'Senegal','CM':'Cameroon','MG':'Madagascar','PG':'Papua New Guinea','PF':'French Polynesia','NC':'New Caledonia','VU':'Vanuatu','MV':'Maldives','BN':'Brunei','TL':'Timor-Leste','LY':'Libya','AO':'Angola','IT':'Italy','BE':'Belgium','HR':'Croatia','BA':'Bosnia and Herzegovina','RS':'Serbia','MK':'North Macedonia','AL':'Albania','GR':'Greece','PL':'Poland','CZ':'Czechia','RO':'Romania','HU':'Hungary','LT':'Lithuania','EE':'Estonia','MD':'Moldova','IS':'Iceland','MT':'Malta','BY':'Belarus','MX':'Mexico','CL':'Chile','CO':'Colombia','UY':'Uruguay','PY':'Paraguay','VE':'Venezuela','AZ':'Azerbaijan','GE':'Georgia','AM':'Armenia','TJ':'Tajikistan','AF':'Afghanistan','SC':'Seychelles','US':'United States','CA':'Canada'}
 # OpenAIP airspace type codes kept: restricted, danger, prohibited, CTR, protected, ATZ-style zones, heli traffic zones, TFR
 ASP_TYPES = {1: ('Restricted airspace', 'blocked'), 2: ('Danger area', 'blocked'), 3: ('Prohibited airspace', 'blocked'), 4: ('Control zone (CTR)', 'authorization'), 8: ('Aerodrome traffic zone', 'authorization'), 14: ('Protected area', 'authorization'), 15: ('Helicopter traffic zone', 'authorization'), 26: ('Temporary flight restriction', 'blocked')}
 UNITS = {0: 'm', 1: 'ft', 6: 'FL'}
@@ -215,8 +215,9 @@ def lim(v):
     if not v: return None
     return f"{v.get('value')} {UNITS.get(v.get('unit'), '')} {DATUM.get(v.get('referenceDatum'), '')}".strip()
 
-def openaip(taken):
+def openaip(taken, only=None):
     for cc, country in OPENAIP.items():
+        if only and cc not in only: continue
         try:
             d = json.loads(dl(f'https://s3.openaip.net/openaip-system-exports/{cc.lower()}_asp.geojson', f'asp_{cc}.json').read_bytes())
             fs = []
@@ -225,7 +226,7 @@ def openaip(taken):
                 if t not in ASP_TYPES or not g or g['type'] not in ('Polygon', 'MultiPolygon'): continue
                 low = p.get('lowerLimit') or {}
                 if low.get('value', 0) not in (0, None) and low.get('referenceDatum') != 0: continue  # only zones that reach the ground
-                g = simp_geom(g, 0.0005)
+                g = simp_geom(g, 0.0015 if cc in ('US', 'CA') else 0.0005)
                 if not g: continue
                 g['coordinates'] = ez.rnd(g['coordinates'], 4)
                 label, sev = ASP_TYPES[t]
@@ -268,6 +269,11 @@ AMERICAS = [
  ('US-NPS', 'United States (national parks)', 'National Park Service', 'https://services1.arcgis.com/fBc8EJBxQRMcHlei/arcgis/rest/services/National_Park_Service_Boundaries/FeatureServer/0', 'arcgis', 'https://www.nps.gov/', 'National park units (drones prohibited)', 0.002),
  ('US-FWS', 'United States (wildlife refuges)', 'US Fish and Wildlife Service', 'https://services.arcgis.com/QVENGdaPbd4LUkLV/arcgis/rest/services/National_Wildlife_Refuge_System_Boundaries/FeatureServer/0', 'arcgis', 'https://www.fws.gov/', 'National wildlife refuges (drones restricted)', 0.002),
  ('US-DOD', 'United States (military bases)', 'DoD / BTS', 'https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_Military_Bases/FeatureServer/0', 'arcgis', 'https://www.bts.gov/', 'Military installations', 0.001),
+ ('US-WILD', 'United States (national wilderness areas)', 'US Forest Service', 'https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_Wilderness_01/MapServer/0', 'arcgis', 'https://data.fs.usda.gov/geodata/', 'Wilderness areas (aircraft and drones prohibited)', 0.004),
+ ('US-BLM-NM', 'United States (BLM monuments and conservation areas)', 'Bureau of Land Management', 'https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_NLCS_NM_NCA_poly/MapServer/0', 'arcgis', 'https://www.blm.gov/', 'National monuments and conservation areas', 0.004),
+ ('US-BLM-WLD', 'United States (BLM wilderness)', 'Bureau of Land Management', 'https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_NLCS_WLD_WSA/MapServer/0', 'arcgis', 'https://www.blm.gov/', 'Wilderness areas (drones prohibited)', 0.004),
+ ('CA-AB', 'Canada (Alberta parks)', 'Alberta Parks', 'https://geospatial.alberta.ca/titan/rest/services/boundary/parks_protected_areas_alberta/FeatureServer/0', 'arcgis', 'https://www.albertaparks.ca/', 'Provincial parks and protected areas', 0.004),
+ ('MX-ANP', 'Mexico (federal protected areas)', 'CONANP', 'https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/CONAMP_Federal_Protected_Areas_in_Mexico_2026/FeatureServer/1', 'arcgis', 'https://www.gob.mx/conanp', 'Federal protected natural areas', 0.004),
  ('CA-NP', 'Canada (national parks)', 'Parks Canada', 'https://services.arcgis.com/wjcPoefzjpzCgffS/arcgis/rest/services/Canada_National_Parks/FeatureServer/0', 'arcgis', 'https://parks.canada.ca/', 'National parks (drones prohibited)', 0.004),
  ('CA-BC', 'Canada (British Columbia parks)', 'BC Parks', 'https://openmaps.gov.bc.ca/geo/pub/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=pub:WHSE_TANTALIS.TA_PARK_ECORES_PA_SVW&outputFormat=application/json&srsName=EPSG:4326', 'geojson', 'https://bcparks.ca/', 'Provincial parks and protected areas', 0.002),
  ('AR-AP', 'Argentina (protected areas)', 'IGN Argentina', 'https://wms.ign.gob.ar/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=ign:area_protegida&outputFormat=application/json', 'geojson', 'https://www.ign.gob.ar/', 'Protected natural areas', 0.003),
@@ -275,8 +281,9 @@ AMERICAS = [
  ('CR', 'Costa Rica', 'DGAC / owner of ArcGIS layer', 'https://services.arcgis.com/LjCtRQt1uf8M6LGR/arcgis/rest/services/Mapa_de_espacios_regulados_o_restringidos_para_la_operaci%C3%B3n_de_RPAS_en_Costa_Rica_WFL1/FeatureServer/0', 'arcgis', 'https://www.dgac.go.cr/', 'RPAS regulated or restricted spaces', 0.0003),
 ]
 
-def americas():
+def americas(only=None):
     for code, country, authority, feed, fmt, official, kind, tol in AMERICAS:
+        if only and code not in only: continue
         try:
             generic(code, country, authority, feed, fmt, official, kind, tol)
             m = json.loads(ez.MANIFEST.read_text(encoding='utf-8'))
@@ -409,9 +416,10 @@ def promote_public():
 
 if __name__ == '__main__':
     a = sys.argv[1:]
-    for step in (() if 'openaip-only' in a else (brazil, woomera, taiwan, japan, nz, europe, hongkong, nsw, americas, ontario, argentina_military, slovakia, slovenia)):
+    if 'only' in a: americas([x for x in a if x != 'only']); sys.exit(0)
+    for step in (() if ('openaip-only' in a or 'only' in a) else (brazil, woomera, taiwan, japan, nz, europe, hongkong, nsw, americas, ontario, argentina_military, slovakia, slovenia)):
         try: step()
         except Exception as e: print(step.__name__, 'failed:', e)
     taken = {x['code'] for x in json.loads(ez.MANIFEST.read_text(encoding='utf-8'))} | {'NZ'}
-    openaip(taken)
+    openaip(taken, [x for x in a if len(x) == 2 and x.isupper()] or None)
     promote_public()
