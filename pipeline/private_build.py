@@ -112,20 +112,44 @@ def woomera():
 
 def taiwan():
     idx = dl('https://www.caa.gov.tw/FileAtt.ashx?lang=1&id=25064', 'tw.csv').read_text(encoding='utf-8-sig').splitlines()[1:]
-    ids = []
+    ids, label = [], {}
     for ln in idx:
         m = re.search(r'id=(\d+)', ln)
-        if m and int(m.group(1)) not in ids: ids.append(int(m.group(1)))
+        if m and int(m.group(1)) not in ids: ids.append(int(m.group(1))); label[int(m.group(1))] = ln.split(',')[0].strip()
     fs = []
     for i in ids[:40]:
         try: txt = dl(f'https://www.caa.gov.tw/FileAtt.ashx?lang=1&id={i}', f'tw{i}.kml').read_text(encoding='utf-8')
         except Exception: continue
-        for pm in re.findall(r'<Placemark>.*?</Placemark>', txt, re.S):
+        for pm in re.findall(r'<Placemark[ >].*?</Placemark>', txt, re.S):
             nm = re.search(r'<name>(.*?)</name>', pm, re.S); nm = re.sub(r'<.*?>|\s+', ' ', nm.group(1)).strip() if nm else 'Restricted area'
+            if re.fullmatch(r'\d*', nm): nm = 'Restricted area ' + label.get(i, 'Taipei FIR')
             for r in kml_rings(pm):
                 g = simp_geom({'type': 'Polygon', 'coordinates': [r]}, 0.0005)
                 if g and not any(f['properties']['name'] == nm and f['geometry'] == g for f in fs): fs.append(feat(len(fs), nm, 'Restricted area', g, 'blocked'))
     register('TW', 'Taiwan', 'Civil Aeronautics Administration', fs, 'Restricted areas (Taipei FIR, 2018 data)', 'https://www.caa.gov.tw/', 'caa.gov.tw FileAtt 25064', 'Taiwan Open Government Data License v1.0')
+
+def nz():
+    import urllib.parse
+    feed = 'https://services1.arcgis.com/3JjYDyG3oajxU6HO/ArcGIS/rest/services/DOC_CMS_Air_Access_Zones/FeatureServer/0'
+    pubf = []
+    for ft in arcgis_pages(feed, 0.001, size=1000):
+        pr = ft.get('properties') or {}
+        zone = str(pr.get('CMS_AIRZONE') or '').title()
+        if zone.lower() in ('', 'green') or not ft.get('geometry'): continue
+        g = simp_geom(ft['geometry'], 0.0008)
+        if not g: continue
+        g['coordinates'] = ez.rnd(g['coordinates'], 4)
+        area = str(pr.get('CMS_AREA') or 'New Zealand').strip()
+        sev = 'blocked' if zone.lower() == 'red' else 'warning'
+        pubf.append({'type': 'Feature', 'geometry': g, 'properties': {'id': str(len(pubf)), 'name': f'{area}: {zone} access zone', 'type': 'Aircraft access zones on conservation land', 'lower': None, 'upper': None, 'message': f'DOC aircraft access zone: {zone}. Check the Department of Conservation access rules before flying here.', 'sev': sev}})
+    out = ez.ROOT / 'public' / 'data' / 'zones' / 'extra' / 'NZ.geojson'
+    out.write_text(json.dumps({'type': 'FeatureCollection', 'features': pubf}, separators=(',', ':'), ensure_ascii=False), encoding='utf-8')
+    man = ez.ROOT / 'src' / 'data' / 'extraZones.json'
+    m = json.loads(man.read_text(encoding='utf-8'))
+    for x in m:
+        if x['code'] == 'NZ': x['bounds'] = ez.bounds(pubf)
+    man.write_text(json.dumps(m, indent=1, ensure_ascii=False), encoding='utf-8')
+    print('NZ', len(pubf), 'features', out.stat().st_size // 1024, 'KB', flush=True)
 
 def japan():
     z = dl('https://nlftp.mlit.go.jp/ksj/gml/data/A16/A16-15/A16-15_GML.zip', 'jp.zip')
@@ -163,7 +187,10 @@ EUROPE = [
 ]
 
 def generic(code, country, authority, feed, fmt, official, kind='Drone zones', tol=0.0001):
-    feats = ez.normalise(ez.fetch(feed, fmt), kind)
+    raw = ez.fetch(feed, fmt)
+    if code == 'CR':
+        for ft in raw['features']: ft['properties']['name'] = 'RPAS regulated zone, map sheet ' + str(ft['properties'].get('NOM_HOJ'))
+    feats = ez.normalise(raw, kind)
     out = []
     for f in feats:
         g = simp_geom(f['geometry'], tol)
@@ -221,13 +248,17 @@ def hongkong():
     register('HK', 'Hong Kong', 'Civil Aviation Department', fs, 'Restricted flying zones', 'https://esua.cad.gov.hk/', 'esua.cad.gov.hk droneMap getData', 'No licence stated (private use)', ['HK'])
 
 def nsw():
-    d = json.loads(dl('https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Planning/Protection/MapServer/6/query?where=1%3D1&outFields=*&outSR=4326&f=geojson', 'nsw.json').read_bytes())
+    feats = arcgis_pages('https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Planning/Protection/MapServer/6', 0, size=1000)
     fs = []
-    for ft in d['features']:
+    for ft in feats:
         g = ft.get('geometry')
         if not g or g['type'] not in ('Polygon', 'MultiPolygon'): continue
         g = simp_geom(g, 0.0003)
-        if g: g['coordinates'] = ez.rnd(g['coordinates'], 4); fs.append(feat(len(fs), 'Airport obstacle limitation surface', 'Airport protection surface', g, 'authorization'))
+        if not g: continue
+        g['coordinates'] = ez.rnd(g['coordinates'], 4); pr = ft.get('properties') or {}
+        lga = str(pr.get('LGA_NAME') or '').title()
+        hh = f"Planning height limit {pr.get('MINIMUM_HEIGHT')} to {pr.get('MAXIMUM_HEIGHT')} m AHD." if pr.get('MAXIMUM_HEIGHT') is not None else None
+        fs.append(feat(len(fs), f"Obstacle limitation surface, {lga}" if lga else 'Obstacle limitation surface', 'Airport protection surface', g, 'authorization', hh))
     register('AU-NSW', 'Australia (New South Wales)', 'NSW Planning', fs, 'Airport protection surfaces', 'https://www.planning.nsw.gov.au/', 'NSW Planning Protection MapServer/6', 'CC BY 3.0 AU')
 
 AMERICAS = [
@@ -239,10 +270,7 @@ AMERICAS = [
  ('US-DOD', 'United States (military bases)', 'DoD / BTS', 'https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_Military_Bases/FeatureServer/0', 'arcgis', 'https://www.bts.gov/', 'Military installations', 0.001),
  ('CA-NP', 'Canada (national parks)', 'Parks Canada', 'https://services.arcgis.com/wjcPoefzjpzCgffS/arcgis/rest/services/Canada_National_Parks/FeatureServer/0', 'arcgis', 'https://parks.canada.ca/', 'National parks (drones prohibited)', 0.004),
  ('CA-BC', 'Canada (British Columbia parks)', 'BC Parks', 'https://openmaps.gov.bc.ca/geo/pub/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=pub:WHSE_TANTALIS.TA_PARK_ECORES_PA_SVW&outputFormat=application/json&srsName=EPSG:4326', 'geojson', 'https://bcparks.ca/', 'Provincial parks and protected areas', 0.002),
- ('CA-ON', 'Canada (Ontario provincial parks)', 'Ontario Parks', 'https://ws.lioservices.lrc.gov.on.ca/arcgis2/rest/services/LIO_OPEN_DATA/LIO_Open03/MapServer/4', 'arcgis', 'https://www.ontarioparks.com/', 'Provincial parks', 0.002),
  ('AR-AP', 'Argentina (protected areas)', 'IGN Argentina', 'https://wms.ign.gob.ar/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=ign:area_protegida&outputFormat=application/json', 'geojson', 'https://www.ign.gob.ar/', 'Protected natural areas', 0.003),
- ('AR-MIL', 'Argentina (military installations)', 'IGN Argentina', 'https://wms.ign.gob.ar/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=ign:instalacion_militar_SU001&outputFormat=application/json', 'geojson', 'https://www.ign.gob.ar/', 'Military installations', 0.001),
- ('CO-PNN', 'Colombia (protected areas)', 'Parques Nacionales Naturales', 'https://mapas.parquesnacionales.gov.co/arcgis/rest/services/pnn/runap/MapServer/0', 'arcgis', 'https://www.parquesnacionales.gov.co/', 'Protected areas (RUNAP)', 0.003),
  ('PE-ANP', 'Peru (protected areas)', 'SERNANP', 'https://geoservicios.sernanp.gob.pe/arcgis/rest/services/servicios_ogc/peru_sernanp_0102/MapServer/0', 'arcgis', 'https://www.gob.pe/sernanp', 'Protected natural areas', 0.003),
  ('CR', 'Costa Rica', 'DGAC / owner of ArcGIS layer', 'https://services.arcgis.com/LjCtRQt1uf8M6LGR/arcgis/rest/services/Mapa_de_espacios_regulados_o_restringidos_para_la_operaci%C3%B3n_de_RPAS_en_Costa_Rica_WFL1/FeatureServer/0', 'arcgis', 'https://www.dgac.go.cr/', 'RPAS regulated or restricted spaces', 0.0003),
 ]
@@ -287,7 +315,7 @@ def argentina_military():
         g = ft.get('geometry')
         if not g or g['type'] != 'Point': continue
         p = ft.get('properties') or {}
-        fs.append(feat(len(fs), str(p.get('fna') or 'Instalacion militar'), 'Military installation (about 500 m around the point)', {'type': 'Polygon', 'coordinates': ez.rnd(ez.circle(g['coordinates'][0], g['coordinates'][1], 500, 24), 5)}, 'blocked', 'Position is a point; the 500 m radius is an approximation, not an official boundary.'))
+        fs.append(feat(len(fs), str(p.get('fna') or p.get('gna') or p.get('nam') or ('Instalacion militar ' + str(p.get('gid', len(fs))))), 'Military installation (about 500 m around the point)', {'type': 'Polygon', 'coordinates': ez.rnd(ez.circle(g['coordinates'][0], g['coordinates'][1], 500, 24), 5)}, 'blocked', 'Position is a point; the 500 m radius is an approximation, not an official boundary.'))
     register('AR-MIL', 'Argentina (military installations)', 'IGN Argentina', fs, 'Military installations (approximate)', 'https://www.ign.gob.ar/', 'IGN WFS instalacion_militar_SU001', 'Ley 27.275 free reuse')
 
 def kml_zone(code, country, authority, kml_text, official, feed, tol=0.0004):
@@ -295,6 +323,10 @@ def kml_zone(code, country, authority, kml_text, official, feed, tol=0.0004):
     for pm in re.findall(r'<Placemark[ >].*?</Placemark>', kml_text, re.S):
         nm = re.search(r'<name>(.*?)</name>', pm, re.S); nm = re.sub(r'<.*?>|\s+', ' ', nm.group(1)).strip() if nm else 'UAS zone'
         ds = re.search(r'<description>(.*?)</description>', pm, re.S)
+        if re.fullmatch(r'\d+', nm) and ds:
+            m2 = re.search(r'Naziv</td>\s*<td[^>]*>(.*?)</td>', ds.group(1), re.S) or re.search(r'Naziv\W+(\w[^<]{1,80})', ds.group(1))
+            if m2: nm = re.sub(r'<.*?>|\s+', ' ', m2.group(1)).strip()
+            else: nm = 'UAS zone ' + nm
         ds = re.sub(r'<.*?>|\s+', ' ', re.sub(r'<!\[CDATA\[|\]\]>', '', ds.group(1))).strip()[:300] if ds else None
         for r in kml_rings(pm):
             g = simp_geom({'type': 'Polygon', 'coordinates': [r]}, tol)
@@ -377,7 +409,7 @@ def promote_public():
 
 if __name__ == '__main__':
     a = sys.argv[1:]
-    for step in (brazil, woomera, taiwan, japan, europe, hongkong, nsw, americas, ontario, argentina_military, slovakia, slovenia):
+    for step in (brazil, woomera, taiwan, japan, nz, europe, hongkong, nsw, americas, ontario, argentina_military, slovakia, slovenia):
         try: step()
         except Exception as e: print(step.__name__, 'failed:', e)
     taken = {x['code'] for x in json.loads(ez.MANIFEST.read_text(encoding='utf-8'))} | {'NZ'}
