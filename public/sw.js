@@ -1,4 +1,4 @@
-const VERSION='aeris-shell-v22';
+const VERSION='aeris-shell-v23';
 const RUNTIME='aeris-runtime-v9';
 const SHELL=['./','./index.html','./manifest.webmanifest','./icons/apple-touch-icon.png','./icons/aeris-192.png','./icons/aeris-512.png','./data/sources/countries.json'];
 

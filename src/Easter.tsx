@@ -47,7 +47,7 @@ export function Easter({ page }: { page: string }) {
   };
 
   return <>
-    {page !== 'map' && <button className="miniDrone" onClick={poke} aria-label="Tiny drone. Tap it.">
+    {page === 'home' && <button className="miniDrone" onClick={poke} aria-label="Tiny drone. Tap it.">
       <span className="miniDroneBob" key={spin} style={{ animation: spin ? 'mdFlip .8s var(--hx-ease)' : undefined }}><DroneSvg/></span>
     </button>}
     {swarm && page !== 'map' && [1, 2, 3, 4, 5].map(i => <span className="miniDrone swarm" style={{ '--i': i } as React.CSSProperties} key={i} aria-hidden="true"><span className="miniDroneBob"><DroneSvg small/></span></span>)}

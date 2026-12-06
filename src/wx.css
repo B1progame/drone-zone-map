@@ -150,3 +150,20 @@
  .maplibregl-ctrl-attrib:not(.maplibregl-compact-show){width:30px;height:30px;padding:0!important;display:grid;place-items:center}
 }
 @media(max-width:680px){.maplibregl-ctrl-attrib.maplibregl-compact-show{max-height:64px;overflow:auto!important}}
+
+/* Weather screenshot fixes: solid header, aligned best-window cards, solid dock */
+@media(max-width:680px){
+ .dock{background:linear-gradient(135deg,rgba(33,34,38,.96),rgba(15,15,18,.96))!important;-webkit-backdrop-filter:blur(22px)!important;backdrop-filter:blur(22px)!important}
+ .wxPage,.libPage{padding-bottom:calc(140px + var(--sab))!important}
+ .wxBest>div{grid-template-columns:1fr!important}
+}
+.wxBest button{text-align:left!important;justify-items:start!important;align-items:start!important;place-content:start!important;display:grid!important}
+.wxBest button *{text-align:left!important}
+.wxHint{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;white-space:nowrap}
+
+/* Acrylic header that fades out at its lower edge */
+.app:not(.page-map) header{background:transparent!important;border-bottom:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;isolation:isolate}
+.app:not(.page-map) header::before{content:'';position:absolute;left:0;right:0;top:0;bottom:-26px;z-index:-1;pointer-events:none;
+ background:linear-gradient(180deg,rgba(14,15,19,.82) 0%,rgba(14,15,19,.62) 55%,rgba(14,15,19,0) 100%);
+ -webkit-backdrop-filter:blur(20px) saturate(1.5);backdrop-filter:blur(20px) saturate(1.5);
+ -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 58%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 58%,transparent 100%)}
