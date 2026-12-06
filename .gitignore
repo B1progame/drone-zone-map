@@ -17,3 +17,8 @@ exports/
 private/
 private-data/
 graphify-out/
+
+# private feeds: owner use only, never published
+src/data/private/
+public/data/zones/private/
+.private-cache/

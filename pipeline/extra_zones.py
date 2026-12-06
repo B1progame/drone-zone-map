@@ -8,8 +8,9 @@ Original properties are kept under _orig; the app reads name, type, lower, upper
 import json, re, sys, urllib.parse, urllib.request, datetime, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-OUT = ROOT / 'public' / 'data' / 'zones' / 'extra'
-MANIFEST = ROOT / 'src' / 'data' / 'extraZones.json'
+PRIVATE = bool(__import__('os').environ.get('AERIS_PRIVATE'))
+OUT = ROOT / 'public' / 'data' / 'zones' / ('private' if PRIVATE else 'extra')
+MANIFEST = ROOT / 'src' / 'data' / ('private/extraZonesPrivate.json' if PRIVATE else 'extraZones.json')
 UA = {'User-Agent': 'Mozilla/5.0 (Aeris data build)'}
 
 def get(url, timeout=90):
@@ -18,6 +19,8 @@ def get(url, timeout=90):
 def fetch(feed, fmt):
     if fmt == 'geojson':
         return json.loads(get(feed))
+    if fmt == 'ed269':
+        return ed269(json.loads(get(feed)))
     if fmt == 'wfs':
         return json.loads(get(feed))
     if fmt == 'arcgis':
@@ -34,6 +37,31 @@ def fetch(feed, fmt):
             if offset > 50000: break
         return {'type': 'FeatureCollection', 'features': feats}
     raise SystemExit('unsupported format ' + fmt)
+
+def circle(lng, lat, r, n=48):
+    import math
+    dl = r / (111320 * max(math.cos(math.radians(lat)), 0.01))
+    dt = r / 110540
+    return [[[lng + dl * math.cos(2 * math.pi * k / n), lat + dt * math.sin(2 * math.pi * k / n)] for k in range(n + 1)]]
+
+def ed269(d):
+    """EUROCAE ED-269 UAS geographical zone JSON -> GeoJSON features."""
+    out = []
+    for z in d.get('features') or d.get('UASZoneList') or []:
+        z = z.get('properties', z) if isinstance(z, dict) else z
+        for g in z.get('geometry', []) or []:
+            h = g.get('horizontalProjection') or {}
+            if h.get('type') == 'Circle':
+                c = h.get('center'); coords = circle(c[0], c[1], float(h.get('radius', 0)))
+            elif h.get('type') == 'Polygon': coords = h['coordinates']
+            else: continue
+            u = (g.get('uomDimensions') or 'm').lower()
+            fm = lambda v: None if v is None else f'{v} {u} {g.get("upperVerticalReference", "")}'.strip()
+            out.append({'type': 'Feature', 'geometry': {'type': 'Polygon', 'coordinates': coords},
+                        'properties': {'name': z.get('name') or z.get('identifier'), 'type': z.get('restriction') or z.get('type'),
+                                       'lower': fm(g.get('lowerLimit')), 'upper': fm(g.get('upperLimit')),
+                                       'message': z.get('message') or z.get('otherReasonInfo') or ', '.join(z.get('reason') or []) or None}})
+    return {'type': 'FeatureCollection', 'features': out}
 
 def first(p, keys):
     low = {k.lower(): v for k, v in p.items()}
@@ -81,7 +109,7 @@ def main(a):
     code, country, authority, feed, fmt, kind, lic, licurl, official = a[:9]
     feats = normalise(fetch(feed, fmt), kind)
     if not feats: raise SystemExit(f'{code}: no polygon features')
-    OUT.mkdir(parents=True, exist_ok=True)
+    OUT.mkdir(parents=True, exist_ok=True); MANIFEST.parent.mkdir(parents=True, exist_ok=True)
     fn = f'{code}.geojson'
     (OUT / fn).write_text(json.dumps({'type': 'FeatureCollection', 'features': feats}, separators=(',', ':'), ensure_ascii=False), encoding='utf-8')
     manifest = json.loads(MANIFEST.read_text(encoding='utf-8')) if MANIFEST.exists() else []

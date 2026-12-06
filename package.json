@@ -9,6 +9,8 @@
     "preview": "vite preview",
     "test": "python -m unittest discover -s pipeline/tests -v && node --experimental-strip-types --test tests/country-coverage.test.mjs",
     "typecheck": "tsc -b",
+    "data:private": "python pipeline/private_build.py",
+    "deploy:private": "npm run build && node tools/deploy-private.mjs",
     "data:discover": "python pipeline/world.py discover",
     "data:update": "python pipeline/update_country.py",
     "data:update-all": "python pipeline/update_country.py",

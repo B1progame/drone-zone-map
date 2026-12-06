@@ -1,10 +1,13 @@
 import manifest from './data/extraZones.json';
 import type { Location, ZoneDetail, ZoneInfo } from './types';
 
-export type ExtraZoneSource={code:string;name:string;source:string;url:string;file:string;bounds:[number,number,number,number];kind:string;licence:string;licenceUrl:string;updated:string;codes?:string[]};
-export const EXTRA_ZONE_SOURCES=manifest as unknown as ExtraZoneSource[];
+export type ExtraZoneSource={code:string;name:string;source:string;url:string;file:string;bounds:[number,number,number,number];kind:string;licence:string;licenceUrl:string;updated:string;codes?:string[];private?:boolean};
+// Optional private feeds (gitignored): data the owner may view locally but must not redistribute.
+const privateManifests=import.meta.glob('./data/private/*.json',{eager:true,import:'default'}) as Record<string,unknown>;
+const privateSources=Object.values(privateManifests).flat().map(item=>({...(item as ExtraZoneSource),private:true}));
+export const EXTRA_ZONE_SOURCES=[...(manifest as unknown as ExtraZoneSource[]),...privateSources] as ExtraZoneSource[];
 export const extraZoneCodes=new Set(EXTRA_ZONE_SOURCES.flatMap(item=>item.codes??[item.code]));
-export const extraZoneUrl=(source:ExtraZoneSource)=>`${import.meta.env.BASE_URL}data/zones/extra/${source.file}`;
+export const extraZoneUrl=(source:ExtraZoneSource)=>`${import.meta.env.BASE_URL}data/zones/${source.private?'private':'extra'}/${source.file}`;
 
 const insideRing=(point:Location,ring:number[][])=>{let inside=false;for(let i=0,j=ring.length-1;i<ring.length;j=i++){const [xi,yi]=ring[i],[xj,yj]=ring[j];if(((yi>point.lat)!==(yj>point.lat))&&(point.lng<(xj-xi)*(point.lat-yi)/(yj-yi)+xi))inside=!inside}return inside};
 const insidePolygon=(point:Location,polygon:number[][][])=>insideRing(point,polygon[0])&&!polygon.slice(1).some(ring=>insideRing(point,ring));
