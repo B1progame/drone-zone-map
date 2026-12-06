@@ -21,3 +21,10 @@ Set `CF_PAGES_PROJECT` to use another project name. The deploy adds `noindex` he
 ## Rules
 - Never commit `public/data/zones/private/`, `src/data/private/` or `.private-cache/` (already gitignored).
 - Only add people you trust: these feeds have no redistribution licence.
+
+## Password gate (current setup)
+
+The private site is a Cloudflare Worker with static assets (`wrangler.private.jsonc`, `worker/gate.js`).
+Visitors see a sign-in page; a correct password sets a signed, HttpOnly, 7-day session cookie. Wrong guesses are slowed and limited.
+Change the password (this also signs everyone out): `npx wrangler secret put GATE_PASSWORD --name aeris-private`.
+Sign out: open `/__logout`.
