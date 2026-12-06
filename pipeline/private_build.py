@@ -155,8 +155,112 @@ def hesse(path=None):
             fs.append({'type': 'Feature', 'geometry': g, 'properties': {'name': (go.get('name') or fn)[:60], 'type': fn[:40], 'sev': 'authorization'}})
     register('DE-HE', 'Germany (Hesse)', 'DFS Deutsche Flugsicherung', fs, 'Drone zones', 'https://www.dfs.de/', 'mobilithek.info (DFS geozones)', 'CC BY 4.0')
 
+EUROPE = [
+ ('BG', 'Bulgaria', 'BULATSA / CAA Bulgaria', 'https://uas.caa.bg/api/common/GvaMap/ExportZonesJson', 'ed269', 'https://uas.caa.bg/'),
+ ('LV', 'Latvia', 'LGS / CAA Latvia', 'https://drz.lv/api/v1/export-history/UASZoneVersion', 'ed269', 'https://drz.lv/'),
+ ('AT', 'Austria', 'Austro Control', 'https://utm.dronespace.at/avm/utm/uas.geojson', 'geojson', 'https://map.dronespace.at/'),
+ ('CY', 'Cyprus', 'DCA Cyprus', 'https://drones.gov.cy/wp-content/uploads/2025/05/CYP_GeoZones_06_05_25.json', 'ed269', 'https://drones.gov.cy/'),
+]
+
+def generic(code, country, authority, feed, fmt, official, kind='Drone zones', tol=0.0001):
+    feats = ez.normalise(ez.fetch(feed, fmt), kind)
+    out = []
+    for f in feats:
+        g = simp_geom(f['geometry'], tol)
+        if g:
+            g['coordinates'] = ez.rnd(g['coordinates'], 5)
+            f['geometry'] = g; f['properties']['id'] = str(len(out)); out.append(f)
+    if not out: raise SystemExit(f'{code}: no polygons')
+    register(code, country, authority, out, kind, official, feed)
+
+def europe():
+    for row in EUROPE:
+        try: generic(*row)
+        except BaseException as e: print(row[0], 'failed:', e)
+
+OPENAIP = {'AU':'Australia','JP':'Japan','CN':'China','HK':'Hong Kong','MY':'Malaysia','TH':'Thailand','PH':'Philippines','ID':'Indonesia','IN':'India','AE':'United Arab Emirates','SA':'Saudi Arabia','IL':'Israel','TR':'Turkey','QA':'Qatar','ZA':'South Africa','KE':'Kenya','MA':'Morocco','RW':'Rwanda','MU':'Mauritius','LK':'Sri Lanka','NP':'Nepal','PK':'Pakistan','LA':'Laos','MM':'Myanmar','MN':'Mongolia','KZ':'Kazakhstan','UZ':'Uzbekistan','BH':'Bahrain','OM':'Oman','IR':'Iran','TN':'Tunisia','DZ':'Algeria','NA':'Namibia','BW':'Botswana','MZ':'Mozambique','SN':'Senegal','CM':'Cameroon','MG':'Madagascar','PG':'Papua New Guinea','PF':'French Polynesia','NC':'New Caledonia','VU':'Vanuatu','MV':'Maldives','BN':'Brunei','TL':'Timor-Leste','LY':'Libya','AO':'Angola'}
+# OpenAIP airspace type codes kept: restricted, danger, prohibited, CTR, protected, ATZ-style zones, heli traffic zones, TFR
+ASP_TYPES = {1: ('Restricted airspace', 'blocked'), 2: ('Danger area', 'blocked'), 3: ('Prohibited airspace', 'blocked'), 4: ('Control zone (CTR)', 'authorization'), 8: ('Aerodrome traffic zone', 'authorization'), 14: ('Protected area', 'authorization'), 15: ('Helicopter traffic zone', 'authorization'), 26: ('Temporary flight restriction', 'blocked')}
+UNITS = {0: 'm', 1: 'ft', 6: 'FL'}
+DATUM = {0: 'AGL', 1: 'AMSL', 2: ''}
+
+def lim(v):
+    if not v: return None
+    return f"{v.get('value')} {UNITS.get(v.get('unit'), '')} {DATUM.get(v.get('referenceDatum'), '')}".strip()
+
+def openaip(taken):
+    for cc, country in OPENAIP.items():
+        try:
+            d = json.loads(dl(f'https://s3.openaip.net/openaip-system-exports/{cc.lower()}_asp.geojson', f'asp_{cc}.json').read_bytes())
+            fs = []
+            for ft in d['features']:
+                p = ft.get('properties') or {}; t = p.get('type'); g = ft.get('geometry')
+                if t not in ASP_TYPES or not g or g['type'] not in ('Polygon', 'MultiPolygon'): continue
+                low = p.get('lowerLimit') or {}
+                if low.get('value', 0) not in (0, None) and low.get('referenceDatum') != 0: continue  # only zones that reach the ground
+                g = simp_geom(g, 0.0005)
+                if not g: continue
+                g['coordinates'] = ez.rnd(g['coordinates'], 4)
+                label, sev = ASP_TYPES[t]
+                fs.append(feat(len(fs), p.get('name') or label, label, g, sev, None, lim(p.get('lowerLimit')), lim(p.get('upperLimit'))))
+            if fs: register(f'{cc}-ASP', country, 'OpenAIP community airspace data', fs, 'Airspace (restricted, danger, prohibited, control zones)', 'https://www.openaip.net/', f'openaip {cc.lower()}_asp', 'CC BY-NC 4.0 (private, non-commercial use)', None if cc in taken else [cc])
+        except BaseException as e: print(cc, 'asp failed:', e)
+
+def hongkong():
+    d = json.loads(dl('https://esua.cad.gov.hk/web/droneMap/getData', 'hk.json').read_bytes())['data']
+    fs = []
+    for fc in d['rfzFeatures']:
+        for ft in json.loads(fc)['features']:
+            g = ft.get('geometry')
+            if not g or g['type'] not in ('Polygon', 'MultiPolygon'): continue
+            g = {'type': g['type'], 'coordinates': ez.rnd(g['coordinates'], 6)}
+            g = simp_geom(g, 0.0002)
+            if not g: continue
+            p = ft.get('properties') or {}
+            fs.append(feat(len(fs), str(p.get('name') or p.get('Name') or 'Restricted flying zone'), 'Restricted flying zone', g, 'blocked'))
+    register('HK', 'Hong Kong', 'Civil Aviation Department', fs, 'Restricted flying zones', 'https://esua.cad.gov.hk/', 'esua.cad.gov.hk droneMap getData', 'No licence stated (private use)', ['HK'])
+
+def nsw():
+    d = json.loads(dl('https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Planning/Protection/MapServer/6/query?where=1%3D1&outFields=*&outSR=4326&f=geojson', 'nsw.json').read_bytes())
+    fs = []
+    for ft in d['features']:
+        g = ft.get('geometry')
+        if not g or g['type'] not in ('Polygon', 'MultiPolygon'): continue
+        g = simp_geom(g, 0.0003)
+        if g: g['coordinates'] = ez.rnd(g['coordinates'], 4); fs.append(feat(len(fs), 'Airport obstacle limitation surface', 'Airport protection surface', g, 'authorization'))
+    register('AU-NSW', 'Australia (New South Wales)', 'NSW Planning', fs, 'Airport protection surfaces', 'https://www.planning.nsw.gov.au/', 'NSW Planning Protection MapServer/6', 'CC BY 3.0 AU')
+
+AMERICAS = [
+ ('US-SUA', 'United States (FAA special use airspace)', 'FAA', 'https://services6.arcgis.com/ssFJjBXIUyZDrSYZ/arcgis/rest/services/Special_Use_Airspace/FeatureServer/0', 'arcgis', 'https://www.faa.gov/', 'Special use airspace (prohibited, restricted, warning, alert)', 0.0008),
+ ('US-TFR', 'United States (defense TFR areas)', 'FAA', 'https://services6.arcgis.com/ssFJjBXIUyZDrSYZ/arcgis/rest/services/National_Defense_Airspace_TFR_Areas/FeatureServer/0', 'arcgis', 'https://www.faa.gov/', 'National defense airspace restrictions', 0.0008),
+ ('US-PRO', 'United States (prohibited areas)', 'FAA', 'https://services6.arcgis.com/ssFJjBXIUyZDrSYZ/arcgis/rest/services/Prohibited_Areas/FeatureServer/0', 'arcgis', 'https://www.faa.gov/', 'Prohibited areas', 0.0008),
+ ('US-NPS', 'United States (national parks)', 'National Park Service', 'https://services1.arcgis.com/fBc8EJBxQRMcHlei/arcgis/rest/services/National_Park_Service_Boundaries/FeatureServer/0', 'arcgis', 'https://www.nps.gov/', 'National park units (drones prohibited)', 0.002),
+ ('US-FWS', 'United States (wildlife refuges)', 'US Fish and Wildlife Service', 'https://services.arcgis.com/QVENGdaPbd4LUkLV/arcgis/rest/services/National_Wildlife_Refuge_System_Boundaries/FeatureServer/0', 'arcgis', 'https://www.fws.gov/', 'National wildlife refuges (drones restricted)', 0.002),
+ ('US-DOD', 'United States (military bases)', 'DoD / BTS', 'https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_Military_Bases/FeatureServer/0', 'arcgis', 'https://www.bts.gov/', 'Military installations', 0.001),
+ ('CA-NP', 'Canada (national parks)', 'Parks Canada', 'https://services.arcgis.com/wjcPoefzjpzCgffS/arcgis/rest/services/Canada_National_Parks/FeatureServer/0', 'arcgis', 'https://parks.canada.ca/', 'National parks (drones prohibited)', 0.004),
+ ('CA-BC', 'Canada (British Columbia parks)', 'BC Parks', 'https://openmaps.gov.bc.ca/geo/pub/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=pub:WHSE_TANTALIS.TA_PARK_ECORES_PA_SVW&outputFormat=application/json&srsName=EPSG:4326', 'geojson', 'https://bcparks.ca/', 'Provincial parks and protected areas', 0.002),
+ ('CA-ON', 'Canada (Ontario provincial parks)', 'Ontario Parks', 'https://ws.lioservices.lrc.gov.on.ca/arcgis2/rest/services/LIO_OPEN_DATA/LIO_Open03/MapServer/4', 'arcgis', 'https://www.ontarioparks.com/', 'Provincial parks', 0.002),
+ ('AR-AP', 'Argentina (protected areas)', 'IGN Argentina', 'https://wms.ign.gob.ar/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=ign:area_protegida&outputFormat=application/json', 'geojson', 'https://www.ign.gob.ar/', 'Protected natural areas', 0.003),
+ ('AR-MIL', 'Argentina (military installations)', 'IGN Argentina', 'https://wms.ign.gob.ar/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=ign:instalacion_militar_SU001&outputFormat=application/json', 'geojson', 'https://www.ign.gob.ar/', 'Military installations', 0.001),
+ ('CO-PNN', 'Colombia (protected areas)', 'Parques Nacionales Naturales', 'https://mapas.parquesnacionales.gov.co/arcgis/rest/services/pnn/runap/MapServer/0', 'arcgis', 'https://www.parquesnacionales.gov.co/', 'Protected areas (RUNAP)', 0.003),
+ ('PE-ANP', 'Peru (protected areas)', 'SERNANP', 'https://geoservicios.sernanp.gob.pe/arcgis/rest/services/servicios_ogc/peru_sernanp_0102/MapServer/0', 'arcgis', 'https://www.gob.pe/sernanp', 'Protected natural areas', 0.003),
+ ('CR', 'Costa Rica', 'DGAC / owner of ArcGIS layer', 'https://services.arcgis.com/LjCtRQt1uf8M6LGR/arcgis/rest/services/Mapa_de_espacios_regulados_o_restringidos_para_la_operaci%C3%B3n_de_RPAS_en_Costa_Rica_WFL1/FeatureServer/0', 'arcgis', 'https://www.dgac.go.cr/', 'RPAS regulated or restricted spaces', 0.0003),
+]
+
+def americas():
+    for code, country, authority, feed, fmt, official, kind, tol in AMERICAS:
+        try:
+            generic(code, country, authority, feed, fmt, official, kind, tol)
+            m = json.loads(ez.MANIFEST.read_text(encoding='utf-8'))
+            for x in m:
+                if x['code'] == code: x['licence'] = 'Private use (see source terms)'
+            ez.MANIFEST.write_text(json.dumps(m, indent=1, ensure_ascii=False), encoding='utf-8')
+        except BaseException as e: print(code, 'failed:', e)
+
 if __name__ == '__main__':
     a = sys.argv[1:]
-    for step in (brazil, woomera, taiwan, japan):
+    for step in (brazil, woomera, taiwan, japan, europe, hongkong, nsw, americas):
         try: step()
         except Exception as e: print(step.__name__, 'failed:', e)
+    taken = {x['code'] for x in json.loads(ez.MANIFEST.read_text(encoding='utf-8'))} | {'NZ'}
+    openaip(taken)

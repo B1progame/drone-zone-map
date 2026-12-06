@@ -87,7 +87,7 @@ def normalise(data, kind):
         g = f.get('geometry')
         if not g or g.get('type') not in ('Polygon', 'MultiPolygon'): continue
         p = f.get('properties') or {}
-        name = first(p, ['name', 'designation', 'nom', 'ident', 'identifier', 'title', 'zone_name', 'nombre', 'naam', 'nazwa', 'nazev', 'callsign', 'airspace_name', 'txtname', 'id']) or next((str(v) for v in p.values() if isinstance(v, str) and v.strip()), f'Zone {i+1}')
+        name = first(p, ['name', 'unit_name', 'unitname', 'parkname', 'park_name', 'nomb_ap', 'nombre_anp', 'nom_anp', 'anp_nomb', 'name_e', 'prot_name', 'designation', 'nom', 'ident', 'identifier', 'title', 'zone_name', 'nombre', 'naam', 'nazwa', 'nazev', 'callsign', 'airspace_name', 'txtname', 'id']) or next((str(v) for v in p.values() if isinstance(v, str) and v.strip()), f'Zone {i+1}')
         typ = first(p, ['type', 'class', 'category', 'typ', 'restriction', 'zone_type', 'kind', 'airspace_class', 'classification', 'zonetype', 'codetype']) or kind
         lower = first(p, ['lower', 'lower_limit', 'lowerlimit', 'floor', 'min_alt', 'altitude_min', 'lowerlimitvalue'])
         upper = first(p, ['upper', 'upper_limit', 'upperlimit', 'ceiling', 'max_alt', 'altitude_max', 'upperlimitvalue'])
