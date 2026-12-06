@@ -1,4 +1,4 @@
-// Uploads the local build (including gitignored private zone data) as a Cloudflare Workers static-assets site.
+// Uploads the local build (with gitignored private data) behind a password gate; the password is the GATE_PASSWORD secret.
 // Put the project behind Cloudflare Access so only listed emails can open it. See docs/PRIVATE_DEPLOY.md.
 import {writeFileSync,existsSync} from 'node:fs';
 import {spawnSync} from 'node:child_process';
