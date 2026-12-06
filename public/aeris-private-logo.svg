@@ -1,25 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Aeris Private">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#262218"/><stop offset="1" stop-color="#0a0b0e"/></linearGradient>
-    <linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff4dc"/><stop offset="1" stop-color="#ffb84d"/></linearGradient>
-    <radialGradient id="glow" cx="50%" cy="30%" r="60%"><stop offset="0" stop-color="#ffb84d" stop-opacity=".4"/><stop offset="1" stop-color="#ffb84d" stop-opacity="0"/></radialGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#241f2e"/><stop offset="1" stop-color="#0a0b0e"/></linearGradient>
+    <linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff4dc"/><stop offset=".55" stop-color="#ffb84d"/><stop offset="1" stop-color="#ff6a7c"/></linearGradient>
+    <linearGradient id="o" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffb84d"/><stop offset=".5" stop-color="#ff6a7c"/><stop offset="1" stop-color="#9b7bff"/></linearGradient>
+    <radialGradient id="g1" cx="25%" cy="20%" r="60%"><stop offset="0" stop-color="#ffb84d" stop-opacity=".42"/><stop offset="1" stop-color="#ffb84d" stop-opacity="0"/></radialGradient>
+    <radialGradient id="g2" cx="85%" cy="90%" r="60%"><stop offset="0" stop-color="#9b7bff" stop-opacity=".45"/><stop offset="1" stop-color="#9b7bff" stop-opacity="0"/></radialGradient>
     <clipPath id="front"><rect x="0" y="70" width="128" height="40"/></clipPath>
-    <style>
-      @media (prefers-reduced-motion:no-preference){
-        .ring{transform-origin:64px 74px;animation:pulse 4.8s ease-in-out infinite}
-        .lock{transform-origin:104px 64px;animation:orbit 6s linear infinite}
-      }
-      @keyframes pulse{0%,100%{opacity:.55}50%{opacity:1}}
-      @keyframes orbit{0%,100%{transform:translate(0,0)}50%{transform:translate(-3px,3px)}}
-    </style>
+    <style>@media (prefers-reduced-motion:no-preference){.ring{transform-origin:64px 74px;animation:pulse 4.8s ease-in-out infinite}.lock{transform-origin:104px 64px;animation:bob 5s ease-in-out infinite}}@keyframes pulse{0%,100%{opacity:.5}50%{opacity:1}}@keyframes bob{0%,100%{transform:translate(0,0)}50%{transform:translate(-3px,3px)}}</style>
   </defs>
   <rect width="128" height="128" rx="30" fill="url(#bg)"/>
-  <rect width="128" height="128" rx="30" fill="url(#glow)"/>
-  <ellipse class="ring" cx="64" cy="74" rx="44" ry="14" fill="none" stroke="#ffb84d" stroke-opacity=".38" stroke-width="2.5" transform="rotate(-14 64 74)"/>
+  <rect width="128" height="128" rx="30" fill="url(#g1)"/>
+  <rect width="128" height="128" rx="30" fill="url(#g2)"/>
+  <ellipse class="ring" cx="64" cy="74" rx="44" ry="14" fill="none" stroke="url(#o)" stroke-opacity=".5" stroke-width="2.6" transform="rotate(-14 64 74)"/>
   <path d="M30 100 64 26 98 100" fill="none" stroke="url(#a)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
-  <ellipse cx="64" cy="74" rx="44" ry="14" fill="none" stroke="#ffb84d" stroke-width="3" transform="rotate(-14 64 74)" clip-path="url(#front)"/>
+  <ellipse cx="64" cy="74" rx="44" ry="14" fill="none" stroke="url(#o)" stroke-width="3.2" transform="rotate(-14 64 74)" clip-path="url(#front)"/>
   <g class="lock">
-    <circle cx="104" cy="64" r="15" fill="#0a0b0e" stroke="#ffb84d" stroke-width="2.4"/>
+    <circle cx="104" cy="64" r="15" fill="#0a0b0e" stroke="#4fd1ff" stroke-width="2.4"/>
     <rect x="97.5" y="63" width="13" height="10" rx="2.4" fill="#ffb84d"/>
     <path d="M100.2 63v-3.2a3.8 3.8 0 0 1 7.6 0V63" fill="none" stroke="#ffb84d" stroke-width="2.2" stroke-linecap="round"/>
   </g>

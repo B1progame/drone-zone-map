@@ -71,11 +71,38 @@ input:focus-visible{border-color:var(--accent);box-shadow:0 0 0 3px rgba(255,184
 .go:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .err{color:var(--danger);font-size:14px;min-height:20px}
 small{color:var(--muted);font-size:12.5px;text-align:center;line-height:1.5}
+
+.aur{position:fixed;inset:-20%;z-index:-1;filter:blur(70px);opacity:.5;pointer-events:none}
+.aur i{position:absolute;width:46vmax;height:46vmax;border-radius:50%;mix-blend-mode:screen}
+.aur i:nth-child(1){left:4%;top:2%;background:radial-gradient(circle,#ffb84d,transparent 62%);animation:d1 9s ease-in-out infinite alternate}
+.aur i:nth-child(2){right:0;top:30%;background:radial-gradient(circle,#9b7bff,transparent 62%);animation:d2 11s ease-in-out infinite alternate}
+.aur i:nth-child(3){left:30%;bottom:-8%;background:radial-gradient(circle,#4fd1ff,transparent 62%);opacity:.65;animation:d1 13s ease-in-out infinite alternate-reverse}
+.hero{display:grid;justify-items:center;gap:10px}
+.hero svg{width:136px;height:auto;overflow:visible}
+.pvOrb{stroke:url(#pvg);stroke-width:2.8;stroke-dasharray:240;stroke-dashoffset:240;animation:draw 1.1s cubic-bezier(.4,0,.2,1) forwards}
+.pvOrb.o1{animation-delay:.5s;stroke-width:3.2}.pvOrb.o2{animation-delay:.75s;stroke-opacity:.6}.pvOrb.o3{animation-delay:1s;stroke-opacity:.35}
+.pvA{stroke:url(#pva);stroke-width:12;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:200;stroke-dashoffset:200;animation:draw .95s cubic-bezier(.4,0,.2,1) .15s forwards;filter:drop-shadow(0 0 14px rgba(255,150,90,.5))}
+.pvRip{stroke:url(#pvg);stroke-width:2;opacity:0;transform-origin:64px 64px;animation:rip 3.6s cubic-bezier(.2,.6,.3,1) 1.1s infinite}
+.pvRip.r2{animation-delay:2.3s}
+.pvLock{transform-origin:104px 64px;opacity:0;animation:lock .5s cubic-bezier(.2,1.5,.4,1) 1.5s forwards}
+.pvLock circle{fill:#0a0b0e;stroke:#4fd1ff;stroke-width:2.4}.pvLock rect{fill:#ffb84d}.pvLock path{stroke:#ffb84d;stroke-width:2.2;stroke-linecap:round}
+.pvShock{stroke:#4fd1ff;stroke-width:2;opacity:0;transform-origin:104px 64px;animation:shock .8s ease-out 1.6s forwards}
+.word{display:flex;align-items:center;gap:10px}
+.word b{font-size:30px;font-weight:650;letter-spacing:-.02em;background:linear-gradient(90deg,#fff4dc,#ffb84d 45%,#ff6a7c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.word span{font-size:12px;font-weight:650;color:#1a1204;background:linear-gradient(90deg,#ffb84d,#ff6a7c);padding:5px 10px;border-radius:999px}
+form{animation:rise .6s cubic-bezier(.2,.8,.2,1) 1.2s both}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes rip{0%{opacity:.7;transform:scale(.5)}60%,100%{opacity:0;transform:scale(3.6)}}
+@keyframes lock{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:scale(1)}}
+@keyframes shock{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(3)}}
+@keyframes d1{to{transform:translate(8vmax,6vmax) scale(1.15)}}
+@keyframes d2{to{transform:translate(-8vmax,-4vmax) scale(1.2)}}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){main{animation:none}input,.go{transition:none}.logo .a,.logo .r{animation:none;stroke-dashoffset:0}.logo .k{animation:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){main,form{animation:none}input,.go{transition:none}.pvOrb,.pvA{animation:none;stroke-dashoffset:0}.pvLock{animation:none;opacity:1}.pvRip,.pvShock,.aur i{animation:none}.pvRip,.pvShock{opacity:0}}
 </style></head><body>
 <main>
-<div class="mark"><svg class="logo" viewBox="0 0 128 128" fill="none" aria-hidden="true"><rect width="128" height="128" rx="30" fill="#14161b" stroke="#262a33" stroke-width="2"/><ellipse class="r" cx="64" cy="74" rx="44" ry="14" transform="rotate(-14 64 74)"/><path class="a" d="M30 100 64 26 98 100"/><g class="k"><circle cx="104" cy="64" r="15"/><rect x="97.5" y="63" width="13" height="10" rx="2.4"/><path d="M100.2 63v-3.2a3.8 3.8 0 0 1 7.6 0V63"/></g></svg><b>Aeris</b><span>Private</span></div>
+<div class="aur"><i></i><i></i><i></i></div>
+<div class="hero"><svg viewBox="-24 -24 176 176" fill="none"><defs><linearGradient id="pvg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffb84d"/><stop offset=".5" stop-color="#ff6a7c"/><stop offset="1" stop-color="#9b7bff"/></linearGradient><linearGradient id="pva" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff4dc"/><stop offset=".55" stop-color="#ffb84d"/><stop offset="1" stop-color="#ff6a7c"/></linearGradient></defs><circle class="pvRip r1" cx="64" cy="64" r="20"/><circle class="pvRip r2" cx="64" cy="64" r="20"/><ellipse class="pvOrb o3" cx="64" cy="74" rx="44" ry="14" transform="rotate(106 64 74)"/><ellipse class="pvOrb o2" cx="64" cy="74" rx="44" ry="14" transform="rotate(46 64 74)"/><ellipse class="pvOrb o1" cx="64" cy="74" rx="44" ry="14" transform="rotate(-14 64 74)"/><path class="pvA" d="M30 100 64 26 98 100"/><circle class="pvShock" cx="104" cy="64" r="15"/><g class="pvLock"><circle cx="104" cy="64" r="15"/><rect x="97.5" y="63" width="13" height="10" rx="2.4"/><path d="M100.2 63v-3.2a3.8 3.8 0 0 1 7.6 0V63"/></g></svg><div class="word"><b>Aeris</b><span>Private</span></div></div>
 <form method="post" action="/__login" autocomplete="on">
 <div><h1>Enter your password</h1><p>This copy of Aeris includes extra layers that are not public.</p></div>
 <div class="field"><label for="pw">Password</label>
