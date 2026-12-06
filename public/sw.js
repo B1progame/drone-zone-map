@@ -1,4 +1,4 @@
-const VERSION='aeris-shell-v29';
+const VERSION='aeris-shell-v30';
 const RUNTIME='aeris-runtime-v9';
 const SHELL=['./','./index.html','./manifest.webmanifest','./icons/apple-touch-icon.png','./icons/aeris-192.png','./icons/aeris-512.png','./data/sources/countries.json'];
 
@@ -21,12 +21,20 @@ self.addEventListener('fetch',event=>{
  // Zone snapshots and their manifests must prefer the current deployment.
  // A saved copy remains available when the network cannot supply the file.
  if(url.pathname.includes('/data/')){
-  event.respondWith(fetch(request).then(async response=>{
-   if(!response.ok)return await caches.match(request)||response;
-   const copy=response.clone();
-   event.waitUntil(caches.open(RUNTIME).then(cache=>cache.put(request,copy)));
-   return response;
-  }).catch(()=>caches.match(request).then(cached=>cached||new Response('Zone dataset unavailable offline',{status:503}))));
+  // Zone files are large: serve a saved copy younger than 6 h without touching the network (saves mobile data), refresh older ones.
+  event.respondWith(caches.open(RUNTIME).then(async cache=>{
+   const cached=await cache.match(request);
+   const age=cached?Date.now()-Number(cached.headers.get('x-saved-at')||0):Infinity;
+   if(cached&&age<6*3600*1000)return cached;
+   try{
+    const response=await fetch(request);
+    if(!response.ok)return cached||response;
+    const headers=new Headers(response.headers);headers.set('x-saved-at',String(Date.now()));
+    const body=await response.clone().blob();
+    event.waitUntil(cache.put(request,new Response(body,{status:200,headers})));
+    return response;
+   }catch{return cached||new Response('Zone dataset unavailable offline',{status:503})}
+  }));
   return;
  }
  const shellAsset=['script','style','font','image','worker'].includes(request.destination)||url.pathname.includes('/data/');

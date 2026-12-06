@@ -153,7 +153,7 @@ export default {
       const res = await env.ASSETS.fetch(request);
       const out = new Response(res.body, res);
       for (const [k, v] of Object.entries({ 'X-Robots-Tag': SECURITY['X-Robots-Tag'], 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'no-referrer', 'X-Frame-Options': 'DENY', 'Strict-Transport-Security': SECURITY['Strict-Transport-Security'] })) out.headers.set(k, v);
-      out.headers.set('Cache-Control', 'private, no-cache');
+      out.headers.set('Cache-Control', url.pathname.startsWith('/assets/') ? 'private, max-age=31536000, immutable' : url.pathname.startsWith('/data/') ? 'private, max-age=3600' : 'private, no-cache');
       return out;
     }
 

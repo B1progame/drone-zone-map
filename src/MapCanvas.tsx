@@ -161,7 +161,8 @@ function swedenDisplayFilter(id:typeof SWEDEN_POLYGON_SOURCES[number]):FilterSpe
 
 import {ensureAviationLayers,AVIATION_LAYER_IDS} from './aviationLayers';
 import {EXTRA_ZONE_SOURCES,extraZoneUrl} from './extraZones';
-type VectorSourceConfig={id:string;url:string|(()=>Promise<string>);bounds:[number,number,number,number];transform?:(data:any)=>any;semantic?:ZoneSemantic};
+const LIGHT_GPU=typeof matchMedia==='function'&&(matchMedia('(pointer: coarse)').matches||(navigator as any).connection?.saveData===true);
+type VectorSourceConfig={minZoom?:number;id:string;url:string|(()=>Promise<string>);bounds:[number,number,number,number];transform?:(data:any)=>any;semantic?:ZoneSemantic};
 const vectorSources=():VectorSourceConfig[]=>[
  {id:'luxembourg',url:`${import.meta.env.BASE_URL}data/zones/LU.geojson`,bounds:[5.65,49.35,6.65,50.25]},
  {id:'ireland',url:`${import.meta.env.BASE_URL}data/zones/IE.geojson`,bounds:[-11,51.2,-5,55.6]},
@@ -170,7 +171,7 @@ const vectorSources=():VectorSourceConfig[]=>[
  {id:'denmark',url:DENMARK_ZONES,bounds:[7.8,54.4,15.3,58]},
  {id:'denmark-nature',url:DENMARK_NATURE,bounds:[7.8,54.4,15.3,58],semantic:'nature'},
  ...NATIONAL_GEOZONE_SOURCES.map(source=>({id:source.id,url:'url' in source?source.url:`${import.meta.env.BASE_URL}data/zones/${source.file}`,bounds:source.bounds as [number,number,number,number],...('transform' in source?{transform:source.transform}:{})})),
- ...EXTRA_ZONE_SOURCES.map(item=>({id:`extra-${item.code}`,url:extraZoneUrl(item),bounds:item.bounds})),
+ ...EXTRA_ZONE_SOURCES.map(item=>({id:`extra-${item.code}`,url:extraZoneUrl(item),bounds:item.bounds,minZoom:3.8})),
  ...SWEDEN_SOURCE_IDS.map(id=>({id:`sweden-${id}`,url:`${import.meta.env.BASE_URL}data/zones/sweden/${id}.geojson`,bounds:[10.4,55,24.5,69.2] as [number,number,number,number]}))
 ];
 
@@ -280,7 +281,7 @@ function loadVisibleVectorSources(map:MapLibreMap,hooks?:OverlayHooks){
  loadedVectorSources.set(map,loaded);
  const pending=pendingVectorSources.get(map)??new Set<string>();pendingVectorSources.set(map,pending);
  for(const config of vectorSources()){
-   if(loaded.has(config.id)||pending.has(config.id)||!viewportIntersects(map,config.bounds))continue;
+   if(loaded.has(config.id)||pending.has(config.id)||(config.minZoom&&map.getZoom()<config.minZoom)||pending.size>=3||!viewportIntersects(map,config.bounds))continue;
    const source=map.getSource(config.id) as maplibregl.GeoJSONSource|undefined;
    if(!source)continue;
    pending.add(config.id);
@@ -1063,10 +1064,10 @@ export const MapCanvas=forwardRef<MapCanvasHandle,{ location?: Location; weather
       zoom: 5.1,
       attributionControl: { compact: true },
       maxZoom: 19,
-      pixelRatio: Math.min(window.devicePixelRatio||1,2),
+      pixelRatio: Math.min(window.devicePixelRatio||1,LIGHT_GPU?1.5:2),
       // Keep recently viewed zoom bands so returning to a sharper level can reuse its tiles.
       maxTileCacheZoomLevels: 8,
-      canvasContextAttributes:{preserveDrawingBuffer:true,antialias:true}
+      canvasContextAttributes:{preserveDrawingBuffer:true,antialias:!LIGHT_GPU}
     });
     mapRef.current = map;
     map.addControl(new maplibregl.NavigationControl({ showCompass: true }), 'top-right');

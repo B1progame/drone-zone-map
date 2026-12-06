@@ -29,7 +29,7 @@ def fetch(feed, fmt):
         base = feed.split('?')[0].rstrip('/')
         if not base.endswith('/query'): base += '/query'
         while True:
-            q = urllib.parse.urlencode({'where': '1=1', 'outFields': '*', 'outSR': 4326, 'f': 'geojson', 'resultOffset': offset, 'resultRecordCount': PAGE})
+            q = urllib.parse.urlencode({'where': __import__('os').environ.get('AERIS_WHERE', '1=1'), 'outFields': '*', 'outSR': 4326, 'f': 'geojson', 'resultOffset': offset, 'resultRecordCount': PAGE})
             page = json.loads(get(base + '?' + q))
             got = page.get('features', [])
             feats += got
@@ -107,6 +107,8 @@ def bounds(feats):
         else:
             for x in c: walk(x)
     for f in feats: walk(f['geometry']['coordinates'])
+    if max(xs) - min(xs) > 200:  # a world-wide ring or the Aleutians would force the file to load everywhere
+        xs.sort(); k = max(1, len(xs) // 200); xs = xs[k:-k]
     return [round(min(xs), 2), round(min(ys), 2), round(max(xs), 2), round(max(ys), 2)]
 
 def main(a):
