@@ -15,6 +15,7 @@ import './wx.css';
 import './phone.css';
 import './motion.css';
 import App from './App';
+if(__PRIVATE__){document.documentElement.classList.add('private-build');document.title='Aeris Private'}
 createRoot(document.getElementById('root')!).render(<StrictMode><App /></StrictMode>);
 const staleChunkRetryKey='aeris:stale-chunk-retry';
 window.addEventListener('vite:preloadError',event=>{

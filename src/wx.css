@@ -167,3 +167,11 @@
  background:linear-gradient(180deg,rgba(14,15,19,.82) 0%,rgba(14,15,19,.62) 55%,rgba(14,15,19,0) 100%);
  -webkit-backdrop-filter:blur(20px) saturate(1.5);backdrop-filter:blur(20px) saturate(1.5);
  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 58%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 58%,transparent 100%)}
+
+/* centred coverage figures */
+.hxCoverage dl{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(28px,8vw,96px)}
+.hxCoverage dl>div{min-width:0}
+/* private build: amber accent and a quiet badge so it never looks like the public site */
+.private-build{--hx-accent:#ffb84d;--hx-on-accent:#1a1204}
+.private-build body::after{content:'Private build';position:fixed;left:50%;bottom:calc(8px + var(--sab,0px));transform:translateX(-50%);z-index:60;padding:5px 12px;border-radius:999px;font:600 11px/1 inherit;letter-spacing:.02em;color:#1a1204;background:#ffb84d;box-shadow:0 6px 20px rgba(0,0,0,.35);pointer-events:none}
+.private-build .hxCoverage dl>div:nth-child(1) dd{color:#ffb84d}
