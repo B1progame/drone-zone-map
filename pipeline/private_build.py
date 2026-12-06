@@ -205,7 +205,7 @@ def europe():
         try: generic(*row)
         except BaseException as e: print(row[0], 'failed:', e)
 
-OPENAIP = {'AU':'Australia','JP':'Japan','CN':'China','HK':'Hong Kong','MY':'Malaysia','TH':'Thailand','PH':'Philippines','ID':'Indonesia','IN':'India','AE':'United Arab Emirates','SA':'Saudi Arabia','IL':'Israel','TR':'Turkey','QA':'Qatar','ZA':'South Africa','KE':'Kenya','MA':'Morocco','RW':'Rwanda','MU':'Mauritius','LK':'Sri Lanka','NP':'Nepal','PK':'Pakistan','LA':'Laos','MM':'Myanmar','MN':'Mongolia','KZ':'Kazakhstan','UZ':'Uzbekistan','BH':'Bahrain','OM':'Oman','IR':'Iran','TN':'Tunisia','DZ':'Algeria','NA':'Namibia','BW':'Botswana','MZ':'Mozambique','SN':'Senegal','CM':'Cameroon','MG':'Madagascar','PG':'Papua New Guinea','PF':'French Polynesia','NC':'New Caledonia','VU':'Vanuatu','MV':'Maldives','BN':'Brunei','TL':'Timor-Leste','LY':'Libya','AO':'Angola'}
+OPENAIP = {'AU':'Australia','JP':'Japan','CN':'China','HK':'Hong Kong','MY':'Malaysia','TH':'Thailand','PH':'Philippines','ID':'Indonesia','IN':'India','AE':'United Arab Emirates','SA':'Saudi Arabia','IL':'Israel','TR':'Turkey','QA':'Qatar','ZA':'South Africa','KE':'Kenya','MA':'Morocco','RW':'Rwanda','MU':'Mauritius','LK':'Sri Lanka','NP':'Nepal','PK':'Pakistan','LA':'Laos','MM':'Myanmar','MN':'Mongolia','KZ':'Kazakhstan','UZ':'Uzbekistan','BH':'Bahrain','OM':'Oman','IR':'Iran','TN':'Tunisia','DZ':'Algeria','NA':'Namibia','BW':'Botswana','MZ':'Mozambique','SN':'Senegal','CM':'Cameroon','MG':'Madagascar','PG':'Papua New Guinea','PF':'French Polynesia','NC':'New Caledonia','VU':'Vanuatu','MV':'Maldives','BN':'Brunei','TL':'Timor-Leste','LY':'Libya','AO':'Angola','IT':'Italy','BE':'Belgium','HR':'Croatia','BA':'Bosnia and Herzegovina','RS':'Serbia','MK':'North Macedonia','AL':'Albania','GR':'Greece','PL':'Poland','CZ':'Czechia','RO':'Romania','HU':'Hungary','LT':'Lithuania','EE':'Estonia','MD':'Moldova','IS':'Iceland','MT':'Malta','BY':'Belarus','MX':'Mexico','CL':'Chile','CO':'Colombia','UY':'Uruguay','PY':'Paraguay','VE':'Venezuela','AZ':'Azerbaijan','GE':'Georgia','AM':'Armenia','TJ':'Tajikistan','AF':'Afghanistan','SC':'Seychelles'}
 # OpenAIP airspace type codes kept: restricted, danger, prohibited, CTR, protected, ATZ-style zones, heli traffic zones, TFR
 ASP_TYPES = {1: ('Restricted airspace', 'blocked'), 2: ('Danger area', 'blocked'), 3: ('Prohibited airspace', 'blocked'), 4: ('Control zone (CTR)', 'authorization'), 8: ('Aerodrome traffic zone', 'authorization'), 14: ('Protected area', 'authorization'), 15: ('Helicopter traffic zone', 'authorization'), 26: ('Temporary flight restriction', 'blocked')}
 UNITS = {0: 'm', 1: 'ft', 6: 'FL'}
@@ -409,7 +409,7 @@ def promote_public():
 
 if __name__ == '__main__':
     a = sys.argv[1:]
-    for step in (brazil, woomera, taiwan, japan, nz, europe, hongkong, nsw, americas, ontario, argentina_military, slovakia, slovenia):
+    for step in (() if 'openaip-only' in a else (brazil, woomera, taiwan, japan, nz, europe, hongkong, nsw, americas, ontario, argentina_military, slovakia, slovenia)):
         try: step()
         except Exception as e: print(step.__name__, 'failed:', e)
     taken = {x['code'] for x in json.loads(ez.MANIFEST.read_text(encoding='utf-8'))} | {'NZ'}
