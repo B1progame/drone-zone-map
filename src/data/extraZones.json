@@ -1,5 +1,138 @@
 [
  {
+  "code": "AU-NSW",
+  "name": "Australia (New South Wales)",
+  "source": "NSW Planning",
+  "url": "https://www.planning.nsw.gov.au/",
+  "file": "AU-NSW.geojson",
+  "bounds": [
+   144.9,
+   -35.87,
+   153.44,
+   -28.3
+  ],
+  "kind": "Airport protection surfaces",
+  "licence": "CC BY 3.0 AU",
+  "licenceUrl": "https://creativecommons.org/licenses/by/3.0/au/",
+  "updated": "2026-12-06",
+  "feed": "NSW Planning Protection MapServer/6"
+ },
+ {
+  "code": "AU-WPA",
+  "name": "Australia (Woomera)",
+  "source": "Dept. for Infrastructure and Transport (SA)",
+  "url": "https://www.dptiapps.com.au/",
+  "file": "AU-WPA.geojson",
+  "bounds": [
+   131.5,
+   -31.24,
+   136.91,
+   -27.84
+  ],
+  "kind": "Prohibited area",
+  "licence": "CC BY 3.0 AU",
+  "licenceUrl": "https://creativecommons.org/licenses/by/3.0/au/",
+  "updated": "2026-12-06",
+  "feed": "WoomeraProhibitedArea_kml.zip",
+  "codes": [
+   "AU"
+  ]
+ },
+ {
+  "code": "CA-BC",
+  "name": "Canada (British Columbia parks)",
+  "source": "BC Parks",
+  "url": "https://bcparks.ca/",
+  "file": "CA-BC.geojson",
+  "bounds": [
+   -139.06,
+   48.29,
+   -114.05,
+   60.0
+  ],
+  "kind": "Provincial parks and protected areas",
+  "licence": "Open Government Licence - British Columbia",
+  "licenceUrl": "https://www2.gov.bc.ca/gov/content/data/policy-standards/open-data/open-government-licence-bc",
+  "updated": "2026-12-06",
+  "feed": "https://openmaps.gov.bc.ca/geo/pub/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=pub:WHSE_TANTALIS.TA_PARK_ECORES_PA_SVW&outputFormat=application/json&srsName=EPSG:4326"
+ },
+ {
+  "code": "CA-NP",
+  "name": "Canada (national parks)",
+  "source": "Parks Canada",
+  "url": "https://parks.canada.ca/",
+  "file": "CA-NP.geojson",
+  "bounds": [
+   -141.0,
+   41.91,
+   -53.69,
+   83.16
+  ],
+  "kind": "National parks (drones prohibited)",
+  "licence": "Open Government Licence - Canada",
+  "licenceUrl": "https://open.canada.ca/en/open-government-licence-canada",
+  "updated": "2026-12-06",
+  "feed": "https://services.arcgis.com/wjcPoefzjpzCgffS/arcgis/rest/services/Canada_National_Parks/FeatureServer/0"
+ },
+ {
+  "code": "CA-ON",
+  "name": "Canada (Ontario provincial parks)",
+  "source": "Ontario Parks",
+  "url": "https://www.ontarioparks.com/",
+  "file": "CA-ON.geojson",
+  "bounds": [
+   -95.15,
+   41.72,
+   -74.39,
+   55.92
+  ],
+  "kind": "Provincial parks",
+  "licence": "Open Government Licence - Ontario",
+  "licenceUrl": "https://www.ontario.ca/page/open-government-licence-ontario",
+  "updated": "2026-12-06",
+  "feed": "LIO Open Data MapServer/4"
+ },
+ {
+  "code": "JP",
+  "name": "Japan",
+  "source": "MLIT",
+  "url": "https://nlftp.mlit.go.jp/",
+  "file": "JP.geojson",
+  "bounds": [
+   124.14,
+   24.33,
+   145.61,
+   45.45
+  ],
+  "kind": "Densely inhabited districts",
+  "licence": "Public Data License 1.0 (CC BY compatible)",
+  "licenceUrl": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+  "updated": "2026-12-06",
+  "feed": "A16-15_GML.zip"
+ },
+ {
+  "code": "NO",
+  "codes": [
+   "NO",
+   "SJ"
+  ],
+  "name": "Norway",
+  "source": "Luftfartstilsynet / dronesoner.no",
+  "url": "https://dronesoner.no/",
+  "file": "NO.geojson",
+  "bounds": [
+   -8.8,
+   56.2,
+   34.7,
+   81.1
+  ],
+  "kind": "Drone zones",
+  "licence": "NLOD 2.0",
+  "licenceUrl": "https://dronesoner.no/lisensvilkaar.html",
+  "updated": "2026-12-05",
+  "feed": "https://dronesoner.no/Downloads/NOR_ED269_compliant_geozones_2026-12-05.json"
+ },
+ {
   "code": "NZ",
   "name": "New Zealand",
   "source": "Department of Conservation",
@@ -36,25 +169,129 @@
   "feed": "https://s3.ap-southeast-1.amazonaws.com/blobs.data.gov.sg/d_15457a8f67905fb6ed890fca2ebac5f7.geojson?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAU7LWPY2WP2WEXRHY%2F20261205%2Fap-southeast-1%2Fs3%2Faws4_request&X-Amz-Date=20261205T203514Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjENL%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaDmFwLXNvdXRoZWFzdC0xIkcwRQIgDnWbsMBctGWy9qwx2hTe8l9qpz01X6Wxnmt4KZnOB5ACIQDdaMBwVgbTdYHsP5WG4te1RTcziDxKwi3czajZCY6TsCqLBAib%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F8BEAQaDDM0MjIzNTI2ODc4MCIMf0X3zbiZeeIxW%2F6gKt8DXiHCR4S0NrpiUf6tUJpgK8YbchnQ%2B5co7hDF8zJFc1Yzf8V69IS0rsIlLH6Mm8Po0xUitKn7WyTyHR3iCDKwMbFLPW5B4yATu0f3c9ZW1Rt8NIwt%2FioDsE9GZzJ%2FifgPU1h4xULCOjIklfDouFO9C7nGf1LneWS4IQWACwFP890eEIW%2FdLjeLdM%2F2z3HDCPcYfcvcAUW0PgvabIDEkY%2F3FNsuGAc8WIpSpqecweJJ8q%2BZE1%2Bs8d%2BaTUTtzeNvJPBVR1%2Bzg2n7p%2BZYgJEMfCxFjOOZriNR03Aw8lRTikZTA4RUXy2r0GNUTxkR3e5YrMl%2B2UKZpPn02Y5LQV942fahg%2FgkZrcJnG2QcBZCuUNndB3r1FMJuWRc9o%2FvbcJdqgFq1upmmOVd5hPil5ZgLxAIp8eFDF51otttfHTMdzcjY0etxmpA%2F9FL97qck%2BLlFQw0U2NTLzaNa8dOfJvaNqPEHlIPwBsC9LZae%2BAoXJYIhL59IDUHPda3OGd81MCKh7ph6LxBSuvCAj4cjP%2BFJpL5dDTQwtDmvmIKLw%2FWTXfy0TvFTq%2FzR9PAVL6P62L80SQaj4OvT1fPo8NYGW0xquZNyXrn9o3FrUSp9gH12iY5kbVlJ45rDTs7n4g8guF7REw2ZzR2AY6pQF1NkYZfwI%2FJarGxTPxdkB5L89w95%2BNyWbYnUFIuBCqOCEN76Lt%2BHfdrJVbgAZjPn7S1ZdecJ2Nz4PORL366Qa9XYsGIl0QDCgiyPrOaYVC5zcSQ5vpC6mASRUeiViQCMslNVOjKRDkMpdDHha5tRq3CJ%2FRxfyAaqZ%2B2DNO5aHklHKpt3Jd%2FmU%2FHjIWOTujfFZd4TvHsbuWzb3ChY%2F18qjU9iG8278%3D&X-Amz-Signature=6c8ec533c25b13ac0fa1617a135cba3d5dccffb6f1f2475bd76dea6a556f36a8&X-Amz-SignedHeaders=host&response-content-disposition=attachment%3B%20filename%3D%22ProhibitedDroneflyingareasatNParksNatureReservesNatureParksandGardens.geojson%22&x-amz-checksum-mode=ENABLED&x-id=GetObject"
  },
  {
-  "code": "NO",
-  "codes": [
-   "NO",
-   "SJ"
-  ],
-  "name": "Norway",
-  "source": "Luftfartstilsynet / dronesoner.no",
-  "url": "https://dronesoner.no/",
-  "file": "NO.geojson",
+  "code": "TW",
+  "name": "Taiwan",
+  "source": "Civil Aeronautics Administration",
+  "url": "https://www.caa.gov.tw/",
+  "file": "TW.geojson",
   "bounds": [
-   -8.8,
-   56.2,
-   34.7,
-   81.1
+   118.22,
+   21.08,
+   122.72,
+   27.33
   ],
-  "kind": "Drone zones",
-  "licence": "NLOD 2.0",
-  "licenceUrl": "https://dronesoner.no/lisensvilkaar.html",
-  "updated": "2026-12-05",
-  "feed": "https://dronesoner.no/Downloads/NOR_ED269_compliant_geozones_2026-12-05.json"
+  "kind": "Restricted areas (Taipei FIR, 2018 data)",
+  "licence": "Taiwan Open Government Data License 1.0",
+  "licenceUrl": "https://data.gov.tw/license",
+  "updated": "2026-12-06",
+  "feed": "caa.gov.tw FileAtt 25064"
+ },
+ {
+  "code": "US-DOD",
+  "name": "United States (military bases)",
+  "source": "DoD / BTS",
+  "url": "https://www.bts.gov/",
+  "file": "US-DOD.geojson",
+  "bounds": [
+   -168.01,
+   13.31,
+   174.16,
+   71.34
+  ],
+  "kind": "Military installations",
+  "licence": "US federal government work (public domain)",
+  "licenceUrl": "https://www.usa.gov/government-works",
+  "updated": "2026-12-06",
+  "feed": "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_Military_Bases/FeatureServer/0"
+ },
+ {
+  "code": "US-FWS",
+  "name": "United States (wildlife refuges)",
+  "source": "US Fish and Wildlife Service",
+  "url": "https://www.fws.gov/",
+  "file": "US-FWS.geojson",
+  "bounds": [
+   -180.0,
+   -15.39,
+   180.0,
+   70.17
+  ],
+  "kind": "National wildlife refuges (drones restricted)",
+  "licence": "US federal government work (public domain)",
+  "licenceUrl": "https://www.usa.gov/government-works",
+  "updated": "2026-12-06",
+  "feed": "https://services.arcgis.com/QVENGdaPbd4LUkLV/arcgis/rest/services/National_Wildlife_Refuge_System_Boundaries/FeatureServer/0"
+ },
+ {
+  "code": "US-NPS",
+  "name": "United States (national parks)",
+  "source": "National Park Service",
+  "url": "https://www.nps.gov/",
+  "file": "US-NPS.geojson",
+  "bounds": [
+   -170.73,
+   -14.28,
+   145.73,
+   68.66
+  ],
+  "kind": "National park units (drones prohibited)",
+  "licence": "US federal government work (public domain)",
+  "licenceUrl": "https://www.usa.gov/government-works",
+  "updated": "2026-12-06",
+  "feed": "https://services1.arcgis.com/fBc8EJBxQRMcHlei/arcgis/rest/services/National_Park_Service_Boundaries/FeatureServer/0"
+ },
+ {
+  "code": "US-PRO",
+  "name": "United States (prohibited areas)",
+  "source": "FAA",
+  "url": "https://www.faa.gov/",
+  "file": "US-PRO.geojson",
+  "bounds": [
+   -122.77,
+   24.93,
+   -70.44,
+   48.36
+  ],
+  "kind": "Prohibited areas",
+  "licence": "US federal government work (public domain)",
+  "licenceUrl": "https://www.usa.gov/government-works",
+  "updated": "2026-12-06",
+  "feed": "https://services6.arcgis.com/ssFJjBXIUyZDrSYZ/arcgis/rest/services/Prohibited_Areas/FeatureServer/0"
+ },
+ {
+  "code": "US-SUA",
+  "name": "United States (FAA special use airspace)",
+  "source": "FAA",
+  "url": "https://www.faa.gov/",
+  "file": "US-SUA.geojson",
+  "bounds": [
+   -161.82,
+   10.5,
+   148.16,
+   82.0
+  ],
+  "kind": "Special use airspace (prohibited, restricted, warning, alert)",
+  "licence": "US federal government work (public domain)",
+  "licenceUrl": "https://www.usa.gov/government-works",
+  "updated": "2026-12-06",
+  "feed": "https://services6.arcgis.com/ssFJjBXIUyZDrSYZ/arcgis/rest/services/Special_Use_Airspace/FeatureServer/0"
+ },
+ {
+  "code": "US-TFR",
+  "name": "United States (defense TFR areas)",
+  "source": "FAA",
+  "url": "https://www.faa.gov/",
+  "file": "US-TFR.geojson",
+  "bounds": [
+   -121.65,
+   13.55,
+   144.84,
+   48.14
+  ],
+  "kind": "National defense airspace restrictions",
+  "licence": "US federal government work (public domain)",
+  "licenceUrl": "https://www.usa.gov/government-works",
+  "updated": "2026-12-06",
+  "feed": "https://services6.arcgis.com/ssFJjBXIUyZDrSYZ/arcgis/rest/services/National_Defense_Airspace_TFR_Areas/FeatureServer/0"
  }
 ]

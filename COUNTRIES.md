@@ -1,50 +1,52 @@
 # Aeris country coverage
 
-Generated 2026-12-06. 249 countries and territories in the registry.
+Generated 2026-12-06. 249 countries and territories.
 
-- **Live**: zones on the public map and zone card.
-- **Private**: extra layers only in the private Cloudflare build (licence forbids public redistribution, or non-commercial only).
-- **Missing**: no downloadable zone data found; the app links to the official source.
+- **Live**: drawn on the public map (open licences).
+- **Private**: only in the password-protected private build.
+- **Missing**: no downloadable data found; official link only.
 - Height / rings: max-height rule and airport ring size known.
 
-## Live on the public map (25)
+## Live on the public map (28)
 
-| Code | Country | Height / rings | Private extras |
-|---|---|---|---|
-| AS | American Samoa | yes / - |  |
-| BM | Bermuda | yes / - |  |
-| CA | Canada | - / - | Provincial parks and protected areas, National parks (drones prohibited) |
-| DK | Denmark | yes / - |  |
-| EE | Estonia | yes / - |  |
-| FI | Finland | yes / - |  |
-| FR | France | yes / - |  |
-| DE | Germany | yes / - |  |
-| IS | Iceland | yes / - |  |
-| IE | Ireland | yes / - |  |
-| LI | Liechtenstein | yes / - |  |
-| LU | Luxembourg | yes / - |  |
-| NL | Netherlands | yes / - |  |
-| NZ | New Zealand | yes / yes |  |
-| NO | Norway | yes / yes |  |
-| PT | Portugal | yes / - |  |
-| BL | Saint Barthélemy | - / - |  |
-| SG | Singapore | - / - |  |
-| ES | Spain | yes / - |  |
-| SJ | Svalbard and Jan Mayen | yes / - |  |
-| SE | Sweden | yes / - |  |
-| CH | Switzerland | yes / - |  |
-| GB | United Kingdom | yes / - |  |
-| US | United States | yes / - | Military installations, National wildlife refuges (drones restricted), National park units (drones prohibited), Prohibited areas, Special use airspace (prohibited, restricted, warning, alert), National defense airspace restrictions |
-| AX | Åland Islands | - / - |  |
+| Code | Country | Height / rings | Extra public layers | Private extras |
+|---|---|---|---|---|
+| AS | American Samoa | yes / - |  |  |
+| AU | Australia | - / - | Airport protection surfaces; Prohibited area | Airspace (restricted, danger, prohibited, control zones) |
+| BM | Bermuda | yes / - |  |  |
+| CA | Canada | - / - | Provincial parks and protected areas; National parks (drones prohibited); Provincial parks |  |
+| DK | Denmark | yes / - |  |  |
+| EE | Estonia | yes / - |  |  |
+| FI | Finland | yes / - |  |  |
+| FR | France | yes / - |  |  |
+| DE | Germany | yes / - |  |  |
+| IS | Iceland | yes / - |  |  |
+| IE | Ireland | yes / - |  |  |
+| JP | Japan | - / - | Densely inhabited districts | Airspace (restricted, danger, prohibited, control zones) |
+| LI | Liechtenstein | yes / - |  |  |
+| LU | Luxembourg | yes / - |  |  |
+| NL | Netherlands | yes / - |  |  |
+| NZ | New Zealand | yes / yes | Aircraft access zones on conservation land |  |
+| NO | Norway | yes / yes | Drone zones |  |
+| PT | Portugal | yes / - |  |  |
+| BL | Saint Barthélemy | - / - |  |  |
+| SG | Singapore | - / - | No-drone nature reserves and parks |  |
+| ES | Spain | yes / - |  |  |
+| SJ | Svalbard and Jan Mayen | yes / - |  |  |
+| SE | Sweden | yes / - |  |  |
+| CH | Switzerland | yes / - |  |  |
+| TW | Taiwan | - / - | Restricted areas (Taipei FIR, 2018 data) |  |
+| GB | United Kingdom | yes / - |  |  |
+| US | United States | yes / - | Military installations; National wildlife refuges (drones restricted); National park units (drones prohibited); Prohibited areas; Special use airspace (prohibited, restricted, warning, alert); National defense airspace restrictions |  |
+| AX | Åland Islands | - / - |  |  |
 
-## Private only (53)
+## Private only (52)
 
 | Code | Country | Height / rings | Private layers |
 |---|---|---|---|
 | DZ | Algeria | - / - | Airspace (restricted, danger, prohibited, control zones) |
 | AO | Angola | - / - | Airspace (restricted, danger, prohibited, control zones) |
-| AR | Argentina | - / - | Protected natural areas |
-| AU | Australia | - / - | Airspace (restricted, danger, prohibited, control zones); Airport protection surfaces; Prohibited area |
+| AR | Argentina | - / - | Protected natural areas; Military installations (approximate) |
 | AT | Austria | yes / - | Drone zones |
 | BH | Bahrain | - / - | Airspace (restricted, danger, prohibited, control zones) |
 | BW | Botswana | yes / - | Airspace (restricted, danger, prohibited, control zones) |
@@ -60,7 +62,6 @@ Generated 2026-12-06. 249 countries and territories in the registry.
 | ID | Indonesia | - / - | Airspace (restricted, danger, prohibited, control zones) |
 | IR | Iran | - / - | Airspace (restricted, danger, prohibited, control zones) |
 | IL | Israel | - / - | Airspace (restricted, danger, prohibited, control zones) |
-| JP | Japan | - / - | Densely inhabited districts; Airspace (restricted, danger, prohibited, control zones) |
 | KZ | Kazakhstan | - / - | Airspace (restricted, danger, prohibited, control zones) |
 | KE | Kenya | - / - | Airspace (restricted, danger, prohibited, control zones) |
 | LA | Laos | - / - | Airspace (restricted, danger, prohibited, control zones) |
@@ -84,9 +85,10 @@ Generated 2026-12-06. 249 countries and territories in the registry.
 | RW | Rwanda | - / - | Airspace (restricted, danger, prohibited, control zones) |
 | SA | Saudi Arabia | - / - | Airspace (restricted, danger, prohibited, control zones) |
 | SN | Senegal | yes / - | Airspace (restricted, danger, prohibited, control zones) |
+| SK | Slovakia | yes / - | UAS geographical zones |
+| SI | Slovenia | yes / - | UAS geographical zones |
 | ZA | South Africa | yes / yes | Airspace (restricted, danger, prohibited, control zones) |
 | LK | Sri Lanka | yes / - | Airspace (restricted, danger, prohibited, control zones) |
-| TW | Taiwan | - / - | Restricted areas (Taipei FIR, 2018 data) |
 | TH | Thailand | yes / - | Airspace (restricted, danger, prohibited, control zones) |
 | TL | Timor-Leste | - / - | Airspace (restricted, danger, prohibited, control zones) |
 | TN | Tunisia | - / - | Airspace (restricted, danger, prohibited, control zones) |
@@ -95,7 +97,7 @@ Generated 2026-12-06. 249 countries and territories in the registry.
 | UZ | Uzbekistan | - / - | Airspace (restricted, danger, prohibited, control zones) |
 | VU | Vanuatu | - / - | Airspace (restricted, danger, prohibited, control zones) |
 
-## Missing, official link only (171)
+## Missing, official link only (169)
 
 | Code | Country | Height / rings |
 |---|---|---|
@@ -237,8 +239,6 @@ Generated 2026-12-06. 249 countries and territories in the registry.
 | SC | Seychelles | - / - |
 | SL | Sierra Leone | yes / yes |
 | SX | Sint Maarten | - / - |
-| SK | Slovakia | yes / - |
-| SI | Slovenia | yes / - |
 | SB | Solomon Islands | - / - |
 | SO | Somalia | - / - |
 | GS | South Georgia and the South Sandwich Islands | - / - |
@@ -273,6 +273,6 @@ Generated 2026-12-06. 249 countries and territories in the registry.
 
 ## Notes
 
-- Private layers from OpenAIP are CC BY-NC (airspace, not drone-specific rules); US and Canada layers are parks, military and special-use areas.
+- OpenAIP airspace layers are CC BY-NC, so they stay private.
 - Canada has no open NAV CANADA or Transport Canada drone polygons.
-- Romania, Lithuania, Belgium, Poland and Italy exist but block or restrict downloads.
+- Colombia, Romania, Lithuania block automated downloads; Belgium, Poland, Italy restrict them; Czechia's file is 300 MB and was skipped.

@@ -257,10 +257,129 @@ def americas():
             ez.MANIFEST.write_text(json.dumps(m, indent=1, ensure_ascii=False), encoding='utf-8')
         except BaseException as e: print(code, 'failed:', e)
 
+def arcgis_pages(base, tol, size=100):
+    import urllib.parse
+    out, off = [], 0
+    while True:
+        q = urllib.parse.urlencode({'where': '1=1', 'outFields': '*', 'outSR': 4326, 'f': 'geojson', 'resultOffset': off, 'resultRecordCount': size})
+        page = json.loads(ez.get(base + '/query?' + q))
+        got = page.get('features', [])
+        out += got
+        if len(got) < size: break
+        off += len(got)
+    return out
+
+def ontario():
+    fs = []
+    for ft in arcgis_pages('https://ws.lioservices.lrc.gov.on.ca/arcgis2/rest/services/LIO_OPEN_DATA/LIO_Open03/MapServer/4', 0.002):
+        g = simp_geom(ft['geometry'], 0.002) if ft.get('geometry') else None
+        if not g: continue
+        g['coordinates'] = ez.rnd(g['coordinates'], 4)
+        p = ft.get('properties') or {}
+        nm = next((str(p[k]) for k in p if 'name' in k.lower() and p[k]), 'Provincial park')
+        fs.append(feat(len(fs), nm, 'Provincial park', g, 'authorization'))
+    register('CA-ON', 'Canada (Ontario provincial parks)', 'Ontario Parks', fs, 'Provincial parks', 'https://www.ontarioparks.com/', 'LIO Open Data MapServer/4', 'Open Government Licence - Ontario')
+
+def argentina_military():
+    d = json.loads(ez.get('https://wms.ign.gob.ar/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=ign:instalacion_militar_SU001&outputFormat=application/json'))
+    fs = []
+    for ft in d['features']:
+        g = ft.get('geometry')
+        if not g or g['type'] != 'Point': continue
+        p = ft.get('properties') or {}
+        fs.append(feat(len(fs), str(p.get('fna') or 'Instalacion militar'), 'Military installation (about 500 m around the point)', {'type': 'Polygon', 'coordinates': ez.rnd(ez.circle(g['coordinates'][0], g['coordinates'][1], 500, 24), 5)}, 'blocked', 'Position is a point; the 500 m radius is an approximation, not an official boundary.'))
+    register('AR-MIL', 'Argentina (military installations)', 'IGN Argentina', fs, 'Military installations (approximate)', 'https://www.ign.gob.ar/', 'IGN WFS instalacion_militar_SU001', 'Ley 27.275 free reuse')
+
+def kml_zone(code, country, authority, kml_text, official, feed, tol=0.0004):
+    fs = []
+    for pm in re.findall(r'<Placemark[ >].*?</Placemark>', kml_text, re.S):
+        nm = re.search(r'<name>(.*?)</name>', pm, re.S); nm = re.sub(r'<.*?>|\s+', ' ', nm.group(1)).strip() if nm else 'UAS zone'
+        ds = re.search(r'<description>(.*?)</description>', pm, re.S)
+        ds = re.sub(r'<.*?>|\s+', ' ', re.sub(r'<!\[CDATA\[|\]\]>', '', ds.group(1))).strip()[:300] if ds else None
+        for r in kml_rings(pm):
+            g = simp_geom({'type': 'Polygon', 'coordinates': [r]}, tol)
+            if g: g['coordinates'] = ez.rnd(g['coordinates'], 5); fs.append(feat(len(fs), nm, 'UAS geographical zone', g, 'authorization', ds))
+    register(code, country, authority, fs, 'UAS geographical zones', official, feed)
+
+def slovakia():
+    z = dl('https://letectvo.nsat.sk/wp-content/uploads/sites/2/2026/09/Aktu%C3%A1lne-17.09.2026.zip', 'sk.zip')
+    with zipfile.ZipFile(z) as zf: kml_zone('SK', 'Slovakia', 'Dopravny urad / NSAT', zf.read(zf.namelist()[0]).decode('utf-8'), 'https://letectvo.nsat.sk/', 'Aktualne.kml')
+
+def slovenia():
+    z = dl('https://www.caa.si/upload/editor/file/filef72ffaa1afe7b46.zip', 'si.zip')
+    import io
+    with zipfile.ZipFile(z) as zf: kmz = zf.read(zf.namelist()[0])
+    with zipfile.ZipFile(io.BytesIO(kmz)) as k: kml_zone('SI', 'Slovenia', 'CAA Slovenia', k.read([n for n in k.namelist() if n.endswith('.kml')][0]).decode('utf-8'), 'https://www.caa.si/', 'UAS Geo zones May 2026.kmz')
+
+def czechia():
+    import ijson
+    path = dl('https://aim.rlp.cz/data/uas/2026_11_26/actual/ed_318_a1_a2_all.json', 'cz.json')
+    fs, seen = [], set()
+    with open(path, 'rb') as f:
+        import codecs
+        if f.read(3) != codecs.BOM_UTF8: f.seek(0)
+        for ft in ijson.items(f, 'features.item', use_float=True):
+            g = ft.get('geometry')
+            if not g or g.get('type') not in ('Polygon', 'MultiPolygon'): continue
+            g = simp_geom(g, 0.0015)
+            if not g: continue
+            g['coordinates'] = ez.rnd(g['coordinates'], 3)
+            xs, ys = [], []
+            def walk(c):
+                if isinstance(c[0], (int, float)): xs.append(c[0]); ys.append(c[1])
+                else:
+                    for q in c: walk(q)
+            walk(g['coordinates'])
+            x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys)
+            if x1 - x0 < 0.004 and y1 - y0 < 0.004:  # tiny zone: keep as its bounding box
+                g = {'type': 'Polygon', 'coordinates': [[[x0, y0], [x1, y0], [x1, y1], [x0, y1], [x0, y0]]]}
+            key = (round(x0, 3), round(x1, 3), round(y0, 3), round(y1, 3))
+            if key in seen: continue
+            seen.add(key)
+            p = ft.get('properties') or {}; go = p.get('geoObject') or {}
+            fs.append({'type': 'Feature', 'geometry': g, 'properties': {'name': str(go.get('name') or p.get('name') or 'Zone')[:60], 'type': str(go.get('function') or p.get('restriction') or 'Zone')[:40], 'sev': 'authorization'}})
+    register('CZ', 'Czechia', 'RLP / DroneMap', fs, 'Drone zones', 'https://aim.rlp.cz/', 'ed_318_a1_a2_all.json', 'Personal use only')
+
+GOV = 'US federal government work (public domain)'
+PUBLIC_OK = {
+ 'US-SUA': (GOV, 'https://www.usa.gov/government-works', 0.004), 'US-TFR': (GOV, 'https://www.usa.gov/government-works', 0.004), 'US-PRO': (GOV, 'https://www.usa.gov/government-works', 0.004),
+ 'US-NPS': (GOV, 'https://www.usa.gov/government-works', 0.004), 'US-FWS': (GOV, 'https://www.usa.gov/government-works', 0.006), 'US-DOD': (GOV, 'https://www.usa.gov/government-works', 0.003),
+ 'CA-NP': ('Open Government Licence - Canada', 'https://open.canada.ca/en/open-government-licence-canada', 0.006),
+ 'CA-BC': ('Open Government Licence - British Columbia', 'https://www2.gov.bc.ca/gov/content/data/policy-standards/open-data/open-government-licence-bc', 0.004),
+ 'CA-ON': ('Open Government Licence - Ontario', 'https://www.ontario.ca/page/open-government-licence-ontario', 0.004),
+ 'AU-WPA': ('CC BY 3.0 AU', 'https://creativecommons.org/licenses/by/3.0/au/', 0), 'AU-NSW': ('CC BY 3.0 AU', 'https://creativecommons.org/licenses/by/3.0/au/', 0),
+ 'JP': ('Public Data License 1.0 (CC BY compatible)', 'https://www.digital.go.jp/resources/open_data/public_data_license_v1.0', 0.0008),
+ 'TW': ('Taiwan Open Government Data License 1.0', 'https://data.gov.tw/license', 0),
+}
+
+def promote_public():
+    """Entries with an explicit open licence move from the private set into the public build."""
+    pub_dir = ez.ROOT / 'public' / 'data' / 'zones' / 'extra'; pub_man = ez.ROOT / 'src' / 'data' / 'extraZones.json'
+    priv = json.loads(ez.MANIFEST.read_text(encoding='utf-8')); pub = json.loads(pub_man.read_text(encoding='utf-8'))
+    keep = []
+    for x in priv:
+        if x['code'] not in PUBLIC_OK: keep.append(x); continue
+        lic, url, tol = PUBLIC_OK[x['code']]
+        src = ez.OUT / x['file']; data = json.loads(src.read_text(encoding='utf-8'))
+        if tol:
+            for f in data['features']:
+                g = simp_geom(f['geometry'], tol)
+                if g: g['coordinates'] = ez.rnd(g['coordinates'], 4); f['geometry'] = g
+            data['features'] = [f for f in data['features'] if f['geometry']]
+        pub_dir.mkdir(parents=True, exist_ok=True)
+        (pub_dir / x['file']).write_text(json.dumps(data, separators=(',', ':'), ensure_ascii=False), encoding='utf-8')
+        src.unlink()
+        pub = [y for y in pub if y['code'] != x['code']]
+        pub.append({**x, 'licence': lic, 'licenceUrl': url, 'bounds': ez.bounds(data['features'])})
+        print('public:', x['code'], (pub_dir / x['file']).stat().st_size // 1024, 'KB')
+    pub_man.write_text(json.dumps(sorted(pub, key=lambda m: m['code']), indent=1, ensure_ascii=False), encoding='utf-8')
+    ez.MANIFEST.write_text(json.dumps(keep, indent=1, ensure_ascii=False), encoding='utf-8')
+
 if __name__ == '__main__':
     a = sys.argv[1:]
-    for step in (brazil, woomera, taiwan, japan, europe, hongkong, nsw, americas):
+    for step in (brazil, woomera, taiwan, japan, europe, hongkong, nsw, americas, ontario, argentina_military, slovakia, slovenia):
         try: step()
         except Exception as e: print(step.__name__, 'failed:', e)
     taken = {x['code'] for x in json.loads(ez.MANIFEST.read_text(encoding='utf-8'))} | {'NZ'}
     openaip(taken)
+    promote_public()
