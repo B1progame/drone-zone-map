@@ -1,7 +1,7 @@
 # Private site (Cloudflare Pages + Access)
 
 The public site on GitHub Pages only carries openly licensed zones. A second, private build adds feeds
-that may be viewed privately but must not be redistributed (Finland, Estonia, Netherlands, Brazil and more).
+that may be viewed privately but must not be redistributed (Brazil, Japan, Taiwan, Woomera in Australia; Finland, Estonia, the Netherlands and Germany are already in the public app).
 The private data is gitignored and never leaves your machine except to the protected Cloudflare site.
 
 ## One-time setup
@@ -21,4 +21,3 @@ Set `CF_PAGES_PROJECT` to use another project name. The deploy adds `noindex` he
 ## Rules
 - Never commit `public/data/zones/private/`, `src/data/private/` or `.private-cache/` (already gitignored).
 - Only add people you trust: these feeds have no redistribution licence.
-- Run `npm run data:private -- --no-hesse` to skip the 900 MB Hesse download.

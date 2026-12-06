@@ -53,13 +53,13 @@ def simp_geom(g, tol):
         polys = [p['coordinates'] for p in (simp_geom({'type': 'Polygon', 'coordinates': c}, tol) for c in g['coordinates']) if p]
         return {'type': 'MultiPolygon', 'coordinates': polys} if polys else None
 
-def register(code, country, authority, feats, kind, official, feed, lic='Private use only'):
+def register(code, country, authority, feats, kind, official, feed, lic='Private use only', codes=None):
     ez.OUT.mkdir(parents=True, exist_ok=True); ez.MANIFEST.parent.mkdir(parents=True, exist_ok=True)
     fn = f'{code}.geojson'
     (ez.OUT / fn).write_text(json.dumps({'type': 'FeatureCollection', 'features': feats}, separators=(',', ':'), ensure_ascii=False), encoding='utf-8')
     m = json.loads(ez.MANIFEST.read_text(encoding='utf-8')) if ez.MANIFEST.exists() else []
     m = [x for x in m if x['code'] != code]
-    m.append({'code': code, 'name': country, 'source': authority, 'url': official, 'file': fn, 'bounds': ez.bounds(feats), 'kind': kind, 'licence': lic, 'licenceUrl': official, 'updated': datetime.date.today().isoformat(), 'feed': feed})
+    m.append({'code': code, 'name': country, 'source': authority, 'url': official, 'file': fn, 'bounds': ez.bounds(feats), 'kind': kind, 'licence': lic, 'licenceUrl': official, 'updated': datetime.date.today().isoformat(), 'feed': feed, **({'codes': codes} if codes else {})})
     ez.MANIFEST.write_text(json.dumps(sorted(m, key=lambda x: x['code']), indent=1, ensure_ascii=False), encoding='utf-8')
     print(code, len(feats), 'features', (ez.OUT / fn).stat().st_size // 1024, 'KB', flush=True)
 
@@ -108,7 +108,7 @@ def woomera():
     with zipfile.ZipFile(z) as zf:
         txt = zf.read('WoomeraProhibitedArea_GDA2020.kml').decode('utf-8')
     fs = [feat(k, 'Woomera Prohibited Area', 'Prohibited area', simp_geom({'type': 'Polygon', 'coordinates': [r]}, 0.002), 'blocked') for k, r in enumerate(kml_rings(txt))]
-    register('AU-WPA', 'Australia (Woomera)', 'Dept. for Infrastructure and Transport (SA)', [x for x in fs if x['geometry']], 'Prohibited area', 'https://www.dptiapps.com.au/', 'WoomeraProhibitedArea_kml.zip', 'CC BY 3.0 AU')
+    register('AU-WPA', 'Australia (Woomera)', 'Dept. for Infrastructure and Transport (SA)', [x for x in fs if x['geometry']], 'Prohibited area', 'https://www.dptiapps.com.au/', 'WoomeraProhibitedArea_kml.zip', 'CC BY 3.0 AU', ['AU'])
 
 def taiwan():
     idx = dl('https://www.caa.gov.tw/FileAtt.ashx?lang=1&id=25064', 'tw.csv').read_text(encoding='utf-8-sig').splitlines()[1:]
@@ -157,8 +157,6 @@ def hesse(path=None):
 
 if __name__ == '__main__':
     a = sys.argv[1:]
-    for step in (feeds_via_pipeline, brazil, hamburg, woomera, taiwan, japan):
+    for step in (brazil, woomera, taiwan, japan):
         try: step()
         except Exception as e: print(step.__name__, 'failed:', e)
-    if '--no-hesse' not in a:
-        hesse(a[a.index('--hesse-file') + 1] if '--hesse-file' in a else None)
