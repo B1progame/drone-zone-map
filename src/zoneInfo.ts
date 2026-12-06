@@ -1,4 +1,5 @@
 import {zoneExplanation} from './zoneExplanation';
+import {airportRows,estimatedRingKm,isEstimatedCountry} from './aviationLayers';
 import type { Location, ZoneDetail, ZoneInfo } from './types';
 import { latestPortugalEd269Url, normalizeEd269 } from './data/ed269';
 import { borderCountryAt, loadCountryBorders } from './countryBorders';
@@ -409,6 +410,18 @@ const portugalLegalReference=()=>{
  };
  return references[language()]??references.en;
 };
+async function withEstimatedAirports(info:ZoneInfo,point:Location,code:string):Promise<ZoneInfo>{
+ const notice='No official drone-zone data is available for this country. Aeris shows estimated airport buffers instead (5 km around larger airports, 1.5 km around small airfields). They are not official: check the national aviation authority before flying.';
+ try{
+  const rows=await airportRows();const hits:ZoneDetail[]=[];
+  for(const [lng,lat,t,name,icao,cc] of rows){
+   const km=isEstimatedCountry(cc)?estimatedRingKm(cc,t):0;if(!km)continue;
+   const dLat=(lat-point.lat)*111.32,dLng=(lng-point.lng)*111.32*Math.cos(point.lat*Math.PI/180),d=Math.hypot(dLat,dLng);
+   if(d<=km)hits.push({id:`est-${icao}`,name:`${name} (estimated buffer)`,type:'Estimated airport buffer',severity:'authorization',message:`About ${d.toFixed(1)} km from ${name}; the estimate covers ${km} km.`,explanation:`Aeris has no official zone data for this country, so it assumes a ${km} km buffer around this ${t<=1?'airport':'airfield'}. Drones near airports usually need permission from the airport or air traffic service.`,pilotAction:'Ask the airport or the national aviation authority before flying.',authority:'Estimate by Aeris (airports from OurAirports)'} as ZoneDetail);
+  }
+  return {...info,zones:hits,status:hits.length?'loaded':info.status,warning:`${notice} ${info.warning??''}`.trim()};
+ }catch{return {...info,warning:`${notice} ${info.warning??''}`.trim()}}
+}
 const base=(code:string,name:string,sourceName:string,sourceUrl:string):ZoneInfo=>({countryCode:code,countryName:name,sourceName,sourceUrl,status:'none',zones:[],checkedAt:new Date().toISOString(),warning:'This is planning information, not legal clearance. Check the official source before takeoff.'});
 const geoJsonCache=new Map<string,Promise<any>>();
 const fetchGeoJson=(url:string)=>{let pending=geoJsonCache.get(url);if(!pending){pending=fetch(url).then(response=>{if(!response.ok)throw new Error(`Zone file unavailable: ${response.status}`);return response.json()}).catch(error=>{geoJsonCache.delete(url);throw error});geoJsonCache.set(url,pending)}return pending};
@@ -610,8 +623,8 @@ export async function getOfficialZoneInfo(point:Location,requestedLanguage=langu
   else if(code==='US'||code==='AS')result=await unitedStates(point,code);
   else if(code==='CA')result=await canada(point);
   else if(extraZoneCodes.has(code))result=(await extraCountryZones(point,code,requestedLanguage))!;
-  else if(code in COUNTRY_SOURCES){const source=COUNTRY_SOURCES[code as keyof typeof COUNTRY_SOURCES];result={...base(code,source.name,source.source,source.url),status:'unsupported',warning:source.warning}}
-  else result={...base(code,'Unknown','Official source directory','#'),status:'unsupported'};
+  else if(code in COUNTRY_SOURCES){const source=COUNTRY_SOURCES[code as keyof typeof COUNTRY_SOURCES];result=await withEstimatedAirports({...base(code,source.name,source.source,source.url),status:'unsupported',warning:source.warning},point,code)}
+  else result=await withEstimatedAirports({...base(code,'Unknown','Official source directory','#'),status:'unsupported'},point,code);
   if(!aroundBodensee(point)&&code!=='AT'&&localDetails.length){if(result.status==='unsupported'){result.sourceName='Local zone import';result.countryCode=imported[0].properties._localCountry;result.countryName=result.countryCode;result.warning='Locally imported zone file. Verify current source conditions.'}result.zones=sortZones([...result.zones,...localDetails]);result.status='loaded'}
   return localizeZoneInfo(result,requestedLanguage);
  }catch{

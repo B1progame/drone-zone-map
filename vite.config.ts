@@ -17,6 +17,6 @@ const coverage = { live, handoff, none: 249 - registry.length };
 export default defineConfig({
   base: process.env.GITHUB_ACTIONS ? '/drone-zone-map/' : '/',
   plugins: [react()],
-  define: { __COVERAGE__: JSON.stringify(coverage), __PRIVATE__: JSON.stringify(isPrivate) },
+  define: { __COVERED__: JSON.stringify([...covered].join(',')), __COVERAGE__: JSON.stringify(coverage), __PRIVATE__: JSON.stringify(isPrivate) },
   build: { target: 'es2022' }
 });
