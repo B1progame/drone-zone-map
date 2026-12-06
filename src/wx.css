@@ -175,3 +175,19 @@
 .private-build{--hx-accent:#ffb84d;--hx-on-accent:#1a1204}
 .private-build body::after{content:'Private build';position:fixed;left:50%;bottom:calc(8px + var(--sab,0px));transform:translateX(-50%);z-index:60;padding:5px 12px;border-radius:999px;font:600 11px/1 inherit;letter-spacing:.02em;color:#1a1204;background:#ffb84d;box-shadow:0 6px 20px rgba(0,0,0,.35);pointer-events:none}
 .private-build .hxCoverage dl>div:nth-child(1) dd{color:#ffb84d}
+
+/* private build intro: the mark draws itself, the lock clicks in, then the veil lifts */
+.privIntro{position:fixed;inset:0;z-index:9999;display:grid;place-content:center;justify-items:center;gap:14px;background:radial-gradient(900px 520px at 50% 38%,#1c1810 0%,#0a0b0e 65%);animation:pvOut .55s ease 1.9s forwards}
+.privIntro svg{width:clamp(96px,22vw,148px);height:auto;overflow:visible}
+.privIntro .pA{stroke:#ffb84d;stroke-width:12;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:200;stroke-dashoffset:200;animation:pvDraw .9s cubic-bezier(.4,0,.2,1) .15s forwards}
+.privIntro .pRing{stroke:#ffb84d;stroke-opacity:.55;stroke-width:2.6;stroke-dasharray:240;stroke-dashoffset:240;animation:pvDraw 1.1s cubic-bezier(.4,0,.2,1) .5s forwards}
+.privIntro .pLock{transform-origin:104px 64px;opacity:0;animation:pvLock .45s cubic-bezier(.2,1.4,.4,1) 1.25s forwards}
+.privIntro .pLock circle{fill:#0a0b0e;stroke:#ffb84d;stroke-width:2.4}
+.privIntro .pLock rect{fill:#ffb84d}
+.privIntro .pLock path{stroke:#ffb84d;stroke-width:2.2;stroke-linecap:round}
+.privIntro span{font:600 13px/1 system-ui,sans-serif;letter-spacing:.04em;color:#ffb84d;opacity:0;animation:pvText .5s ease 1.4s forwards}
+@keyframes pvDraw{to{stroke-dashoffset:0}}
+@keyframes pvLock{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:scale(1)}}
+@keyframes pvText{to{opacity:1}}
+@keyframes pvOut{to{opacity:0;visibility:hidden}}
+@media (prefers-reduced-motion:reduce){.privIntro{display:none}}

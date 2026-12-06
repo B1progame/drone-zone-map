@@ -47,7 +47,13 @@ function loginPage(error) {
 body{font-family:var(--font);background:radial-gradient(1100px 600px at 50% -10%,#1a1710 0%,var(--bg) 62%) fixed;color:var(--text);display:grid;place-items:center;padding:max(20px,env(safe-area-inset-top)) 20px max(20px,env(safe-area-inset-bottom))}
 main{width:min(400px,100%);display:grid;gap:22px;animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
 .mark{display:flex;align-items:center;gap:12px}
-.mark svg{width:34px;height:34px}
+.mark .logo{width:44px;height:44px;overflow:visible}
+.logo .a{stroke:#ffb84d;stroke-width:12;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:200;stroke-dashoffset:200;animation:draw .9s cubic-bezier(.4,0,.2,1) .15s forwards}
+.logo .r{stroke:#ffb84d;stroke-opacity:.55;stroke-width:2.6;stroke-dasharray:240;stroke-dashoffset:240;animation:draw 1.1s cubic-bezier(.4,0,.2,1) .45s forwards}
+.logo .k{transform-origin:104px 64px;opacity:0;animation:lock .45s cubic-bezier(.2,1.4,.4,1) 1.15s forwards}
+.logo .k circle{fill:#0a0b0e;stroke:#ffb84d;stroke-width:2.4}.logo .k rect{fill:#ffb84d}.logo .k path{stroke:#ffb84d;stroke-width:2.2;stroke-linecap:round}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes lock{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:scale(1)}}
 .mark b{font-size:20px;letter-spacing:-.01em;font-weight:650}
 .mark span{margin-left:auto;font-size:12px;color:var(--on-accent);background:var(--accent);padding:4px 10px;border-radius:999px;font-weight:650}
 form{background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.015));border:1px solid var(--line);border-radius:22px;padding:26px;display:grid;gap:16px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
@@ -66,10 +72,10 @@ input:focus-visible{border-color:var(--accent);box-shadow:0 0 0 3px rgba(255,184
 .err{color:var(--danger);font-size:14px;min-height:20px}
 small{color:var(--muted);font-size:12.5px;text-align:center;line-height:1.5}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){main{animation:none}input,.go{transition:none}}
+@media (prefers-reduced-motion:reduce){main{animation:none}input,.go{transition:none}.logo .a,.logo .r{animation:none;stroke-dashoffset:0}.logo .k{animation:none;opacity:1}}
 </style></head><body>
 <main>
-<div class="mark"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#14161b" stroke="#262a33"/><path d="M8 23 16 8l8 15M11.5 18h9" stroke="#ffb84d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Aeris</b><span>Private</span></div>
+<div class="mark"><svg class="logo" viewBox="0 0 128 128" fill="none" aria-hidden="true"><rect width="128" height="128" rx="30" fill="#14161b" stroke="#262a33" stroke-width="2"/><ellipse class="r" cx="64" cy="74" rx="44" ry="14" transform="rotate(-14 64 74)"/><path class="a" d="M30 100 64 26 98 100"/><g class="k"><circle cx="104" cy="64" r="15"/><rect x="97.5" y="63" width="13" height="10" rx="2.4"/><path d="M100.2 63v-3.2a3.8 3.8 0 0 1 7.6 0V63"/></g></svg><b>Aeris</b><span>Private</span></div>
 <form method="post" action="/__login" autocomplete="on">
 <div><h1>Enter your password</h1><p>This copy of Aeris includes extra layers that are not public.</p></div>
 <div class="field"><label for="pw">Password</label>

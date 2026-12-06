@@ -10,7 +10,7 @@ import { countryRuleSet } from './countryRules';
 import { heightLimit } from './heightLimits';
 import {ZoneImportPanel} from './ZoneImportPanel';
 
-export function Logo({compact=false}:{compact?:boolean}) { return <div className="brand" aria-label="Aeris"><img src={`${import.meta.env.BASE_URL}aeris-logo.svg`} alt="" width="28" height="28"/>{!compact&&<b>Aeris</b>}</div> }
+export function Logo({compact=false}:{compact?:boolean}) { return <div className="brand" aria-label="Aeris"><img src={`${import.meta.env.BASE_URL}${__PRIVATE__?'aeris-private-logo.svg':'aeris-logo.svg'}`} alt="" width="28" height="28"/>{!compact&&<b>Aeris</b>}</div> }
 
 export const Disclaimer=({language='en'}:{language?:string})=> <div className="disclaimer"><ShieldAlert size={15}/><span>{zoneDisclaimer(language)}</span></div>;
 const pageMeta: {id:Page; icon:typeof Home}[]=[{id:'home',icon:Home},{id:'map',icon:Map},{id:'weather',icon:CloudSun},{id:'ai',icon:Bot},{id:'saved',icon:Heart}];
