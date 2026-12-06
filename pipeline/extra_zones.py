@@ -1,3 +1,4 @@
+import re
 """Download an open zone feed, normalise it and register it in src/data/extraZones.json.
 
 Usage: python pipeline/extra_zones.py CODE "Country" "Authority" FEED_URL FORMAT KIND LICENCE LICENCE_URL OFFICIAL_URL
@@ -92,6 +93,7 @@ def normalise(data, kind):
         lower = first(p, ['lower', 'lower_limit', 'lowerlimit', 'floor', 'min_alt', 'altitude_min', 'lowerlimitvalue'])
         upper = first(p, ['upper', 'upper_limit', 'upperlimit', 'ceiling', 'max_alt', 'altitude_max', 'upperlimitvalue'])
         msg = first(p, ['message', 'remarks', 'description', 'comment', 'info', 'restrictionconditions', 'opmerking'])
+        if (msg or '') == 'Systemzone' and re.search(r'Au(ß|ss)erhalb|Zus(ä|a)tzliche|freiwillig|outside|additional|voluntary', name, re.I): continue  # country-wide system layers just tint the whole country
         out.append({'type': 'Feature', 'geometry': {'type': g['type'], 'coordinates': rnd(g['coordinates'])},
                     'properties': {'id': f"{i}", 'name': name[:120], 'type': typ[:80], 'lower': lower, 'upper': upper, 'message': (msg or '')[:400] or None, 'sev': sev(f'{typ} {name}')}})
     return out
