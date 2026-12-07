@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-14T10:59:08.288019+00:00",
+  "generatedAt": "2026-12-07T13:37:50.264049+00:00",
   "providers": [
     {
       "providerId": "ad-andorran-civil-aviation-authority-government-of-andorra",
@@ -834,7 +834,8 @@
       "lastCheckedAt": "2026-07-19",
       "lastSuccessfulUpdateAt": null,
       "warnings": [
-        "SARPAS requires operator and aircraft registration for access requests. Aeris does not automate or bypass the authenticated operational service."
+        "SARPAS requires operator and aircraft registration for access requests. Aeris does not automate or bypass the authenticated operational service.",
+        "DECEA serves general restricted airspace polygons without stated terms; these are not drone-specific zones, so Aeris links to the official map."
       ]
     },
     {
@@ -1483,7 +1484,8 @@
       "lastCheckedAt": "2026-09-25",
       "lastSuccessfulUpdateAt": null,
       "warnings": [
-        "The Department of Civil Aviation publishes a versioned KMZ for pilots to download. No redistribution licence was verified, so Aeris links to the official map and download instead of rehosting its zone data."
+        "The Department of Civil Aviation publishes a versioned KMZ for pilots to download. No redistribution licence was verified, so Aeris links to the official map and download instead of rehosting its zone data.",
+        "The Cyprus DCA publishes an ED-269 zone file, but it is marked all rights reserved, so Aeris links to the official map instead of bundling it."
       ]
     },
     {
@@ -1973,21 +1975,14 @@
       "lastCheckedAt": "2026-10-14",
       "lastSuccessfulUpdateAt": null,
       "warnings": [
-        "Vága Airport links Dronusonur as the official Faroe Islands drone-zone map. Its entry page requires acceptance of terms and warns that the map does not display every place where UAS flight is prohibited. No reusable vector feed or redistribution permission was verified. Check the live map, Faroese Orders BEK 113 and BEK 114/2024, AIP and current notices."
+        "Vága Airport links Dronusonur as the official Faroe Islands drone-zone map. Its entry page requires acceptance of terms and warns that the map does not display every place where UAS flight is prohibited. No reusable vector feed or redistribution permission was verified. Check the live map, Faroese Orders BEK 113 and BEK 114/2024, AIP and current notices.",
+        "Trafikstyrelsen zones for the Faroe Islands are for personal use only, so Aeris links to the official map."
       ]
     },
     {
       "providerId": "fr-ign-g-oportail",
       "countryCodes": [
-        "FR",
-        "GF",
-        "GP",
-        "MF",
-        "MQ",
-        "PM",
-        "RE",
-        "TF",
-        "YT"
+        "FR"
       ],
       "authorityName": "IGN / Géoportail",
       "authorityUrl": "https://www.geoportail.gouv.fr/donnees/restrictions-uas-categorie-ouverte-et-aeromodelisme",
@@ -2119,6 +2114,33 @@
       "lastSuccessfulUpdateAt": null,
       "warnings": [
         "GCAA points UAS operators to airspace.gov.ge for restricted and prohibited areas. Map layer controls are exposed, but the official map canvas rendered blank gray tiles in the observed IAB session, so no vector data was extracted."
+      ]
+    },
+    {
+      "providerId": "gf-direction-generale-de-l-aviation-civile-dgac",
+      "countryCodes": [
+        "GF"
+      ],
+      "authorityName": "Direction generale de l'aviation civile (DGAC)",
+      "authorityUrl": "https://www.service-public.gouv.fr/particuliers/vosdroits/F34630?lang=en",
+      "officialMapUrls": [
+        "https://www.service-public.gouv.fr/particuliers/vosdroits/F34630?lang=en"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://www.service-public.gouv.fr/particuliers/vosdroits/F34630?lang=en"
+      ],
+      "license": null,
+      "attribution": "Direction generale de l'aviation civile (DGAC)",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-07-19",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "French Guiana is governed by French DGAC rules; the opened French government page sets out open-category rules (no night flight, 120 m cap, registration for C1-C4 drones) but does not confirm they app No public zone map or reusable geometry was verified. Check the authority page before you fly."
       ]
     },
     {
@@ -2257,6 +2279,60 @@
       ]
     },
     {
+      "providerId": "gn-autorit-guin-enne-de-l-aviation-civile-agac",
+      "countryCodes": [
+        "GN"
+      ],
+      "authorityName": "Autorité Guinéenne de l'Aviation Civile (AGAC)",
+      "authorityUrl": "https://www.agac.gov.gn/",
+      "officialMapUrls": [
+        "https://www.agac.gov.gn/"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://www.agac.gov.gn/"
+      ],
+      "license": null,
+      "attribution": "Autorité Guinéenne de l'Aviation Civile (AGAC)",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-07-19",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "The AGAC homepage loads and names the authority, but it does not mention drones; drone rules were not confirmed. No public zone map or reusable geometry was verified. Check the authority page before you fly."
+      ]
+    },
+    {
+      "providerId": "gp-direction-generale-de-l-aviation-civile-dgac",
+      "countryCodes": [
+        "GP"
+      ],
+      "authorityName": "Direction generale de l'aviation civile (DGAC)",
+      "authorityUrl": "https://www.service-public.gouv.fr/particuliers/vosdroits/F34630?lang=en",
+      "officialMapUrls": [
+        "https://www.service-public.gouv.fr/particuliers/vosdroits/F34630?lang=en"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://www.service-public.gouv.fr/particuliers/vosdroits/F34630?lang=en"
+      ],
+      "license": null,
+      "attribution": "Direction generale de l'aviation civile (DGAC)",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-07-19",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "A Guadeloupe guide says French DGAC and EU drone rules apply there, but no Guadeloupe-specific DGAC source was found. The opened French page does not state that its rules cover overseas departments, a No public zone map or reusable geometry was verified. Check the authority page before you fly."
+      ]
+    },
+    {
       "providerId": "gr-hcaa-drone-aware-greece",
       "countryCodes": [
         "GR"
@@ -2284,6 +2360,33 @@
       ]
     },
     {
+      "providerId": "gs-government-of-south-georgia-and-the-south-sandwich-islands-commissioner",
+      "countryCodes": [
+        "GS"
+      ],
+      "authorityName": "Government of South Georgia and the South Sandwich Islands (Commissioner)",
+      "authorityUrl": "https://gov.gs/regulated-activity-permit/",
+      "officialMapUrls": [
+        "https://gov.gs/regulated-activity-permit/"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://gov.gs/regulated-activity-permit/"
+      ],
+      "license": null,
+      "attribution": "Government of South Georgia and the South Sandwich Islands (Commissioner)",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-07-19",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "The opened government page states drone use is likely to need a Regulated Activity Permit, with a drone-specific Category 1 RAP form available. The Standing Conditions PDF (V1.3, Dec 2025) appeared in search results but returned 404 when fetched, and the 200 m permit threshold and fee figures were not confirmed. No public zone map or reusable geometry download was verified; confirm the planned area and permissions with the authority before flight."
+      ]
+    },
+    {
       "providerId": "gt-direcci-n-general-de-aeron-utica-civil-dgac-guatemala",
       "countryCodes": [
         "GT"
@@ -2308,6 +2411,33 @@
       "lastSuccessfulUpdateAt": null,
       "warnings": [
         "DGAC publishes drone registration/operating guidance and AIC material, including procedures for operations in prohibited or restricted areas. No reusable public georeferenced national UAS-zone layer was verified. Check current DGAC notices, Guatemala AIP and NOTAMs before flight."
+      ]
+    },
+    {
+      "providerId": "gu-federal-aviation-administration-faa-no-guam-civil-aviation-drone-regulator-found",
+      "countryCodes": [
+        "GU"
+      ],
+      "authorityName": "Federal Aviation Administration (FAA); no Guam civil aviation drone regulator found",
+      "authorityUrl": "https://www.faa.gov/newsroom/small-unmanned-aircraft-systems-uas-regulations-part-107?newsId=22615",
+      "officialMapUrls": [
+        "https://www.faa.gov/newsroom/small-unmanned-aircraft-systems-uas-regulations-part-107?newsId=22615"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://www.faa.gov/newsroom/small-unmanned-aircraft-systems-uas-regulations-part-107?newsId=22615"
+      ],
+      "license": null,
+      "attribution": "Federal Aviation Administration (FAA); no Guam civil aviation drone regulator found",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-07-19",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "Federal FAA Part 107 rules apply, including registration of all drones and a remote pilot certificate for commercial use. A Guam guide says a local commercial permit is needed, but no Guam source conf No public zone map or reusable geometry was verified. Check the authority page before you fly."
       ]
     },
     {
@@ -2365,6 +2495,33 @@
       ]
     },
     {
+      "providerId": "hm-australian-antarctic-division-aad",
+      "countryCodes": [
+        "HM"
+      ],
+      "authorityName": "Australian Antarctic Division (AAD)",
+      "authorityUrl": "https://www.antarctica.gov.au/antarctic-operations/travel-and-logistics/aviation/drones-in-antarctica/",
+      "officialMapUrls": [
+        "https://www.antarctica.gov.au/antarctic-operations/travel-and-logistics/aviation/drones-in-antarctica/"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://www.antarctica.gov.au/antarctic-operations/travel-and-logistics/aviation/drones-in-antarctica/"
+      ],
+      "license": null,
+      "attribution": "Australian Antarctic Division (AAD)",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-07-19",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "The opened AAD page says drone use follows RPAS standard operating procedures in Operations Manuals Volumes 5A and 5B and contact via drones@aad.gov.au. Entry to HIMI requires a permit for all activities, and the 12 nautical mile limit seen in a search snippet was not confirmed on the opened page. No public zone map or reusable geometry download was verified; confirm the planned area and permissions with the authority before flight."
+      ]
+    },
+    {
       "providerId": "hn-agencia-hondure-a-de-aeron-utica-civil-ahac",
       "countryCodes": [
         "HN"
@@ -2416,6 +2573,33 @@
       "lastSuccessfulUpdateAt": null,
       "warnings": [
         "The anonymous official AMC map was Connected and visibly rendered UAG, ULG, URG and UTR layers in IAB around Croatia and the Adriatic. No reusable vector/download feed was verified, so Aeris provides an official-source hand-off only. The AIP index chart is permanent-zone-only and too coarse for precise tracing. Check current AMC, NOTAM, NUP and approval information."
+      ]
+    },
+    {
+      "providerId": "ht-office-national-de-l-aviation-civile-ofnac",
+      "countryCodes": [
+        "HT"
+      ],
+      "authorityName": "Office National de l'Aviation Civile (OFNAC)",
+      "authorityUrl": "https://www.ofnac.gouv.ht",
+      "officialMapUrls": [
+        "https://www.ofnac.gouv.ht"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://www.ofnac.gouv.ht"
+      ],
+      "license": null,
+      "attribution": "Office National de l'Aviation Civile (OFNAC)",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-07-19",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "The homepage loads and names OFNAC as Haiti's civil aviation office; no drone or UAS section was found on it. No public zone map or reusable geometry was verified. Check the authority page before you fly."
       ]
     },
     {
@@ -2523,6 +2707,33 @@
       ]
     },
     {
+      "providerId": "im-isle-of-man-civil-aviation-administration-caa",
+      "countryCodes": [
+        "IM"
+      ],
+      "authorityName": "Isle of Man Civil Aviation Administration (CAA)",
+      "authorityUrl": "https://gov.im/categories/business-and-industries/civil-aviation-administration-caa/drones",
+      "officialMapUrls": [
+        "https://gov.im/categories/business-and-industries/civil-aviation-administration-caa/drones"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://gov.im/categories/business-and-industries/civil-aviation-administration-caa/drones"
+      ],
+      "license": null,
+      "attribution": "Isle of Man Civil Aviation Administration (CAA)",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-07-19",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "Per the official Isle of Man Government listing, UK and EU drone rules do not apply and the Isle of Man CAA sets its own rules (CP4, April 2024), with permission needed for restricted areas such as 5 No public zone map or reusable geometry was verified. Check the authority page before you fly."
+      ]
+    },
+    {
       "providerId": "in-dgca-digital-sky",
       "countryCodes": [
         "IN"
@@ -2548,6 +2759,33 @@
       ]
     },
     {
+      "providerId": "io-british-indian-ocean-territory-administration",
+      "countryCodes": [
+        "IO"
+      ],
+      "authorityName": "British Indian Ocean Territory Administration",
+      "authorityUrl": "https://www.biot.gov.io/",
+      "officialMapUrls": [
+        "https://www.biot.gov.io/"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://www.biot.gov.io/"
+      ],
+      "license": null,
+      "attribution": "British Indian Ocean Territory Administration",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-07-19",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "Official BIOT Administration site with permit and visiting information; no drone rules or drone contact found on it. No public zone map or reusable geometry was verified. Check the authority page before you fly."
+      ]
+    },
+    {
       "providerId": "is-icelandic-transport-authority-sland-is",
       "countryCodes": [
         "IS"
@@ -2557,9 +2795,9 @@
       "officialMapUrls": [
         "https://island.is/en/drone-map"
       ],
-      "sourceType": "reference-only",
+      "sourceType": "json",
       "sourceUrls": [
-        "https://kort.gis.is/mapview/?app=dronar"
+        "https://gis.natt.is/geoserver/samgongustofa/ows?service=WFS&version=2.0.0&request=GetFeature&typeName=samgongustofa%3Adronemap_ice_json&outputFormat=application%2Fjson"
       ],
       "license": null,
       "attribution": "Icelandic Transport Authority / Ísland.is",
@@ -2568,10 +2806,12 @@
       "canRedistribute": false,
       "canRunInAutomation": false,
       "updateFrequency": "authority-defined",
-      "lastCheckedAt": "2026-09-25",
+      "lastCheckedAt": "2026-10-14",
       "lastSuccessfulUpdateAt": null,
       "warnings": [
-        "The government service links to the Icelandic Transport Authority's drone map. No reusable public zone feed was verified."
+        "The official map exposes a WFS with 220 matched and returned permanent drone-zone features. The top-level WFS geometry uses projected metre coordinates despite declaring EPSG:4326; the extractor uses the embedded ED-269 WGS84 horizontalProjection and flags the CRS inconsistency.",
+        "The official map also exposes a separate temporary drone restriction layer at https://gis.natt.is/geoserver/samgongustofa/ows?service=WFS&version=2.0.0&request=GetFeature&typeName=samgongustofa%3Askyndilokanir_dronar&outputFormat=application%2Fjson . Extract it separately; it is not included in the permanent-layer count.",
+        "No reusable licence or redistribution permission was verified. Snapshot exports are for local review only; do not bundle the source data into the website without permission."
       ]
     },
     {
@@ -2600,6 +2840,33 @@
       "warnings": [
         "ENAC requires pilots to check the official d-flight maps before every operation; the operator portal offers an ED-269 JSON download after registration.",
         "d-flight terms reserve site content and permit local personal storage only without prior written consent for redistribution. Aeris therefore supports only an ignored local manual import and never publishes or automates login-protected data."
+      ]
+    },
+    {
+      "providerId": "je-office-of-the-director-of-civil-aviation-odca-jersey",
+      "countryCodes": [
+        "JE"
+      ],
+      "authorityName": "Office of the Director of Civil Aviation (ODCA), Jersey",
+      "authorityUrl": "https://www.gov.je/Travel/MaritimeAviation/CivilAviation/Pages/index.aspx",
+      "officialMapUrls": [
+        "https://www.gov.je/Travel/MaritimeAviation/CivilAviation/Pages/index.aspx"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://www.gov.je/Travel/MaritimeAviation/CivilAviation/Pages/index.aspx"
+      ],
+      "license": null,
+      "attribution": "Office of the Director of Civil Aviation (ODCA), Jersey",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-07-19",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "Jersey is a Crown Dependency with its own regime (Air Navigation (Jersey) Law 2014), not UK or EU drone rules. Secondary sources say flying within 2 nautical miles of the airport needs Jersey ATC permission; the opened ODCA page did not link to drone guidance or a map. No public zone map or reusable geometry download was verified; confirm the planned area and permissions with the authority before flight."
       ]
     },
     {
@@ -2710,6 +2977,114 @@
       ]
     },
     {
+      "providerId": "kg-state-civil-aviation-agency-kyrgyz-republic",
+      "countryCodes": [
+        "KG"
+      ],
+      "authorityName": "State Civil Aviation Agency (Kyrgyz Republic)",
+      "authorityUrl": "https://caa.kg/ru/activity/sektor-aviacii-obshchego-naznacheniya-i-bpla-uav",
+      "officialMapUrls": [
+        "https://caa.kg/ru/activity/sektor-aviacii-obshchego-naznacheniya-i-bpla-uav"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://caa.kg/ru/activity/sektor-aviacii-obshchego-naznacheniya-i-bpla-uav"
+      ],
+      "license": null,
+      "attribution": "State Civil Aviation Agency (Kyrgyz Republic)",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-07-19",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "Agency page on the UAV and general aviation sector, linked from the agency homepage; it describes unmanned aircraft oversight. No public zone map or reusable geometry was verified. Check the authority page before you fly."
+      ]
+    },
+    {
+      "providerId": "kh-state-secretariat-of-civil-aviation-ssca-cambodia",
+      "countryCodes": [
+        "KH"
+      ],
+      "authorityName": "State Secretariat of Civil Aviation (SSCA), Cambodia",
+      "authorityUrl": "https://www.civilaviation.gov.kh/",
+      "officialMapUrls": [
+        "https://www.civilaviation.gov.kh/"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://www.civilaviation.gov.kh/"
+      ],
+      "license": null,
+      "attribution": "State Secretariat of Civil Aviation (SSCA), Cambodia",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-07-19",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "Official SSCA site with legislation, licensing and security sections; no drone content is visible on the homepage. No public zone map or reusable geometry was verified. Check the authority page before you fly."
+      ]
+    },
+    {
+      "providerId": "km-anacm-agence-nationale-de-l-aviation-civile-et-de-la-m-t-orologie",
+      "countryCodes": [
+        "KM"
+      ],
+      "authorityName": "ANACM (Agence Nationale de l'Aviation Civile et de la Météorologie)",
+      "authorityUrl": "https://anacm-comores.com",
+      "officialMapUrls": [
+        "https://anacm-comores.com"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://anacm-comores.com"
+      ],
+      "license": null,
+      "attribution": "ANACM (Agence Nationale de l'Aviation Civile et de la Météorologie)",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-07-19",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "Official ANACM website with agency information, aviation regulations, forms and guides. No drone-specific content was found on it. No public zone map or reusable geometry was verified. Check the authority page before you fly."
+      ]
+    },
+    {
+      "providerId": "kn-eastern-caribbean-civil-aviation-authority-eccaa",
+      "countryCodes": [
+        "KN"
+      ],
+      "authorityName": "Eastern Caribbean Civil Aviation Authority (ECCAA)",
+      "authorityUrl": "https://www.eccaa.aero",
+      "officialMapUrls": [
+        "https://www.eccaa.aero"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://www.eccaa.aero"
+      ],
+      "license": null,
+      "attribution": "Eastern Caribbean Civil Aviation Authority (ECCAA)",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-07-19",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "ECCAA homepage loads and names the authority but shows no drone content; national port authorities are reported to grant drone permission. No public zone map or reusable geometry was verified. Check the authority page before you fly."
+      ]
+    },
+    {
       "providerId": "kr-ministry-of-land-infrastructure-and-transport-drone-one-stop",
       "countryCodes": [
         "KR"
@@ -2734,6 +3109,141 @@
       "lastSuccessfulUpdateAt": null,
       "warnings": [
         "MOLIT directs operators to Drone One-Stop's map to check flyable areas, control zones and prohibited airspace and determine when approval is needed. The map is interactive; no anonymous reusable geometry feed or redistribution terms were verified. Check its live result, current AIP/NOTAM and local restrictions before flight."
+      ]
+    },
+    {
+      "providerId": "kw-directorate-general-of-civil-aviation-dgca-kuwait",
+      "countryCodes": [
+        "KW"
+      ],
+      "authorityName": "Directorate General of Civil Aviation (DGCA), Kuwait",
+      "authorityUrl": "https://www.dgca.gov.kw",
+      "officialMapUrls": [
+        "https://www.dgca.gov.kw"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://www.dgca.gov.kw"
+      ],
+      "license": null,
+      "attribution": "Directorate General of Civil Aviation (DGCA), Kuwait",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-07-19",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "DGCA homepage loads; no drone page was confirmed there, and a drone page found in search did not load. No public zone map or reusable geometry was verified. Check the authority page before you fly."
+      ]
+    },
+    {
+      "providerId": "ky-cayman-islands-civil-aviation-authority-caaci",
+      "countryCodes": [
+        "KY"
+      ],
+      "authorityName": "Cayman Islands Civil Aviation Authority (CAACI)",
+      "authorityUrl": "https://www.radiocayman.gov.ky/news/hazards-to-aviation",
+      "officialMapUrls": [
+        "https://www.radiocayman.gov.ky/news/hazards-to-aviation"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://www.radiocayman.gov.ky/news/hazards-to-aviation"
+      ],
+      "license": null,
+      "attribution": "Cayman Islands Civil Aviation Authority (CAACI)",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-07-19",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "A Cayman government notice (opened) says flying a small unmanned aircraft within 3 nautical miles of the three airports needs written CAA permission, with a 1 nautical mile zone around HM Prison Northward and CAA permission for commercial use. The CAACI website and any map were not found, so this is a government notice rather than the CAA's own page. No public zone map or reusable geometry download was verified; confirm the planned area and permissions with the authority before flight."
+      ]
+    },
+    {
+      "providerId": "kz-civil-aviation-committee-miid-rok-drone-registry-run-by-jsc-aviation-administration-of-kazakhstan",
+      "countryCodes": [
+        "KZ"
+      ],
+      "authorityName": "Civil Aviation Committee (MIID RoK); drone registry run by JSC Aviation Administration of Kazakhstan",
+      "authorityUrl": "https://caa.gov.kz/en/registration-unmanned-aerial-system",
+      "officialMapUrls": [
+        "https://caa.gov.kz/en/registration-unmanned-aerial-system"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://caa.gov.kz/en/registration-unmanned-aerial-system"
+      ],
+      "license": null,
+      "attribution": "Civil Aviation Committee (MIID RoK); drone registry run by JSC Aviation Administration of Kazakhstan",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-07-19",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "The opened registration page says UAS of 0.25 kg or more must be registered online (10 business days) under Rules 409 of 2017, and the operator site links a restriction map. That map page links to a third-party viewer (maps.aerialsolutions.kz) marked not for operational use, and no downloadable geometry was found. No public zone map or reusable geometry download was verified; confirm the planned area and permissions with the authority before flight."
+      ]
+    },
+    {
+      "providerId": "la-department-of-civil-aviation-of-lao-pdr-dcal",
+      "countryCodes": [
+        "LA"
+      ],
+      "authorityName": "Department of Civil Aviation of Lao PDR (DCAL)",
+      "authorityUrl": "https://laotradeportal.gov.la/en-gb/site/display/2089",
+      "officialMapUrls": [
+        "https://laotradeportal.gov.la/en-gb/site/display/2089"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://laotradeportal.gov.la/en-gb/site/display/2089"
+      ],
+      "license": null,
+      "attribution": "Department of Civil Aviation of Lao PDR (DCAL)",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-07-19",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "The opened Lao trade portal page says drones over 200 g need an import permit and importers must register with DCAL; it offers no map or zone data. Secondary sources mention UAV operator certificates and a frequency certificate, which were not verified on an official page. No public zone map or reusable geometry download was verified; confirm the planned area and permissions with the authority before flight."
+      ]
+    },
+    {
+      "providerId": "lb-lebanese-army-drone-permits-dgca-is-the-civil-aviation-regulator",
+      "countryCodes": [
+        "LB"
+      ],
+      "authorityName": "Lebanese Army (drone permits); DGCA is the civil aviation regulator",
+      "authorityUrl": "https://www.lebarmy.gov.lb/sites/default/files/administrativeDocuments/remote-control-aircraft-1.pdf",
+      "officialMapUrls": [
+        "https://www.lebarmy.gov.lb/sites/default/files/administrativeDocuments/remote-control-aircraft-1.pdf"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://www.lebarmy.gov.lb/sites/default/files/administrativeDocuments/remote-control-aircraft-1.pdf"
+      ],
+      "license": null,
+      "attribution": "Lebanese Army (drone permits); DGCA is the civil aviation regulator",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-07-19",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "Lebanese Army PDF on remote-control aircraft, hosted on the army site. The file loaded, but its text could not be read in this check. No public zone map or reusable geometry was verified. Check the authority page before you fly."
       ]
     },
     {
@@ -2788,6 +3298,33 @@
       "lastSuccessfulUpdateAt": null,
       "warnings": [
         "CAASL's public map exposes No-Fly Zones and Airports & AF Bases overlays and describes restricted, altitude, authorization and warning categories. SLCAIS 053 Edition 02 Section 11.3 calls for public zone information in a common unique digital format, but this review did not verify a downloadable geometry feed, its completeness or reuse terms. Use the live authority map and current permissions; map tiles are not a complete dataset."
+      ]
+    },
+    {
+      "providerId": "lr-liberia-civil-aviation-authority-lcaa",
+      "countryCodes": [
+        "LR"
+      ],
+      "authorityName": "Liberia Civil Aviation Authority (LCAA)",
+      "authorityUrl": "https://lcaa.gov.lr/",
+      "officialMapUrls": [
+        "https://lcaa.gov.lr/"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://lcaa.gov.lr/"
+      ],
+      "license": null,
+      "attribution": "Liberia Civil Aviation Authority (LCAA)",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-07-19",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "The LCAA homepage loads and names the authority but does not mention drones; sources say drone rules remain in draft. No public zone map or reusable geometry was verified. Check the authority page before you fly."
       ]
     },
     {
@@ -2872,6 +3409,87 @@
       ]
     },
     {
+      "providerId": "ly-libyan-civil-aviation-authority",
+      "countryCodes": [
+        "LY"
+      ],
+      "authorityName": "Libyan Civil Aviation Authority",
+      "authorityUrl": "https://www.caa.gov.ly",
+      "officialMapUrls": [
+        "https://www.caa.gov.ly"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://www.caa.gov.ly"
+      ],
+      "license": null,
+      "attribution": "Libyan Civil Aviation Authority",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-07-19",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "Homepage loads and names the Libyan Civil Aviation Authority; it has no drone-specific content, and third-party guides say drone flights need CAA permission. No public zone map or reusable geometry was verified. Check the authority page before you fly."
+      ]
+    },
+    {
+      "providerId": "mc-direction-de-l-aviation-civile-dac-monaco",
+      "countryCodes": [
+        "MC"
+      ],
+      "authorityName": "Direction de l'Aviation Civile (DAC), Monaco",
+      "authorityUrl": "https://monentreprise.gouv.mc/thematiques/activites-sectorielles-ou-reglementees/autorisations-ponctuelles/communications-et-media/demander-un-agrement-pour-l-exploitation-de-drones",
+      "officialMapUrls": [
+        "https://monentreprise.gouv.mc/thematiques/activites-sectorielles-ou-reglementees/autorisations-ponctuelles/communications-et-media/demander-un-agrement-pour-l-exploitation-de-drones"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://monentreprise.gouv.mc/thematiques/activites-sectorielles-ou-reglementees/autorisations-ponctuelles/communications-et-media/demander-un-agrement-pour-l-exploitation-de-drones"
+      ],
+      "license": null,
+      "attribution": "Direction de l'Aviation Civile (DAC), Monaco",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-07-19",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "Search snippets from the official Monaco Entreprise site describe an annual operator approval plus per-flight authorisation, and ministerial orders that close airspace during set periods. The URL came No public zone map or reusable geometry was verified. Check the authority page before you fly."
+      ]
+    },
+    {
+      "providerId": "md-civil-aviation-authority-of-the-republic-of-moldova-aac-caa",
+      "countryCodes": [
+        "MD"
+      ],
+      "authorityName": "Civil Aviation Authority of the Republic of Moldova (AAC/CAA)",
+      "authorityUrl": "https://caa.md/en/services/lighy-and-ultralight-general-aviation-unmanned-aircraft-uauas",
+      "officialMapUrls": [
+        "https://caa.md/en/services/lighy-and-ultralight-general-aviation-unmanned-aircraft-uauas"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://caa.md/en/services/lighy-and-ultralight-general-aviation-unmanned-aircraft-uauas"
+      ],
+      "license": null,
+      "attribution": "Civil Aviation Authority of the Republic of Moldova (AAC/CAA)",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-07-19",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "The CAA UAS department page was opened and confirms it develops UA/UAS rules and certifies and monitors operators. It refers to Open, Specific and Certified categories, and specific operations such as urban or crowd flights need CAA permits; no downloadable zone geometry was found. No public zone map or reusable geometry download was verified; confirm the planned area and permissions with the authority before flight."
+      ]
+    },
+    {
       "providerId": "me-civil-aviation-agency-of-montenegro",
       "countryCodes": [
         "ME"
@@ -2896,6 +3514,60 @@
       "lastSuccessfulUpdateAt": null,
       "warnings": [
         "CAA publishes UAS requirements and CTR Podgorica/Tivat flight-approval procedures. No reusable national zone geometry was verified."
+      ]
+    },
+    {
+      "providerId": "mf-direction-generale-de-l-aviation-civile-dgac-france-with-the-prefecture-of-saint-barthelemy-and-saint-martin",
+      "countryCodes": [
+        "MF"
+      ],
+      "authorityName": "Direction Generale de l'Aviation Civile (DGAC), France, with the Prefecture of Saint-Barthelemy and Saint-Martin",
+      "authorityUrl": "https://www.ecologie.gouv.fr/politiques-publiques/exploitation-drones-categorie-ouverte",
+      "officialMapUrls": [
+        "https://www.ecologie.gouv.fr/politiques-publiques/exploitation-drones-categorie-ouverte"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://www.ecologie.gouv.fr/politiques-publiques/exploitation-drones-categorie-ouverte"
+      ],
+      "license": null,
+      "attribution": "Direction Generale de l'Aviation Civile (DGAC), France, with the Prefecture of Saint-Barthelemy and Saint-Martin",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-07-19",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "The French national open-category page was opened and covers overseas departments; operations outside standard scenarios need a prefectoral authorisation, and the prefecture regulation mailbox is list No public zone map or reusable geometry was verified. Check the authority page before you fly."
+      ]
+    },
+    {
+      "providerId": "mg-aviation-civile-de-madagascar-acm",
+      "countryCodes": [
+        "MG"
+      ],
+      "authorityName": "Aviation Civile de Madagascar (ACM)",
+      "authorityUrl": "https://www.acm.mg/drone/",
+      "officialMapUrls": [
+        "https://www.acm.mg/drone/"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://www.acm.mg/drone/"
+      ],
+      "license": null,
+      "attribution": "Aviation Civile de Madagascar (ACM)",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-07-19",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "The ACM drone page loads, names ACM, and links a UAS registration form; the rules text itself was not verified. No public zone map or reusable geometry was verified. Check the authority page before you fly."
       ]
     },
     {
@@ -2926,6 +3598,195 @@
       ]
     },
     {
+      "providerId": "mm-department-of-civil-aviation-dca-myanmar",
+      "countryCodes": [
+        "MM"
+      ],
+      "authorityName": "Department of Civil Aviation (DCA), Myanmar",
+      "authorityUrl": "https://dca.gov.mm",
+      "officialMapUrls": [
+        "https://dca.gov.mm"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://dca.gov.mm"
+      ],
+      "license": null,
+      "attribution": "Department of Civil Aviation (DCA), Myanmar",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-07-19",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "Page loads as DCA Myanmar but only frames dcamyanmar.com, which returned an error; sources say drone rules are unclear or unpublished. No public zone map or reusable geometry was verified. Check the authority page before you fly."
+      ]
+    },
+    {
+      "providerId": "mn-civil-aviation-authority-of-mongolia-ais-portal-operated-by-national-civil-aviation-center-llc",
+      "countryCodes": [
+        "MN"
+      ],
+      "authorityName": "Civil Aviation Authority of Mongolia (AIS portal operated by National Civil Aviation Center LLC)",
+      "authorityUrl": "https://ais.mn",
+      "officialMapUrls": [
+        "https://ais.mn"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://ais.mn"
+      ],
+      "license": null,
+      "attribution": "Civil Aviation Authority of Mongolia (AIS portal operated by National Civil Aviation Center LLC)",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-07-19",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "The Mongolian AIS portal loads but is run by National Civil Aviation Center LLC, not the regulator, and it shows a drone NOTAM rather than rules. No public zone map or reusable geometry was verified. Check the authority page before you fly."
+      ]
+    },
+    {
+      "providerId": "mo-civil-aviation-authority-of-macao-aacm",
+      "countryCodes": [
+        "MO"
+      ],
+      "authorityName": "Civil Aviation Authority of Macao (AACM)",
+      "authorityUrl": "https://www.gov.mo/en/services/ps-1974/ps-1974a/",
+      "officialMapUrls": [
+        "https://www.gov.mo/en/services/ps-1974/ps-1974a/"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://www.gov.mo/en/services/ps-1974/ps-1974a/"
+      ],
+      "license": null,
+      "attribution": "Civil Aviation Authority of Macao (AACM)",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-07-19",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "The Macao government page was opened and describes AACM rules: drones over 250 g need prior notification via the online drone platform, and flights outside set limits need a permit, with extra requirements for 7 to 25 kg drones. Temporary event no-fly orders are issued, and no downloadable zone geometry was found. No public zone map or reusable geometry download was verified; confirm the planned area and permissions with the authority before flight."
+      ]
+    },
+    {
+      "providerId": "mp-federal-aviation-administration-faa-united-states",
+      "countryCodes": [
+        "MP"
+      ],
+      "authorityName": "Federal Aviation Administration (FAA), United States",
+      "authorityUrl": "https://www.faa.gov/newsroom/small-unmanned-aircraft-systems-uas-regulations-part-107",
+      "officialMapUrls": [
+        "https://www.faa.gov/newsroom/small-unmanned-aircraft-systems-uas-regulations-part-107"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://www.faa.gov/newsroom/small-unmanned-aircraft-systems-uas-regulations-part-107"
+      ],
+      "license": null,
+      "attribution": "Federal Aviation Administration (FAA), United States",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-07-19",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "No CNMI-specific drone rules were found; the FAA Part 107 framework applies, with registration and LAANC or FAADroneZone airspace authorisation. The Part 107 URL appeared in search results and was not No public zone map or reusable geometry was verified. Check the authority page before you fly."
+      ]
+    },
+    {
+      "providerId": "mq-direction-generale-de-l-aviation-civile-dgac-france-with-the-prefecture-of-martinique",
+      "countryCodes": [
+        "MQ"
+      ],
+      "authorityName": "Direction Generale de l'Aviation Civile (DGAC), France, with the Prefecture of Martinique",
+      "authorityUrl": "https://www.ecologie.gouv.fr/politiques-publiques/exploitation-drones-categorie-ouverte",
+      "officialMapUrls": [
+        "https://www.ecologie.gouv.fr/politiques-publiques/exploitation-drones-categorie-ouverte"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://www.ecologie.gouv.fr/politiques-publiques/exploitation-drones-categorie-ouverte"
+      ],
+      "license": null,
+      "attribution": "Direction Generale de l'Aviation Civile (DGAC), France, with the Prefecture of Martinique",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-07-19",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "Martinique follows French national drone rules, and the French open-category page was opened and covers overseas territories. Operations outside standard scenarios need a prefectoral authorisation, an No public zone map or reusable geometry was verified. Check the authority page before you fly."
+      ]
+    },
+    {
+      "providerId": "mr-agence-nationale-de-l-aviation-civile-de-mauritanie-anac",
+      "countryCodes": [
+        "MR"
+      ],
+      "authorityName": "Agence Nationale de l'Aviation Civile de Mauritanie (ANAC)",
+      "authorityUrl": "https://www.anac.mr/language/fr/drone-aeronef-telepilote/",
+      "officialMapUrls": [
+        "https://www.anac.mr/language/fr/drone-aeronef-telepilote/"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://www.anac.mr/language/fr/drone-aeronef-telepilote/"
+      ],
+      "license": null,
+      "attribution": "Agence Nationale de l'Aviation Civile de Mauritanie (ANAC)",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-07-19",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "The ANAC drone page loads but is marked under construction and does not yet describe drone rules. No public zone map or reusable geometry was verified. Check the authority page before you fly."
+      ]
+    },
+    {
+      "providerId": "ms-uk-civil-aviation-authority",
+      "countryCodes": [
+        "MS"
+      ],
+      "authorityName": "UK Civil Aviation Authority",
+      "authorityUrl": "https://www.caa.co.uk/drones/",
+      "officialMapUrls": [
+        "https://www.caa.co.uk/drones/"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://www.caa.co.uk/drones/"
+      ],
+      "license": null,
+      "attribution": "UK Civil Aviation Authority",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-07-19",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "The UK CAA drone page loads, but it does not state its scope for overseas territories, so Montserrat is covered by parent state inference. No public zone map or reusable geometry was verified. Check the authority page before you fly."
+      ]
+    },
+    {
       "providerId": "mt-transport-malta-civil-aviation-directorate",
       "countryCodes": [
         "MT"
@@ -2948,6 +3809,87 @@
       "lastSuccessfulUpdateAt": null,
       "warnings": [
         "Transport Malta publishes the national geographical-zone overview and links its interactive map from this official page. No reusable public zone feed or redistribution permission was verified."
+      ]
+    },
+    {
+      "providerId": "mu-department-of-civil-aviation-mauritius",
+      "countryCodes": [
+        "MU"
+      ],
+      "authorityName": "Department of Civil Aviation, Mauritius",
+      "authorityUrl": "https://civil-aviation.govmu.org",
+      "officialMapUrls": [
+        "https://civil-aviation.govmu.org"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://civil-aviation.govmu.org"
+      ],
+      "license": null,
+      "attribution": "Department of Civil Aviation, Mauritius",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-07-19",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "The DCA portal opened but only partly rendered, and it links to a Drone Requirements page whose URL was not captured. Third-party sources disagree on whether recreational flights need registration, and one cites Civil Aviation (Unmanned Aircraft System) Regulations 2024, which was not checked against the official text. No public zone map or reusable geometry download was verified; confirm the planned area and permissions with the authority before flight."
+      ]
+    },
+    {
+      "providerId": "mv-civil-aviation-authority-of-the-maldives",
+      "countryCodes": [
+        "MV"
+      ],
+      "authorityName": "Civil Aviation Authority of the Maldives",
+      "authorityUrl": "https://caa.gov.mv/operations/flying-remotely-piloted-aircraft-(drones)-in-the-maldives",
+      "officialMapUrls": [
+        "https://caa.gov.mv/operations/flying-remotely-piloted-aircraft-(drones)-in-the-maldives"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://caa.gov.mv/operations/flying-remotely-piloted-aircraft-(drones)-in-the-maldives"
+      ],
+      "license": null,
+      "attribution": "Civil Aviation Authority of the Maldives",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-07-19",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "The CAA page says operators need prior MNDF approval via the oneGov platform, then a CAA application (form CAA/AD/05) with the MNDF permit, and flights are capped at 400 ft and reviewed case by case. Resort and island council approvals may also apply. No public zone map or reusable geometry download was verified; confirm the planned area and permissions with the authority before flight."
+      ]
+    },
+    {
+      "providerId": "mw-department-of-civil-aviation-ministry-of-transport-and-public-works",
+      "countryCodes": [
+        "MW"
+      ],
+      "authorityName": "Department of Civil Aviation, Ministry of Transport and Public Works",
+      "authorityUrl": "https://www.transport.gov.mw/index.php/departments/civil-aviation",
+      "officialMapUrls": [
+        "https://www.transport.gov.mw/index.php/departments/civil-aviation"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://www.transport.gov.mw/index.php/departments/civil-aviation"
+      ],
+      "license": null,
+      "attribution": "Department of Civil Aviation, Ministry of Transport and Public Works",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-07-19",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "The official DCA profile page opened but does not mention drones. Secondary sources say DCA permission is needed before flights and cite Remotely Piloted Aircraft Regulations, 2020, but the regulation text was not found and sources conflict. No public zone map or reusable geometry download was verified; confirm the planned area and permissions with the authority before flight."
       ]
     },
     {
@@ -3005,6 +3947,114 @@
       ]
     },
     {
+      "providerId": "mz-instituto-de-avia-o-civil-de-mo-ambique-iacm",
+      "countryCodes": [
+        "MZ"
+      ],
+      "authorityName": "Instituto de Aviação Civil de Moçambique (IACM)",
+      "authorityUrl": "https://www.iacm.gov.mz",
+      "officialMapUrls": [
+        "https://www.iacm.gov.mz"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://www.iacm.gov.mz"
+      ],
+      "license": null,
+      "attribution": "Instituto de Aviação Civil de Moçambique (IACM)",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-07-19",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "Official IACM site loads and names the Civil Aviation Regulatory Authority; no drone section is visible on the homepage. No public zone map or reusable geometry was verified. Check the authority page before you fly."
+      ]
+    },
+    {
+      "providerId": "na-namibia-civil-aviation-authority-ncaa",
+      "countryCodes": [
+        "NA"
+      ],
+      "authorityName": "Namibia Civil Aviation Authority (NCAA)",
+      "authorityUrl": "https://ncaa.com.na/index.php/latest-news/69-remotely-piloted-aircraft-systems-rpas-or-drones",
+      "officialMapUrls": [
+        "https://ncaa.com.na/index.php/latest-news/69-remotely-piloted-aircraft-systems-rpas-or-drones"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://ncaa.com.na/index.php/latest-news/69-remotely-piloted-aircraft-systems-rpas-or-drones"
+      ],
+      "license": null,
+      "attribution": "Namibia Civil Aviation Authority (NCAA)",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-07-19",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "The NCAA RPAS page says all drones must be registered under NAMCAR Part 101, every flight needs prior written approval, and flying in national parks is prohibited. Foreign operators must apply at least 60 days ahead, and the page notes landowner consent may also be needed. No public zone map or reusable geometry download was verified; confirm the planned area and permissions with the authority before flight."
+      ]
+    },
+    {
+      "providerId": "nc-direction-g-n-rale-de-l-aviation-civile-dgac-france",
+      "countryCodes": [
+        "NC"
+      ],
+      "authorityName": "Direction générale de l'aviation civile (DGAC), France",
+      "authorityUrl": "https://www.ecologie.gouv.fr/exploitation-drones-en-categorie-ouverte",
+      "officialMapUrls": [
+        "https://www.ecologie.gouv.fr/exploitation-drones-en-categorie-ouverte"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://www.ecologie.gouv.fr/exploitation-drones-en-categorie-ouverte"
+      ],
+      "license": null,
+      "attribution": "Direction générale de l'aviation civile (DGAC), France",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-07-19",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "French ministry page on open-category drone rules, which is the parent state's drone page; no New Caledonia authority page was confirmed. No public zone map or reusable geometry was verified. Check the authority page before you fly."
+      ]
+    },
+    {
+      "providerId": "nf-norfolk-island-regional-council-norfolk-island-airport-under-australian-casa-regulation",
+      "countryCodes": [
+        "NF"
+      ],
+      "authorityName": "Norfolk Island Regional Council (Norfolk Island Airport), under Australian CASA regulation",
+      "authorityUrl": "https://www.nirc.gov.au/Economic-development/Services/Airport",
+      "officialMapUrls": [
+        "https://www.nirc.gov.au/Economic-development/Services/Airport"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://www.nirc.gov.au/Economic-development/Services/Airport"
+      ],
+      "license": null,
+      "attribution": "Norfolk Island Regional Council (Norfolk Island Airport), under Australian CASA regulation",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-07-19",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "The official airport page says drones must be registered under aviation rules (QR code or email to the airport) and need 24 hours' prior notice, with operating hours limited. The 5.5 km no-fly distance and 120 m ceiling come from a tourism FAQ and were not confirmed; CASA's own page timed out. No public zone map or reusable geometry download was verified; confirm the planned area and permissions with the authority before flight."
+      ]
+    },
+    {
       "providerId": "ng-nigerian-civil-aviation-authority-ncaa-rpas-portal",
       "countryCodes": [
         "NG"
@@ -3029,6 +4079,33 @@
       "lastSuccessfulUpdateAt": null,
       "warnings": [
         "NCAA identifies the portal for RPA/UAV registration and approval. No anonymous reusable drone-zone geometry was verified; the public rules direct operators to published prohibited/restricted areas and applicable aviation information. Check the live NCAA portal, current AIP and NOTAMs before flight."
+      ]
+    },
+    {
+      "providerId": "ni-instituto-nicaraguense-de-aeronautica-civil-inac",
+      "countryCodes": [
+        "NI"
+      ],
+      "authorityName": "Instituto Nicaraguense de Aeronautica Civil (INAC)",
+      "authorityUrl": "https://www.inac.gob.ni/",
+      "officialMapUrls": [
+        "https://www.inac.gob.ni/"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://www.inac.gob.ni/"
+      ],
+      "license": null,
+      "attribution": "Instituto Nicaraguense de Aeronautica Civil (INAC)",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-07-19",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "The INAC homepage opened and has an unmanned aircraft link, but the page text does not show the ban. Search results report that INAC Resolution 34-2014 prohibits drone use in Nicaraguan airspace and that a 2024 law further restricted drones; these are secondary reports and were not checked against the official texts. No public zone map or reusable geometry download was verified; confirm the planned area and permissions with the authority before flight."
       ]
     },
     {
@@ -3060,19 +4137,48 @@
       ]
     },
     {
-      "providerId": "no-avinor-drone-map",
+      "providerId": "no-luftfartstilsynet-dronesoner-no",
       "countryCodes": [
         "NO"
       ],
-      "authorityName": "Avinor drone map",
+      "authorityName": "Luftfartstilsynet / dronesoner.no",
       "authorityUrl": "https://experience.arcgis.com/experience/9d098dbc738e436f9525fdb4ef443f61",
       "officialMapUrls": [
         "https://experience.arcgis.com/experience/9d098dbc738e436f9525fdb4ef443f61"
       ],
-      "sourceType": "reference-only",
-      "sourceUrls": [],
+      "sourceType": "json",
+      "sourceUrls": [
+        "https://dronesoner.no/"
+      ],
       "license": null,
-      "attribution": "Avinor drone map",
+      "attribution": "Kilde: Luftfartstilsynet / dronesoner.no (NLOD 2.0)",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-12-05",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "Bundled daily snapshot of dronesoner.no, refreshed with releases. Check the official map for current restrictions."
+      ]
+    },
+    {
+      "providerId": "np-civil-aviation-authority-of-nepal-caan",
+      "countryCodes": [
+        "NP"
+      ],
+      "authorityName": "Civil Aviation Authority of Nepal (CAAN)",
+      "authorityUrl": "https://caanepal.gov.np/functions/general-aviation/drones",
+      "officialMapUrls": [
+        "https://caanepal.gov.np/functions/general-aviation/drones"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://caanepal.gov.np/functions/general-aviation/drones"
+      ],
+      "license": null,
+      "attribution": "Civil Aviation Authority of Nepal (CAAN)",
       "authentication": "none",
       "canCache": false,
       "canRedistribute": false,
@@ -3081,7 +4187,34 @@
       "lastCheckedAt": "2026-07-19",
       "lastSuccessfulUpdateAt": null,
       "warnings": [
-        "Link only. Avinor's terms prohibit scraping, copying and redistributing its service data."
+        "The CAAN drones page and UAS requirements PDF returned a certificate error, so their content was not read; search summaries say drone registration is mandatory and foreign nationals need a temporary r No public zone map or reusable geometry was verified. Check the authority page before you fly."
+      ]
+    },
+    {
+      "providerId": "nu-new-zealand-civil-aviation-authority",
+      "countryCodes": [
+        "NU"
+      ],
+      "authorityName": "New Zealand Civil Aviation Authority",
+      "authorityUrl": "https://aviation.govt.nz/drones/",
+      "officialMapUrls": [
+        "https://aviation.govt.nz/drones/"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://aviation.govt.nz/drones/"
+      ],
+      "license": null,
+      "attribution": "New Zealand Civil Aviation Authority",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-07-19",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "The NZ CAA drone page covers Part 101 rules, but it is not confirmed to apply in Niue, which has its own Civil Aviation Act 1999. No public zone map or reusable geometry was verified. Check the authority page before you fly."
       ]
     },
     {
@@ -3140,6 +4273,33 @@
       ]
     },
     {
+      "providerId": "pa-autoridad-de-aeron-utica-civil-de-panam-aac",
+      "countryCodes": [
+        "PA"
+      ],
+      "authorityName": "Autoridad de Aeronáutica Civil de Panamá (AAC)",
+      "authorityUrl": "https://www.aeronautica.gob.pa",
+      "officialMapUrls": [
+        "https://www.aeronautica.gob.pa"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://www.aeronautica.gob.pa"
+      ],
+      "license": null,
+      "attribution": "Autoridad de Aeronáutica Civil de Panamá (AAC)",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-07-19",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "AAC official site loads and has a Drones section under Servicios that links the drone regulation document. No public zone map or reusable geometry was verified. Check the authority page before you fly."
+      ]
+    },
+    {
       "providerId": "pe-ministry-of-transport-and-communications-mtc-dgac",
       "countryCodes": [
         "PE"
@@ -3164,6 +4324,60 @@
       "lastSuccessfulUpdateAt": null,
       "warnings": [
         "MTC published the 2026 regulation for RPAS operations and maintains a sector geospatial portal. The portal is not a verified drone-restriction dataset; a separate imagery service labeled DRONE describes survey products, not flight zones. No public reusable UAS-zone geometry was verified. Check current MTC/DGAC rules, AIP and NOTAMs before flight."
+      ]
+    },
+    {
+      "providerId": "pf-direction-g-n-rale-de-l-aviation-civile-dgac-france",
+      "countryCodes": [
+        "PF"
+      ],
+      "authorityName": "Direction générale de l'aviation civile (DGAC), France",
+      "authorityUrl": "https://www.ecologie.gouv.fr/exploitation-drones-en-categorie-ouverte",
+      "officialMapUrls": [
+        "https://www.ecologie.gouv.fr/exploitation-drones-en-categorie-ouverte"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://www.ecologie.gouv.fr/exploitation-drones-en-categorie-ouverte"
+      ],
+      "license": null,
+      "attribution": "Direction générale de l'aviation civile (DGAC), France",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-07-19",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "French ministry page on open-category drone rules, which is the parent state's drone page; no French Polynesia authority page was confirmed. No public zone map or reusable geometry was verified. Check the authority page before you fly."
+      ]
+    },
+    {
+      "providerId": "pg-civil-aviation-safety-authority-of-papua-new-guinea-casa-png",
+      "countryCodes": [
+        "PG"
+      ],
+      "authorityName": "Civil Aviation Safety Authority of Papua New Guinea (CASA PNG)",
+      "authorityUrl": "https://www.casapng.gov.pg/admin/images/Part-102-Unmanned-Aircraft-Operator-Certification-and-Operation60.pdf",
+      "officialMapUrls": [
+        "https://www.casapng.gov.pg/admin/images/Part-102-Unmanned-Aircraft-Operator-Certification-and-Operation60.pdf"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://www.casapng.gov.pg/admin/images/Part-102-Unmanned-Aircraft-Operator-Certification-and-Operation60.pdf"
+      ],
+      "license": null,
+      "attribution": "Civil Aviation Safety Authority of Papua New Guinea (CASA PNG)",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-07-19",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "CASA PNG Part 102 PDF on unmanned aircraft operator certification. The file loaded, but its text could not be read in this check. No public zone map or reusable geometry was verified. Check the authority page before you fly."
       ]
     },
     {
@@ -3194,6 +4408,33 @@
       ]
     },
     {
+      "providerId": "pk-pakistan-civil-aviation-authority-pcaa",
+      "countryCodes": [
+        "PK"
+      ],
+      "authorityName": "Pakistan Civil Aviation Authority (PCAA)",
+      "authorityUrl": "https://pcaa.gov.pk",
+      "officialMapUrls": [
+        "https://pcaa.gov.pk"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://pcaa.gov.pk"
+      ],
+      "license": null,
+      "attribution": "Pakistan Civil Aviation Authority (PCAA)",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-07-19",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "The PCAA homepage loads with the title Civil Aviation Authority but no visible content; a notice on caapakistan.com.pk says the authority was split into PCAA and PAA. No public zone map or reusable geometry was verified. Check the authority page before you fly."
+      ]
+    },
+    {
       "providerId": "pl-pansa-dronetower",
       "countryCodes": [
         "PL"
@@ -3216,6 +4457,87 @@
       "lastSuccessfulUpdateAt": null,
       "warnings": [
         "PANSA requires pilots to check current zones and notify intended flights through the DroneTower app. No documented anonymous reusable geozone feed was verified."
+      ]
+    },
+    {
+      "providerId": "pm-direction-g-n-rale-de-l-aviation-civile-dgac-france",
+      "countryCodes": [
+        "PM"
+      ],
+      "authorityName": "Direction générale de l'aviation civile (DGAC), France",
+      "authorityUrl": "https://www.ecologie.gouv.fr/politiques-publiques/exploitation-drones-categorie-specifique",
+      "officialMapUrls": [
+        "https://www.ecologie.gouv.fr/politiques-publiques/exploitation-drones-categorie-specifique"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://www.ecologie.gouv.fr/politiques-publiques/exploitation-drones-categorie-specifique"
+      ],
+      "license": null,
+      "attribution": "Direction générale de l'aviation civile (DGAC), France",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-07-19",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "French government page on drone specific-category operations; Saint-Pierre-et-Miquelon has no separate page, so French rules apply. No public zone map or reusable geometry was verified. Check the authority page before you fly."
+      ]
+    },
+    {
+      "providerId": "pn-uk-civil-aviation-authority-for-pitcairn-a-uk-overseas-territory",
+      "countryCodes": [
+        "PN"
+      ],
+      "authorityName": "UK Civil Aviation Authority (for Pitcairn, a UK Overseas Territory)",
+      "authorityUrl": "https://www.caa.co.uk/drones/",
+      "officialMapUrls": [
+        "https://www.caa.co.uk/drones/"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://www.caa.co.uk/drones/"
+      ],
+      "license": null,
+      "attribution": "UK Civil Aviation Authority (for Pitcairn, a UK Overseas Territory)",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-07-19",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "UK CAA drones page covering Open and Specific category rules, Flyer and Operator IDs; the Pitcairn government site did not resolve. No public zone map or reusable geometry was verified. Check the authority page before you fly."
+      ]
+    },
+    {
+      "providerId": "pr-federal-aviation-administration-faa",
+      "countryCodes": [
+        "PR"
+      ],
+      "authorityName": "Federal Aviation Administration (FAA)",
+      "authorityUrl": "https://www.faa.gov/uas",
+      "officialMapUrls": [
+        "https://www.faa.gov/uas"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://www.faa.gov/uas"
+      ],
+      "license": null,
+      "attribution": "Federal Aviation Administration (FAA)",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-07-19",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "The FAA UAS page loads and names the FAA; Puerto Rico falls under US federal drone rules. No public zone map or reusable geometry was verified. Check the authority page before you fly."
       ]
     },
     {
@@ -3247,6 +4569,33 @@
       ]
     },
     {
+      "providerId": "py-direcci-n-nacional-de-aeron-utica-civil-dinac",
+      "countryCodes": [
+        "PY"
+      ],
+      "authorityName": "Dirección Nacional de Aeronáutica Civil (DINAC)",
+      "authorityUrl": "https://www.dinac.gov.py",
+      "officialMapUrls": [
+        "https://www.dinac.gov.py"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://www.dinac.gov.py"
+      ],
+      "license": null,
+      "attribution": "Dirección Nacional de Aeronáutica Civil (DINAC)",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-07-19",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "DINAC homepage loads and links to a drone category; the R1103 RPAS rules themselves are not on this page. No public zone map or reusable geometry was verified. Check the authority page before you fly."
+      ]
+    },
+    {
       "providerId": "qa-qatar-civil-aviation-authority-qcaa-ministry-of-interior",
       "countryCodes": [
         "QA"
@@ -3274,6 +4623,33 @@
       ]
     },
     {
+      "providerId": "re-direction-g-n-rale-de-l-aviation-civile-dgac-france",
+      "countryCodes": [
+        "RE"
+      ],
+      "authorityName": "Direction générale de l'aviation civile (DGAC), France",
+      "authorityUrl": "https://www.ecologie.gouv.fr/politiques-publiques/exploitation-drones-categorie-specifique",
+      "officialMapUrls": [
+        "https://www.ecologie.gouv.fr/politiques-publiques/exploitation-drones-categorie-specifique"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://www.ecologie.gouv.fr/politiques-publiques/exploitation-drones-categorie-specifique"
+      ],
+      "license": null,
+      "attribution": "Direction générale de l'aviation civile (DGAC), France",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-07-19",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "French government page on EU drone rules for the specific category. It says the zone conditions apply in overseas departments, but does not name Réunion. No public zone map or reusable geometry was verified. Check the authority page before you fly."
+      ]
+    },
+    {
       "providerId": "ro-romanian-caa",
       "countryCodes": [
         "RO"
@@ -3295,7 +4671,8 @@
       "lastCheckedAt": "2026-07-19",
       "lastSuccessfulUpdateAt": null,
       "warnings": [
-        "The Romanian CAA publishes prohibited/restricted UAS areas, contacts and an interactive map, but no stable reusable zone feed or reuse licence was verified."
+        "The Romanian CAA publishes prohibited/restricted UAS areas, contacts and an interactive map, but no stable reusable zone feed or reuse licence was verified.",
+        "ROMATSA publishes a GeoJSON zone file without a stated licence, so Aeris links to the official map instead of bundling it."
       ]
     },
     {
@@ -3326,6 +4703,33 @@
       ]
     },
     {
+      "providerId": "rw-rwanda-civil-aviation-authority-rcaa",
+      "countryCodes": [
+        "RW"
+      ],
+      "authorityName": "Rwanda Civil Aviation Authority (RCAA)",
+      "authorityUrl": "https://www.caa.gov.rw/drones",
+      "officialMapUrls": [
+        "https://www.caa.gov.rw/drones"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://www.caa.gov.rw/drones"
+      ],
+      "license": null,
+      "attribution": "Rwanda Civil Aviation Authority (RCAA)",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-07-19",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "The RCAA drones page confirms that UAS must be registered and that operators need an RCAA activity permit before operating, with the Rwanda UAS Regulations (RCAR Part 27) as the basis. The page links no official map or geometry download. No public zone map or reusable geometry download was verified; confirm the planned area and permissions with the authority before flight."
+      ]
+    },
+    {
       "providerId": "sa-gaca-uas-portal",
       "countryCodes": [
         "SA"
@@ -3350,6 +4754,87 @@
       "lastSuccessfulUpdateAt": null,
       "warnings": [
         "GACA regulations require pilots to consult its published UAS geographical zones; the official portal manages registration and permits. No public reusable zone feed was verified."
+      ]
+    },
+    {
+      "providerId": "sb-civil-aviation-authority-of-solomon-islands-caasi",
+      "countryCodes": [
+        "SB"
+      ],
+      "authorityName": "Civil Aviation Authority of Solomon Islands (CAASI)",
+      "authorityUrl": "https://www.caasi.gov.sb",
+      "officialMapUrls": [
+        "https://www.caasi.gov.sb"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://www.caasi.gov.sb"
+      ],
+      "license": null,
+      "attribution": "Civil Aviation Authority of Solomon Islands (CAASI)",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-07-19",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "The CAASI homepage loads and has an Unmanned Aerial Vehicles page under Flight Standard services, linked as Drone guidance. No public zone map or reusable geometry was verified. Check the authority page before you fly."
+      ]
+    },
+    {
+      "providerId": "sc-seychelles-civil-aviation-authority-scaa",
+      "countryCodes": [
+        "SC"
+      ],
+      "authorityName": "Seychelles Civil Aviation Authority (SCAA)",
+      "authorityUrl": "https://www.scaa.sc",
+      "officialMapUrls": [
+        "https://www.scaa.sc"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://www.scaa.sc"
+      ],
+      "license": null,
+      "attribution": "Seychelles Civil Aviation Authority (SCAA)",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-07-19",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "SCAA homepage loads and links to a Drone Operations page under its Regulatory section. No public zone map or reusable geometry was verified. Check the authority page before you fly."
+      ]
+    },
+    {
+      "providerId": "sd-sudan-civil-aviation-authority-scaa",
+      "countryCodes": [
+        "SD"
+      ],
+      "authorityName": "Sudan Civil Aviation Authority (SCAA)",
+      "authorityUrl": "https://scaa.gov.sd",
+      "officialMapUrls": [
+        "https://scaa.gov.sd"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://scaa.gov.sd"
+      ],
+      "license": null,
+      "attribution": "Sudan Civil Aviation Authority (SCAA)",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-07-19",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "The SCAA homepage loads and names the authority; no drone or UAS page was found on the site. No public zone map or reusable geometry was verified. Check the authority page before you fly."
       ]
     },
     {
@@ -3405,6 +4890,33 @@
       ]
     },
     {
+      "providerId": "sh-air-safety-support-international-assi-as-regulator-with-the-st-helena-government-civil-aviation-function",
+      "countryCodes": [
+        "SH"
+      ],
+      "authorityName": "Air Safety Support International (ASSI) as regulator, with the St Helena Government Civil Aviation function",
+      "authorityUrl": "https://www.sainthelena.gov.sh/drone-usage-in-st-helena/",
+      "officialMapUrls": [
+        "https://www.sainthelena.gov.sh/drone-usage-in-st-helena/"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://www.sainthelena.gov.sh/drone-usage-in-st-helena/"
+      ],
+      "license": null,
+      "attribution": "Air Safety Support International (ASSI) as regulator, with the St Helena Government Civil Aviation function",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-07-19",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "The St Helena Government page was opened and describes a green, yellow and red zone scheme; yellow zones need airport approval and red zones are closed except for research or emergencies. ASSI approval is needed for commercial drone work, and the airport map is the zone reference, but no downloadable geometry was found. Ascension and Tristan da Cunha are covered by the same framework per secondary sources only. No public zone map or reusable geometry download was verified; confirm the planned area and permissions with the authority before flight."
+      ]
+    },
+    {
       "providerId": "si-civil-aviation-agency",
       "countryCodes": [
         "SI"
@@ -3428,7 +4940,35 @@
       "lastCheckedAt": "2026-07-19",
       "lastSuccessfulUpdateAt": null,
       "warnings": [
-        "CAA publishes permanent zones in a 2D map and a downloadable package for its 3D app. The official map explicitly prohibits commercial reuse of the data and excludes temporary/ad hoc zones; Aeris does not copy it."
+        "CAA publishes permanent zones in a 2D map and a downloadable package for its 3D app. The official map explicitly prohibits commercial reuse of the data and excludes temporary/ad hoc zones; Aeris does not copy it.",
+        "A public ArcGIS layer exists but is marked all rights reserved, so Aeris links to the official map."
+      ]
+    },
+    {
+      "providerId": "sj-luftfartstilsynet-dronesoner-no",
+      "countryCodes": [
+        "SJ"
+      ],
+      "authorityName": "Luftfartstilsynet / dronesoner.no",
+      "authorityUrl": "https://luftfartstilsynet.no/en/drones/about-dronesrpas/regulations-of-drones",
+      "officialMapUrls": [
+        "https://luftfartstilsynet.no/en/drones/about-dronesrpas/regulations-of-drones"
+      ],
+      "sourceType": "json",
+      "sourceUrls": [
+        "https://dronesoner.no/"
+      ],
+      "license": null,
+      "attribution": "Kilde: Luftfartstilsynet / dronesoner.no (NLOD 2.0)",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-12-05",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "Bundled daily snapshot of dronesoner.no, refreshed with releases. Check the official map for current restrictions."
       ]
     },
     {
@@ -3453,7 +4993,332 @@
       "lastCheckedAt": "2026-07-19",
       "lastSuccessfulUpdateAt": null,
       "warnings": [
-        "The official page publishes a dated KML ZIP. Aeris can discover and inventory every placemark and style locally, but does not redistribute geometry while reuse terms remain unstated."
+        "The official page publishes a dated KML ZIP. Aeris can discover and inventory every placemark and style locally, but does not redistribute geometry while reuse terms remain unstated.",
+        "A zone KML exists but states no terms and changes URL with each update, so Aeris links to the official map."
+      ]
+    },
+    {
+      "providerId": "sl-sierra-leone-civil-aviation-authority-slcaa",
+      "countryCodes": [
+        "SL"
+      ],
+      "authorityName": "Sierra Leone Civil Aviation Authority (SLCAA)",
+      "authorityUrl": "https://slcaa.gov.sl/wp-content/uploads/2025/10/SLCAR-Part-6D-1.pdf",
+      "officialMapUrls": [
+        "https://slcaa.gov.sl/wp-content/uploads/2025/10/SLCAR-Part-6D-1.pdf"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://slcaa.gov.sl/wp-content/uploads/2025/10/SLCAR-Part-6D-1.pdf"
+      ],
+      "license": null,
+      "attribution": "Sierra Leone Civil Aviation Authority (SLCAA)",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-07-19",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "The SLCAA homepage was opened, but it shows no drone section. The Part 6D UAS regulation PDF was downloaded but its text could not be extracted, so its permit and registration terms are unverified. No public zone map or reusable geometry download was verified; confirm the planned area and permissions with the authority before flight."
+      ]
+    },
+    {
+      "providerId": "sm-civil-aviation-maritime-navigation-and-homologation-authority-caa-mna-smr",
+      "countryCodes": [
+        "SM"
+      ],
+      "authorityName": "Civil Aviation, Maritime Navigation and Homologation Authority (CAA MNA SMR)",
+      "authorityUrl": "https://www.caa-mna.sm/rpas",
+      "officialMapUrls": [
+        "https://www.caa-mna.sm/rpas"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://www.caa-mna.sm/rpas"
+      ],
+      "license": null,
+      "attribution": "Civil Aviation, Maritime Navigation and Homologation Authority (CAA MNA SMR)",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-07-19",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "The CAA RPAS page was opened and says all pilots must notify the CAA before flying in San Marino airspace; contact is info@caa-mna.sm. Third-party sites claim permit or no-rules positions that conflict with this, and no zone geometry was found. No public zone map or reusable geometry download was verified; confirm the planned area and permissions with the authority before flight."
+      ]
+    },
+    {
+      "providerId": "sn-anacim-agence-nationale-de-l-aviation-civile-et-de-la-m-t-orologie",
+      "countryCodes": [
+        "SN"
+      ],
+      "authorityName": "ANACIM (Agence Nationale de l'Aviation Civile et de la Météorologie)",
+      "authorityUrl": "https://www.anacim.sn",
+      "officialMapUrls": [
+        "https://www.anacim.sn"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://www.anacim.sn"
+      ],
+      "license": null,
+      "attribution": "ANACIM (Agence Nationale de l'Aviation Civile et de la Météorologie)",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-07-19",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "The ANACIM site was opened and has an Espace Drones section with regulations, but the rule text was not reached. Sources conflict on whether private drone use is banned, needs prior authorisation, or is allowed with registration; the ANACS name seen in some sources is unreliable. No public zone map or reusable geometry download was verified; confirm the planned area and permissions with the authority before flight."
+      ]
+    },
+    {
+      "providerId": "sr-civil-aviation-safety-authority-suriname-casas",
+      "countryCodes": [
+        "SR"
+      ],
+      "authorityName": "Civil Aviation Safety Authority Suriname (CASAS)",
+      "authorityUrl": "https://www.casas.sr",
+      "officialMapUrls": [
+        "https://www.casas.sr"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://www.casas.sr"
+      ],
+      "license": null,
+      "attribution": "Civil Aviation Safety Authority Suriname (CASAS)",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-07-19",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "Official CASAS site loads and names the authority; its Act and regulations page may cover drones, which was not verified. No public zone map or reusable geometry was verified. Check the authority page before you fly."
+      ]
+    },
+    {
+      "providerId": "ss-south-sudan-civil-aviation-authority-sscaa",
+      "countryCodes": [
+        "SS"
+      ],
+      "authorityName": "South Sudan Civil Aviation Authority (SSCAA)",
+      "authorityUrl": "https://www.sscaa.gov.ss",
+      "officialMapUrls": [
+        "https://www.sscaa.gov.ss"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://www.sscaa.gov.ss"
+      ],
+      "license": null,
+      "attribution": "South Sudan Civil Aviation Authority (SSCAA)",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-07-19",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "The SSCAA site was opened and describes its general regulatory role but has no drone or UAS section. Secondary sources say no codified drone rules exist and point to ICAO guidance. No public zone map or reusable geometry download was verified; confirm the planned area and permissions with the authority before flight."
+      ]
+    },
+    {
+      "providerId": "sx-sint-maarten-civil-aviation-authority-smcaa",
+      "countryCodes": [
+        "SX"
+      ],
+      "authorityName": "Sint Maarten Civil Aviation Authority (SMCAA)",
+      "authorityUrl": "https://www.sintmaartengov.org/news/pages/Civil-Aviation-Authority-outlines-procedure-for-drone-operations-in-No-Fly-Zones.aspx",
+      "officialMapUrls": [
+        "https://www.sintmaartengov.org/news/pages/Civil-Aviation-Authority-outlines-procedure-for-drone-operations-in-No-Fly-Zones.aspx"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://www.sintmaartengov.org/news/pages/Civil-Aviation-Authority-outlines-procedure-for-drone-operations-in-No-Fly-Zones.aspx"
+      ],
+      "license": null,
+      "attribution": "Sint Maarten Civil Aviation Authority (SMCAA)",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-07-19",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "The SMCAA no-fly-zone page was opened and says flights in designated NFZs need an exemption permit, applied for by email with a marked map, with 3 to 5 working days processing. An official NFZ map exists per that page, but no URL was given. No public zone map or reusable geometry download was verified; confirm the planned area and permissions with the authority before flight."
+      ]
+    },
+    {
+      "providerId": "sy-general-authority-of-civil-aviation-and-air-transport-gaca",
+      "countryCodes": [
+        "SY"
+      ],
+      "authorityName": "General Authority of Civil Aviation and Air Transport (GACA)",
+      "authorityUrl": "https://www.gaca.gov.sy",
+      "officialMapUrls": [
+        "https://www.gaca.gov.sy"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://www.gaca.gov.sy"
+      ],
+      "license": null,
+      "attribution": "General Authority of Civil Aviation and Air Transport (GACA)",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-07-19",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "The official homepage loads and names the authority; no drone or UAS page was found on it. No public zone map or reusable geometry was verified. Check the authority page before you fly."
+      ]
+    },
+    {
+      "providerId": "sz-eswatini-civil-aviation-authority-eswacaa",
+      "countryCodes": [
+        "SZ"
+      ],
+      "authorityName": "Eswatini Civil Aviation Authority (ESWACAA)",
+      "authorityUrl": "https://www.eswacaa.co.sz/rpas-uav-drone-operation-requirements/",
+      "officialMapUrls": [
+        "https://www.eswacaa.co.sz/rpas-uav-drone-operation-requirements/"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://www.eswacaa.co.sz/rpas-uav-drone-operation-requirements/"
+      ],
+      "license": null,
+      "attribution": "Eswatini Civil Aviation Authority (ESWACAA)",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-07-19",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "ESWACAA page on RPAS/UAV operation requirements, linking the approval application form, advisory circular and drones portal. No public zone map or reusable geometry was verified. Check the authority page before you fly."
+      ]
+    },
+    {
+      "providerId": "tc-turks-and-caicos-islands-civil-aviation-authority-tcicaa",
+      "countryCodes": [
+        "TC"
+      ],
+      "authorityName": "Turks and Caicos Islands Civil Aviation Authority (TCICAA)",
+      "authorityUrl": "https://tcicaa.org/operations-safety/aircrafts/unmanned-aircraft",
+      "officialMapUrls": [
+        "https://tcicaa.org/operations-safety/aircrafts/unmanned-aircraft"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://tcicaa.org/operations-safety/aircrafts/unmanned-aircraft"
+      ],
+      "license": null,
+      "attribution": "Turks and Caicos Islands Civil Aviation Authority (TCICAA)",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-07-19",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "TCICAA page on unmanned aircraft: small UAS used for aerial work or surveillance need permission, with an application form linked. No public zone map or reusable geometry was verified. Check the authority page before you fly."
+      ]
+    },
+    {
+      "providerId": "td-autorit-de-l-aviation-civile-du-tchad-adac",
+      "countryCodes": [
+        "TD"
+      ],
+      "authorityName": "Autorité de l'Aviation Civile du Tchad (ADAC)",
+      "authorityUrl": "https://www.adac.td/",
+      "officialMapUrls": [
+        "https://www.adac.td/"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://www.adac.td/"
+      ],
+      "license": null,
+      "attribution": "Autorité de l'Aviation Civile du Tchad (ADAC)",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-07-19",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "The ADAC homepage loads and names the authority but does not mention drones; no Chadian drone rulebook was found. No public zone map or reusable geometry was verified. Check the authority page before you fly."
+      ]
+    },
+    {
+      "providerId": "tf-ministry-of-ecological-transition-france-dgac-covering-authority",
+      "countryCodes": [
+        "TF"
+      ],
+      "authorityName": "Ministry of Ecological Transition (France), DGAC; covering authority",
+      "authorityUrl": "https://www.ecologie.gouv.fr/politiques-publiques/exploitation-drones-categorie-specifique",
+      "officialMapUrls": [
+        "https://www.ecologie.gouv.fr/politiques-publiques/exploitation-drones-categorie-specifique"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://www.ecologie.gouv.fr/politiques-publiques/exploitation-drones-categorie-specifique"
+      ],
+      "license": null,
+      "attribution": "Ministry of Ecological Transition (France), DGAC; covering authority",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-07-19",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "French government page on drone operations in the EU specific category, including declaration and authorisation procedures; TAAF has no separate authority. No public zone map or reusable geometry was verified. Check the authority page before you fly."
+      ]
+    },
+    {
+      "providerId": "tg-agence-nationale-de-l-aviation-civile-du-togo-anac-togo",
+      "countryCodes": [
+        "TG"
+      ],
+      "authorityName": "Agence Nationale de l'Aviation Civile du Togo (ANAC-Togo)",
+      "authorityUrl": "https://anac-togo.tg/lancement-des-services-digitalises-de-drones-civils-sur-le-portail-national-des-services-publics",
+      "officialMapUrls": [
+        "https://anac-togo.tg/lancement-des-services-digitalises-de-drones-civils-sur-le-portail-national-des-services-publics"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://anac-togo.tg/lancement-des-services-digitalises-de-drones-civils-sur-le-portail-national-des-services-publics"
+      ],
+      "license": null,
+      "attribution": "Agence Nationale de l'Aviation Civile du Togo (ANAC-Togo)",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-07-19",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "ANAC news item (2024) on the pilot phase of digital civil drone services on the national public services portal. No public zone map or reusable geometry was verified. Check the authority page before you fly."
       ]
     },
     {
@@ -3484,6 +5349,114 @@
       ]
     },
     {
+      "providerId": "tl-autoridade-aviacao-civil-de-timor-leste-aactl",
+      "countryCodes": [
+        "TL"
+      ],
+      "authorityName": "Autoridade Aviacao Civil de Timor-Leste (AACTL)",
+      "authorityUrl": "https://aactl.gov.tl",
+      "officialMapUrls": [
+        "https://aactl.gov.tl"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://aactl.gov.tl"
+      ],
+      "license": null,
+      "attribution": "Autoridade Aviacao Civil de Timor-Leste (AACTL)",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-07-19",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "Official AACTL portal; its navigation lists TL CASR rules but no dedicated drone page was visible. No public zone map or reusable geometry was verified. Check the authority page before you fly."
+      ]
+    },
+    {
+      "providerId": "tm-t-rkmenhowa-ollary-state-agency-civil-aviation-agency-of-turkmenistan",
+      "countryCodes": [
+        "TM"
+      ],
+      "authorityName": "Türkmenhowaýollary State Agency (Civil Aviation Agency of Turkmenistan)",
+      "authorityUrl": "https://caa.gov.tm",
+      "officialMapUrls": [
+        "https://caa.gov.tm"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://caa.gov.tm"
+      ],
+      "license": null,
+      "attribution": "Türkmenhowaýollary State Agency (Civil Aviation Agency of Turkmenistan)",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-07-19",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "The homepage loads and names the Civil Aviation Agency; it has no drone or UAS section. No public zone map or reusable geometry was verified. Check the authority page before you fly."
+      ]
+    },
+    {
+      "providerId": "tn-direction-generale-de-l-aviation-civile-dgac-ministry-of-transport-per-secondary-sources",
+      "countryCodes": [
+        "TN"
+      ],
+      "authorityName": "Direction generale de l'aviation civile (DGAC), Ministry of Transport (per secondary sources)",
+      "authorityUrl": "https://idaraty.tn/public/procedures/permission-de-piloter-un-drone-en-tunisie",
+      "officialMapUrls": [
+        "https://idaraty.tn/public/procedures/permission-de-piloter-un-drone-en-tunisie"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://idaraty.tn/public/procedures/permission-de-piloter-un-drone-en-tunisie"
+      ],
+      "license": null,
+      "attribution": "Direction generale de l'aviation civile (DGAC), Ministry of Transport (per secondary sources)",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-07-19",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "A Tunisian government procedures page (idaraty.tn) describes import authorisation, a frequency notice, a conformity certificate and a final flight permit from the Ministry of Equipment, Housing and Land Planning. Press reports say a dedicated drone regulation is still being drafted, so the status may change. No public zone map or reusable geometry download was verified; confirm the planned area and permissions with the authority before flight."
+      ]
+    },
+    {
+      "providerId": "to-ministry-of-infrastructure-tonga-civil-aviation-administration",
+      "countryCodes": [
+        "TO"
+      ],
+      "authorityName": "Ministry of Infrastructure, Tonga (Civil Aviation Administration)",
+      "authorityUrl": "https://moi.gov.to",
+      "officialMapUrls": [
+        "https://moi.gov.to"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://moi.gov.to"
+      ],
+      "license": null,
+      "attribution": "Ministry of Infrastructure, Tonga (Civil Aviation Administration)",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-07-19",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "The ministry homepage loads and lists the Civil Aviation Administration under its services; no drone page was found. No public zone map or reusable geometry was verified. Check the authority page before you fly."
+      ]
+    },
+    {
       "providerId": "tr-shgm-i-ha-registration-system",
       "countryCodes": [
         "TR"
@@ -3508,6 +5481,33 @@
       "lastSuccessfulUpdateAt": null,
       "warnings": [
         "SHGM’s official İHA system displays green free-flight areas and manages permissions. Check local flight bans and current AIP/NOTAM restrictions."
+      ]
+    },
+    {
+      "providerId": "tt-trinidad-and-tobago-civil-aviation-authority-ttcaa",
+      "countryCodes": [
+        "TT"
+      ],
+      "authorityName": "Trinidad and Tobago Civil Aviation Authority (TTCAA)",
+      "authorityUrl": "https://caa.gov.tt/unmanned-aircraft-systems-uas-drones/",
+      "officialMapUrls": [
+        "https://caa.gov.tt/unmanned-aircraft-systems-uas-drones/"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://caa.gov.tt/unmanned-aircraft-systems-uas-drones/"
+      ],
+      "license": null,
+      "attribution": "Trinidad and Tobago Civil Aviation Authority (TTCAA)",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-07-19",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "The CAA UAS page says registration is required for UAS of 750 g or more or with speed of 40 m/s or more, and that authorisation is needed for non-compliant or commercial operations such as flights in No Fly Zones. The linked No Fly Zone map is an ArcGIS web viewer; no downloadable geometry was confirmed. No public zone map or reusable geometry download was verified; confirm the planned area and permissions with the authority before flight."
       ]
     },
     {
@@ -3538,6 +5538,33 @@
       ]
     },
     {
+      "providerId": "tz-tanzania-civil-aviation-authority-tcaa",
+      "countryCodes": [
+        "TZ"
+      ],
+      "authorityName": "Tanzania Civil Aviation Authority (TCAA)",
+      "authorityUrl": "https://www.tcaa.go.tz/sections/540/drone",
+      "officialMapUrls": [
+        "https://www.tcaa.go.tz/sections/540/drone"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://www.tcaa.go.tz/sections/540/drone"
+      ],
+      "license": null,
+      "attribution": "Tanzania Civil Aviation Authority (TCAA)",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-07-19",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "TCAA drone section covering drone permits, registration, licensing, and rules for bringing drones into Tanzania. No public zone map or reusable geometry was verified. Check the authority page before you fly."
+      ]
+    },
+    {
       "providerId": "ug-uganda-civil-aviation-authority-ucaa",
       "countryCodes": [
         "UG"
@@ -3562,6 +5589,33 @@
       "lastSuccessfulUpdateAt": null,
       "warnings": [
         "UCAA publishes UAS requirements and drone-clearance documents; no public georeferenced national drone-zone layer was verified. Confirm UCAA approvals, current AIP and NOTAMs before flight."
+      ]
+    },
+    {
+      "providerId": "um-federal-aviation-administration-faa",
+      "countryCodes": [
+        "UM"
+      ],
+      "authorityName": "Federal Aviation Administration (FAA)",
+      "authorityUrl": "https://www.faa.gov/uas/getting_started/",
+      "officialMapUrls": [
+        "https://www.faa.gov/uas/getting_started/"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://www.faa.gov/uas/getting_started/"
+      ],
+      "license": null,
+      "attribution": "Federal Aviation Administration (FAA)",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-07-19",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "The FAA is the covering authority for US outlying areas, so FAA rules are assumed to apply, but no source specific to these islands was found. The FAA page returned HTTP 403 when fetched, so it was no No public zone map or reusable geometry was verified. Check the authority page before you fly."
       ]
     },
     {
@@ -3648,6 +5702,114 @@
       ]
     },
     {
+      "providerId": "va-enac-italian-civil-aviation-authority-used-as-parent-for-holy-see",
+      "countryCodes": [
+        "VA"
+      ],
+      "authorityName": "ENAC (Italian civil aviation authority, used as parent for Holy See)",
+      "authorityUrl": "https://www.enac.gov.it",
+      "officialMapUrls": [
+        "https://www.enac.gov.it"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://www.enac.gov.it"
+      ],
+      "license": null,
+      "attribution": "ENAC (Italian civil aviation authority, used as parent for Holy See)",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-07-19",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "ENAC homepage loads and has a drone section under its air safety pages; no separate Holy See drone authority was found. No public zone map or reusable geometry was verified. Check the authority page before you fly."
+      ]
+    },
+    {
+      "providerId": "vc-eastern-caribbean-civil-aviation-authority-eccaa",
+      "countryCodes": [
+        "VC"
+      ],
+      "authorityName": "Eastern Caribbean Civil Aviation Authority (ECCAA)",
+      "authorityUrl": "https://www.eccaa.aero",
+      "officialMapUrls": [
+        "https://www.eccaa.aero"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://www.eccaa.aero"
+      ],
+      "license": null,
+      "attribution": "Eastern Caribbean Civil Aviation Authority (ECCAA)",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-07-19",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "ECCAA homepage loads and names the authority but shows no drone content; national port authorities are reported to grant drone permission. No public zone map or reusable geometry was verified. Check the authority page before you fly."
+      ]
+    },
+    {
+      "providerId": "vg-civil-aviation-unit-government-of-the-virgin-islands",
+      "countryCodes": [
+        "VG"
+      ],
+      "authorityName": "Civil Aviation Unit, Government of the Virgin Islands",
+      "authorityUrl": "https://gov.vg/civil-aviation",
+      "officialMapUrls": [
+        "https://gov.vg/civil-aviation"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://gov.vg/civil-aviation"
+      ],
+      "license": null,
+      "attribution": "Civil Aviation Unit, Government of the Virgin Islands",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-07-19",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "The Civil Aviation Unit page was opened and confirms it regulates civil aviation, but it has no drone rules. Secondary sources say drone permissions go through ASSI or the BVI Airports Authority, and the official press release on drone users returned HTTP 404. No public zone map or reusable geometry download was verified; confirm the planned area and permissions with the authority before flight."
+      ]
+    },
+    {
+      "providerId": "vi-federal-aviation-administration-faa",
+      "countryCodes": [
+        "VI"
+      ],
+      "authorityName": "Federal Aviation Administration (FAA)",
+      "authorityUrl": "https://www.viport.com/drones-usvi",
+      "officialMapUrls": [
+        "https://www.viport.com/drones-usvi"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://www.viport.com/drones-usvi"
+      ],
+      "license": null,
+      "attribution": "Federal Aviation Administration (FAA)",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-07-19",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "The Virgin Islands Port Authority page was opened and states that drone flights need FAA approval, with Part 107 airspace authorization requested through the FAA OAS site. The FAA page itself returned No public zone map or reusable geometry was verified. Check the authority page before you fly."
+      ]
+    },
+    {
       "providerId": "vn-ministry-of-national-defence-uav-zones-map",
       "countryCodes": [
         "VN"
@@ -3672,6 +5834,141 @@
       "lastSuccessfulUpdateAt": null,
       "warnings": [
         "The Ministry of National Defence publishes nationwide prohibited and restricted UAV areas in its public map portal. No reusable feed or redistribution terms were verified."
+      ]
+    },
+    {
+      "providerId": "vu-civil-aviation-authority-vanuatu-caav",
+      "countryCodes": [
+        "VU"
+      ],
+      "authorityName": "Civil Aviation Authority Vanuatu (CAAV)",
+      "authorityUrl": "https://www.caav.vu/",
+      "officialMapUrls": [
+        "https://www.caav.vu/"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://www.caav.vu/"
+      ],
+      "license": null,
+      "attribution": "Civil Aviation Authority Vanuatu (CAAV)",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-07-19",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "Official CAAV site with a Drones section under Flight Safety, noting drone registration and fees from September 2024. No public zone map or reusable geometry was verified. Check the authority page before you fly."
+      ]
+    },
+    {
+      "providerId": "wf-direction-g-n-rale-de-l-aviation-civile-dgac-via-seac-wallis-et-futuna",
+      "countryCodes": [
+        "WF"
+      ],
+      "authorityName": "Direction générale de l'aviation civile (DGAC), via SEAC Wallis et Futuna",
+      "authorityUrl": "https://www.ecologie.gouv.fr/exploitation-drones-en-categorie-specifique",
+      "officialMapUrls": [
+        "https://www.ecologie.gouv.fr/exploitation-drones-en-categorie-specifique"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://www.ecologie.gouv.fr/exploitation-drones-en-categorie-specifique"
+      ],
+      "license": null,
+      "attribution": "Direction générale de l'aviation civile (DGAC), via SEAC Wallis et Futuna",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-07-19",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "As a French overseas collectivity it falls under French drone rules; the opened ministry page says the drone geographic zone rules apply in overseas departments and collectivities, and a search result No public zone map or reusable geometry was verified. Check the authority page before you fly."
+      ]
+    },
+    {
+      "providerId": "ws-ministry-of-works-transport-and-infrastructure-civil-aviation-division-samoa",
+      "countryCodes": [
+        "WS"
+      ],
+      "authorityName": "Ministry of Works, Transport and Infrastructure, Civil Aviation Division (Samoa)",
+      "authorityUrl": "https://www.mwti.gov.ws",
+      "officialMapUrls": [
+        "https://www.mwti.gov.ws"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://www.mwti.gov.ws"
+      ],
+      "license": null,
+      "attribution": "Ministry of Works, Transport and Infrastructure, Civil Aviation Division (Samoa)",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-07-19",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "Ministry site loads with a Civil Aviation Division page; no drone-specific page was found on it. No public zone map or reusable geometry was verified. Check the authority page before you fly."
+      ]
+    },
+    {
+      "providerId": "ye-civil-aviation-and-meteorology-authority-cama",
+      "countryCodes": [
+        "YE"
+      ],
+      "authorityName": "Civil Aviation and Meteorology Authority (CAMA)",
+      "authorityUrl": "https://cama.gov.ye/en/pages/27",
+      "officialMapUrls": [
+        "https://cama.gov.ye/en/pages/27"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://cama.gov.ye/en/pages/27"
+      ],
+      "license": null,
+      "attribution": "Civil Aviation and Meteorology Authority (CAMA)",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-07-19",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "The CAMA page was opened and describes the authority's remit, but it does not mention drones. Guides say no codified drone rules exist, and an Aden-based authority also claims civil aviation control, so the correct regulator is uncertain. No public zone map or reusable geometry download was verified; confirm the planned area and permissions with the authority before flight."
+      ]
+    },
+    {
+      "providerId": "yt-direction-g-n-rale-de-l-aviation-civile-dgac-via-dsac-oc-an-indien",
+      "countryCodes": [
+        "YT"
+      ],
+      "authorityName": "Direction générale de l'aviation civile (DGAC), via DSAC Océan Indien",
+      "authorityUrl": "https://www.ecologie.gouv.fr/exploitation-drones-en-categorie-specifique",
+      "officialMapUrls": [
+        "https://www.ecologie.gouv.fr/exploitation-drones-en-categorie-specifique"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://www.ecologie.gouv.fr/exploitation-drones-en-categorie-specifique"
+      ],
+      "license": null,
+      "attribution": "Direction générale de l'aviation civile (DGAC), via DSAC Océan Indien",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-07-19",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "As a French overseas department it falls under French drone rules, and a search snippet says the SIA publishes temporary drone restricted zones off Grande Terre, with dates that appear to be out of da No public zone map or reusable geometry was verified. Check the authority page before you fly."
       ]
     },
     {
@@ -3726,6 +6023,708 @@
       "lastSuccessfulUpdateAt": null,
       "warnings": [
         "ZCAA publishes RPAS requirements and requires airspace authorization for controlled or restricted airspace. No anonymous reusable national geozone layer was verified. Check current ZCAA guidance, AIP and NOTAMs."
+      ]
+    },
+    {
+      "providerId": "zw-civil-aviation-authority-of-zimbabwe-caaz",
+      "countryCodes": [
+        "ZW"
+      ],
+      "authorityName": "Civil Aviation Authority of Zimbabwe (CAAZ)",
+      "authorityUrl": "https://www.caaz.co.zw/drone-registration/",
+      "officialMapUrls": [
+        "https://www.caaz.co.zw/drone-registration/"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://www.caaz.co.zw/drone-registration/"
+      ],
+      "license": null,
+      "attribution": "Civil Aviation Authority of Zimbabwe (CAAZ)",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-07-19",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "CAAZ drone registration page with a downloadable RPA registration application form for individuals. The page loaded and matches CAAZ details. No public zone map or reusable geometry was verified. Check the authority page before you fly."
+      ]
+    },
+    {
+      "providerId": "eh-international-civil-aviation-organization-via-icao",
+      "countryCodes": [
+        "EH"
+      ],
+      "authorityName": "International Civil Aviation Organization (via ICAO)",
+      "authorityUrl": "https://www.icao.int/UA",
+      "officialMapUrls": [
+        "https://www.icao.int/UA"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://www.icao.int/UA"
+      ],
+      "license": null,
+      "attribution": "International Civil Aviation Organization (via ICAO)",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-12-02",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "No national drone rules were verified for this country, and no public zone map or reusable geometry was found. The link goes to the best official aviation page we could confirm. Check the national authority and current NOTAMs before you fly."
+      ]
+    },
+    {
+      "providerId": "gq-autoridad-aeronautica-de-guinea-ecuatorial-aage",
+      "countryCodes": [
+        "GQ"
+      ],
+      "authorityName": "Autoridad Aeronautica de Guinea Ecuatorial (AAGE)",
+      "authorityUrl": "https://www.icao.int/sites/default/files/secretariat/legal/Status%20of%20individual%20States/equatorial_guinea_es.pdf",
+      "officialMapUrls": [
+        "https://www.icao.int/sites/default/files/secretariat/legal/Status%20of%20individual%20States/equatorial_guinea_es.pdf"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://www.icao.int/sites/default/files/secretariat/legal/Status%20of%20individual%20States/equatorial_guinea_es.pdf"
+      ],
+      "license": null,
+      "attribution": "Autoridad Aeronautica de Guinea Ecuatorial (AAGE)",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-12-02",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "No national drone rules were verified for this country, and no public zone map or reusable geometry was found. The link goes to the best official aviation page we could confirm. Check the national authority and current NOTAMs before you fly."
+      ]
+    },
+    {
+      "providerId": "gw-autoridade-de-aviacao-civil-da-guine-bissau-via-icao",
+      "countryCodes": [
+        "GW"
+      ],
+      "authorityName": "Autoridade de Aviacao Civil da Guine-Bissau (via ICAO)",
+      "authorityUrl": "https://www.icao.int/UA",
+      "officialMapUrls": [
+        "https://www.icao.int/UA"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://www.icao.int/UA"
+      ],
+      "license": null,
+      "attribution": "Autoridade de Aviacao Civil da Guine-Bissau (via ICAO)",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-12-02",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "No national drone rules were verified for this country, and no public zone map or reusable geometry was found. The link goes to the best official aviation page we could confirm. Check the national authority and current NOTAMs before you fly."
+      ]
+    },
+    {
+      "providerId": "iq-iraq-civil-aviation-authority-icaa",
+      "countryCodes": [
+        "IQ"
+      ],
+      "authorityName": "Iraq Civil Aviation Authority (ICAA)",
+      "authorityUrl": "https://iraqcaa.com/",
+      "officialMapUrls": [
+        "https://iraqcaa.com/"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://iraqcaa.com/"
+      ],
+      "license": null,
+      "attribution": "Iraq Civil Aviation Authority (ICAA)",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-12-02",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "No national drone rules were verified for this country, and no public zone map or reusable geometry was found. The link goes to the best official aviation page we could confirm. Check the national authority and current NOTAMs before you fly."
+      ]
+    },
+    {
+      "providerId": "ir-civil-aviation-organization-of-the-islamic-republic-of-iran-caoi",
+      "countryCodes": [
+        "IR"
+      ],
+      "authorityName": "Civil Aviation Organization of the Islamic Republic of Iran (CAOI)",
+      "authorityUrl": "https://www.cao.ir/",
+      "officialMapUrls": [
+        "https://www.cao.ir/"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://www.cao.ir/"
+      ],
+      "license": null,
+      "attribution": "Civil Aviation Organization of the Islamic Republic of Iran (CAOI)",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-12-02",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "No national drone rules were verified for this country, and no public zone map or reusable geometry was found. The link goes to the best official aviation page we could confirm. Check the national authority and current NOTAMs before you fly."
+      ]
+    },
+    {
+      "providerId": "ki-civil-aviation-authority-of-kiribati-caak-via-icao",
+      "countryCodes": [
+        "KI"
+      ],
+      "authorityName": "Civil Aviation Authority of Kiribati (CAAK) (via ICAO)",
+      "authorityUrl": "https://www.icao.int/UA",
+      "officialMapUrls": [
+        "https://www.icao.int/UA"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://www.icao.int/UA"
+      ],
+      "license": null,
+      "attribution": "Civil Aviation Authority of Kiribati (CAAK) (via ICAO)",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-12-02",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "No national drone rules were verified for this country, and no public zone map or reusable geometry was found. The link goes to the best official aviation page we could confirm. Check the national authority and current NOTAMs before you fly."
+      ]
+    },
+    {
+      "providerId": "kp-general-administration-of-civil-aviation-dprk-via-icao",
+      "countryCodes": [
+        "KP"
+      ],
+      "authorityName": "General Administration of Civil Aviation (DPRK) (via ICAO)",
+      "authorityUrl": "https://www.icao.int/UA",
+      "officialMapUrls": [
+        "https://www.icao.int/UA"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://www.icao.int/UA"
+      ],
+      "license": null,
+      "attribution": "General Administration of Civil Aviation (DPRK) (via ICAO)",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-12-02",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "No national drone rules were verified for this country, and no public zone map or reusable geometry was found. The link goes to the best official aviation page we could confirm. Check the national authority and current NOTAMs before you fly."
+      ]
+    },
+    {
+      "providerId": "lc-civil-aviation-department",
+      "countryCodes": [
+        "LC"
+      ],
+      "authorityName": "Civil Aviation Department",
+      "authorityUrl": "https://www.govt.lc/news/approval-needed-for-aerial-device-operation",
+      "officialMapUrls": [
+        "https://www.govt.lc/news/approval-needed-for-aerial-device-operation"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://www.govt.lc/news/approval-needed-for-aerial-device-operation"
+      ],
+      "license": null,
+      "attribution": "Civil Aviation Department",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-12-02",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "An official aviation authority page is linked. No public zone map or reusable geometry was verified, and this app has not confirmed the rules it contains. Check the authority before you fly."
+      ]
+    },
+    {
+      "providerId": "ls-civil-aviation-department-of-lesotho",
+      "countryCodes": [
+        "LS"
+      ],
+      "authorityName": "Civil Aviation Department of Lesotho",
+      "authorityUrl": "https://www.gov.ls/directory/civil-aviation-lesotho/",
+      "officialMapUrls": [
+        "https://www.gov.ls/directory/civil-aviation-lesotho/"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://www.gov.ls/directory/civil-aviation-lesotho/"
+      ],
+      "license": null,
+      "attribution": "Civil Aviation Department of Lesotho",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-12-02",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "No national drone rules were verified for this country, and no public zone map or reusable geometry was found. The link goes to the best official aviation page we could confirm. Check the national authority and current NOTAMs before you fly."
+      ]
+    },
+    {
+      "providerId": "ma-direction-g-n-rale-de-l-aviation-civile-dgac-via-icao",
+      "countryCodes": [
+        "MA"
+      ],
+      "authorityName": "Direction Générale de l'Aviation Civile (DGAC) (via ICAO)",
+      "authorityUrl": "https://www.icao.int/UA",
+      "officialMapUrls": [
+        "https://www.icao.int/UA"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://www.icao.int/UA"
+      ],
+      "license": null,
+      "attribution": "Direction Générale de l'Aviation Civile (DGAC) (via ICAO)",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-12-02",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "No national drone rules were verified for this country, and no public zone map or reusable geometry was found. The link goes to the best official aviation page we could confirm. Check the national authority and current NOTAMs before you fly."
+      ]
+    },
+    {
+      "providerId": "mh-republic-of-the-marshall-islands-ports-authority-rmipa",
+      "countryCodes": [
+        "MH"
+      ],
+      "authorityName": "Republic of the Marshall Islands Ports Authority (RMIPA)",
+      "authorityUrl": "https://www.rmiports.com/",
+      "officialMapUrls": [
+        "https://www.rmiports.com/"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://www.rmiports.com/"
+      ],
+      "license": null,
+      "attribution": "Republic of the Marshall Islands Ports Authority (RMIPA)",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-12-02",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "No national drone rules were verified for this country, and no public zone map or reusable geometry was found. The link goes to the best official aviation page we could confirm. Check the national authority and current NOTAMs before you fly."
+      ]
+    },
+    {
+      "providerId": "ml-agence-nationale-de-l-aviation-civile-anac-mali",
+      "countryCodes": [
+        "ML"
+      ],
+      "authorityName": "Agence Nationale de l'Aviation Civile (ANAC Mali)",
+      "authorityUrl": "https://anacmali.org/reglementations/reglementation-ops/",
+      "officialMapUrls": [
+        "https://anacmali.org/reglementations/reglementation-ops/"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://anacmali.org/reglementations/reglementation-ops/"
+      ],
+      "license": null,
+      "attribution": "Agence Nationale de l'Aviation Civile (ANAC Mali)",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-12-02",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "An official aviation authority page is linked. No public zone map or reusable geometry was verified, and this app has not confirmed the rules it contains. Check the authority before you fly."
+      ]
+    },
+    {
+      "providerId": "ne-agence-nationale-de-l-aviation-civile-anac-niger-via-icao",
+      "countryCodes": [
+        "NE"
+      ],
+      "authorityName": "Agence Nationale de l'Aviation Civile (ANAC Niger) (via ICAO)",
+      "authorityUrl": "https://www.icao.int/UA",
+      "officialMapUrls": [
+        "https://www.icao.int/UA"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://www.icao.int/UA"
+      ],
+      "license": null,
+      "attribution": "Agence Nationale de l'Aviation Civile (ANAC Niger) (via ICAO)",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-12-02",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "No national drone rules were verified for this country, and no public zone map or reusable geometry was found. The link goes to the best official aviation page we could confirm. Check the national authority and current NOTAMs before you fly."
+      ]
+    },
+    {
+      "providerId": "nr-civil-aviation-authority-of-nauru-directorate-of-civil-aviation-via-icao",
+      "countryCodes": [
+        "NR"
+      ],
+      "authorityName": "Civil Aviation Authority of Nauru (Directorate of Civil Aviation) (via ICAO)",
+      "authorityUrl": "https://www.icao.int/UA",
+      "officialMapUrls": [
+        "https://www.icao.int/UA"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://www.icao.int/UA"
+      ],
+      "license": null,
+      "attribution": "Civil Aviation Authority of Nauru (Directorate of Civil Aviation) (via ICAO)",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-12-02",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "No national drone rules were verified for this country, and no public zone map or reusable geometry was found. The link goes to the best official aviation page we could confirm. Check the national authority and current NOTAMs before you fly."
+      ]
+    },
+    {
+      "providerId": "ps-palestinian-civil-aviation-authority-pcaa-via-icao",
+      "countryCodes": [
+        "PS"
+      ],
+      "authorityName": "Palestinian Civil Aviation Authority (PCAA) (via ICAO)",
+      "authorityUrl": "https://www.icao.int/UA",
+      "officialMapUrls": [
+        "https://www.icao.int/UA"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://www.icao.int/UA"
+      ],
+      "license": null,
+      "attribution": "Palestinian Civil Aviation Authority (PCAA) (via ICAO)",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-12-02",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "No national drone rules were verified for this country, and no public zone map or reusable geometry was found. The link goes to the best official aviation page we could confirm. Check the national authority and current NOTAMs before you fly."
+      ]
+    },
+    {
+      "providerId": "pw-palau-national-aviation-administration-pnaa",
+      "countryCodes": [
+        "PW"
+      ],
+      "authorityName": "Palau National Aviation Administration (PNAA)",
+      "authorityUrl": "https://www.palaugov.pw/wp-content/uploads/2020/12/Palau-National-Aviation-Administration.pdf",
+      "officialMapUrls": [
+        "https://www.palaugov.pw/wp-content/uploads/2020/12/Palau-National-Aviation-Administration.pdf"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://www.palaugov.pw/wp-content/uploads/2020/12/Palau-National-Aviation-Administration.pdf"
+      ],
+      "license": null,
+      "attribution": "Palau National Aviation Administration (PNAA)",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-12-02",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "An official aviation authority page is linked. No public zone map or reusable geometry was verified, and this app has not confirmed the rules it contains. Check the authority before you fly."
+      ]
+    },
+    {
+      "providerId": "ru-federal-air-transport-agency-rosaviatsia-via-icao",
+      "countryCodes": [
+        "RU"
+      ],
+      "authorityName": "Federal Air Transport Agency (Rosaviatsia) (via ICAO)",
+      "authorityUrl": "https://www.icao.int/UA",
+      "officialMapUrls": [
+        "https://www.icao.int/UA"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://www.icao.int/UA"
+      ],
+      "license": null,
+      "attribution": "Federal Air Transport Agency (Rosaviatsia) (via ICAO)",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-12-02",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "No national drone rules were verified for this country, and no public zone map or reusable geometry was found. The link goes to the best official aviation page we could confirm. Check the national authority and current NOTAMs before you fly."
+      ]
+    },
+    {
+      "providerId": "so-somali-civil-aviation-authority-scaa",
+      "countryCodes": [
+        "SO"
+      ],
+      "authorityName": "Somali Civil Aviation Authority (SCAA)",
+      "authorityUrl": "https://new.scaa.gov.so/",
+      "officialMapUrls": [
+        "https://new.scaa.gov.so/"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://new.scaa.gov.so/"
+      ],
+      "license": null,
+      "attribution": "Somali Civil Aviation Authority (SCAA)",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-12-02",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "An official aviation authority page is linked. No public zone map or reusable geometry was verified, and this app has not confirmed the rules it contains. Check the authority before you fly."
+      ]
+    },
+    {
+      "providerId": "st-instituto-nacional-de-aviacao-civil-inac",
+      "countryCodes": [
+        "ST"
+      ],
+      "authorityName": "Instituto Nacional de Aviacao Civil (INAC)",
+      "authorityUrl": "https://inac.st/",
+      "officialMapUrls": [
+        "https://inac.st/"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://inac.st/"
+      ],
+      "license": null,
+      "attribution": "Instituto Nacional de Aviacao Civil (INAC)",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-12-02",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "An official aviation authority page is linked. No public zone map or reusable geometry was verified, and this app has not confirmed the rules it contains. Check the authority before you fly."
+      ]
+    },
+    {
+      "providerId": "sv-autoridad-de-aviacion-civil-aac",
+      "countryCodes": [
+        "SV"
+      ],
+      "authorityName": "Autoridad de Aviacion Civil (AAC)",
+      "authorityUrl": "https://www.aac.gob.sv/wp-content/uploads/download-manager-files/RAC-RPAS-Edicion-00.pdf",
+      "officialMapUrls": [
+        "https://www.aac.gob.sv/wp-content/uploads/download-manager-files/RAC-RPAS-Edicion-00.pdf"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://www.aac.gob.sv/wp-content/uploads/download-manager-files/RAC-RPAS-Edicion-00.pdf"
+      ],
+      "license": null,
+      "attribution": "Autoridad de Aviacion Civil (AAC)",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-12-02",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "An official aviation authority page is linked. No public zone map or reusable geometry was verified, and this app has not confirmed the rules it contains. Check the authority before you fly."
+      ]
+    },
+    {
+      "providerId": "tj-civil-aviation-agency-of-tajikistan",
+      "countryCodes": [
+        "TJ"
+      ],
+      "authorityName": "Civil Aviation Agency of Tajikistan",
+      "authorityUrl": "https://egov.tj/site/aviation-tjk?lang=en",
+      "officialMapUrls": [
+        "https://egov.tj/site/aviation-tjk?lang=en"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://egov.tj/site/aviation-tjk?lang=en"
+      ],
+      "license": null,
+      "attribution": "Civil Aviation Agency of Tajikistan",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-12-02",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "No national drone rules were verified for this country, and no public zone map or reusable geometry was found. The link goes to the best official aviation page we could confirm. Check the national authority and current NOTAMs before you fly."
+      ]
+    },
+    {
+      "providerId": "tk-civil-aviation-authority-of-new-zealand",
+      "countryCodes": [
+        "TK"
+      ],
+      "authorityName": "Civil Aviation Authority of New Zealand",
+      "authorityUrl": "https://www.aviation.govt.nz/drones/",
+      "officialMapUrls": [
+        "https://www.aviation.govt.nz/drones/"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://www.aviation.govt.nz/drones/"
+      ],
+      "license": null,
+      "attribution": "Civil Aviation Authority of New Zealand",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-12-02",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "No national drone rules were verified for this country, and no public zone map or reusable geometry was found. The link goes to the best official aviation page we could confirm. Check the national authority and current NOTAMs before you fly."
+      ]
+    },
+    {
+      "providerId": "tv-pacific-aviation-safety-office-paso",
+      "countryCodes": [
+        "TV"
+      ],
+      "authorityName": "Pacific Aviation Safety Office (PASO)",
+      "authorityUrl": "https://paso.aero/",
+      "officialMapUrls": [
+        "https://paso.aero/"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://paso.aero/"
+      ],
+      "license": null,
+      "attribution": "Pacific Aviation Safety Office (PASO)",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-12-02",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "No national drone rules were verified for this country, and no public zone map or reusable geometry was found. The link goes to the best official aviation page we could confirm. Check the national authority and current NOTAMs before you fly."
+      ]
+    },
+    {
+      "providerId": "ua-state-aviation-administration-of-ukraine",
+      "countryCodes": [
+        "UA"
+      ],
+      "authorityName": "State Aviation Administration of Ukraine",
+      "authorityUrl": "https://avia.gov.ua/unmanned-aircraft/",
+      "officialMapUrls": [
+        "https://avia.gov.ua/unmanned-aircraft/"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://avia.gov.ua/unmanned-aircraft/"
+      ],
+      "license": null,
+      "attribution": "State Aviation Administration of Ukraine",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-12-02",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "An official aviation authority page is linked. No public zone map or reusable geometry was verified, and this app has not confirmed the rules it contains. Check the authority before you fly."
+      ]
+    },
+    {
+      "providerId": "ve-instituto-nacional-de-aeronautica-civil-inac",
+      "countryCodes": [
+        "VE"
+      ],
+      "authorityName": "Instituto Nacional de Aeronautica Civil (INAC)",
+      "authorityUrl": "https://www.inac.gob.ve/",
+      "officialMapUrls": [
+        "https://www.inac.gob.ve/"
+      ],
+      "sourceType": "reference-only",
+      "sourceUrls": [
+        "https://www.inac.gob.ve/"
+      ],
+      "license": null,
+      "attribution": "Instituto Nacional de Aeronautica Civil (INAC)",
+      "authentication": "none",
+      "canCache": false,
+      "canRedistribute": false,
+      "canRunInAutomation": false,
+      "updateFrequency": "authority-defined",
+      "lastCheckedAt": "2026-12-02",
+      "lastSuccessfulUpdateAt": null,
+      "warnings": [
+        "No national drone rules were verified for this country, and no public zone map or reusable geometry was found. The link goes to the best official aviation page we could confirm. Check the national authority and current NOTAMs before you fly."
       ]
     }
   ]

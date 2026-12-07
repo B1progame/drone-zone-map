@@ -1,31 +1,30 @@
 {
-  "generatedAt": "2026-11-30T13:50:07.650355+00:00",
+  "generatedAt": "2026-12-07T13:37:51.265019+00:00",
   "isoEntryCount": 249,
-  "providerCount": 68,
+  "providerCount": 249,
   "completenessCounts": {
     "authenticated-personal-data": 1,
     "complete-except-live-data": 2,
-    "not-yet-processed": 181,
-    "official-live-only": 1,
-    "official-reference-only": 49,
-    "partial-missing-layers": 15
+    "official-live-only": 4,
+    "official-reference-only": 225,
+    "partial-missing-layers": 17
   },
   "providers": [
     {
-      "countryCode": "BS",
-      "countryName": "The Bahamas",
+      "countryCode": "AD",
+      "countryName": "Andorra",
       "status": "official-reference-only",
-      "source": "Civil Aviation Authority Bahamas (CAA-B)",
-      "officialMap": "https://caabahamas.com/drone-faqs/",
+      "source": "Andorran Civil Aviation Authority / Government of Andorra",
+      "officialMap": "https://www.govern.ad/ca/tematiques/accio-climatica/transports/transport-aeri",
       "offline": false,
       "featureCount": 0
     },
     {
-      "countryCode": "BB",
-      "countryName": "Barbados",
+      "countryCode": "AE",
+      "countryName": "United Arab Emirates",
       "status": "official-reference-only",
-      "source": "Barbados Civil Aviation Authority (BCAA)",
-      "officialMap": "https://www.bcaa.gov.bb/remotely-piloted-aircraft-systems/",
+      "source": "GCAA UAE Fly Zone",
+      "officialMap": "https://www.gcaa.gov.ae/en/Pages/NoFlyZonetest.aspx",
       "offline": false,
       "featureCount": 0
     },
@@ -48,591 +47,11 @@
       "featureCount": 0
     },
     {
-      "countryCode": "AD",
-      "countryName": "Andorra",
-      "status": "official-reference-only",
-      "source": "Andorran Civil Aviation Authority / Government of Andorra",
-      "officialMap": "https://www.govern.ad/ca/tematiques/accio-climatica/transports/transport-aeri",
-      "offline": false,
-      "featureCount": 0
-    },
-    {
-      "countryCode": "DE",
-      "countryName": "Germany",
-      "status": "complete-except-live-data",
-      "source": "DIPUL",
-      "officialMap": "https://dipul.bund.de/homepage/en/information/geographical-zones/",
-      "offline": false,
-      "featureCount": 0
-    },
-    {
-      "countryCode": "ES",
-      "countryName": "Spain",
-      "status": "partial-missing-layers",
-      "source": "ENAIRE servAIS / ED-318",
-      "officialMap": "https://aip.enaire.es/AIP/UAS-en.html",
-      "offline": false,
-      "featureCount": 0
-    },
-    {
-      "countryCode": "FR",
-      "countryName": "France",
-      "status": "complete-except-live-data",
-      "source": "IGN / Géoportail",
-      "officialMap": "https://www.geoportail.gouv.fr/donnees/restrictions-uas-categorie-ouverte-et-aeromodelisme",
-      "offline": false,
-      "featureCount": 0
-    },
-    {
-      "countryCode": "IE",
-      "countryName": "Ireland",
-      "status": "partial-missing-layers",
-      "source": "Irish Aviation Authority",
-      "officialMap": "https://www.iaa.ie/general-aviation/drones/uas-geographic-zones",
-      "offline": true,
-      "featureCount": 85,
-      "geometryChecksum": "8cbead435de4477560e044f1de50f7767f21c20311a9b8423019b322db40c420",
-      "metadataCoverage": {
-        "namesPercent": 100.0,
-        "descriptionsPercent": 100.0,
-        "identifiersPercent": 100.0,
-        "originalPropertiesPercent": 100.0
-      }
-    },
-    {
-      "countryCode": "GB",
-      "countryName": "United Kingdom",
-      "status": "partial-missing-layers",
-      "source": "NATS UK AIS",
-      "officialMap": "https://nats-uk.ead-it.com/cms-nats/opencms/en/uas-restriction-zones/",
-      "offline": true,
-      "featureCount": 1069,
-      "geometryChecksum": "0673b45d5d0d9acfdfe64f701cc244b1fdb48f71978a54436c7a5934b6196f92",
-      "metadataCoverage": {
-        "namesPercent": 100.0,
-        "descriptionsPercent": 100.0,
-        "identifiersPercent": 100.0,
-        "originalPropertiesPercent": 100.0
-      }
-    },
-    {
-      "countryCode": "NL",
-      "countryName": "Netherlands",
-      "status": "partial-missing-layers",
-      "source": "Ministry of Infrastructure and Water Management",
-      "officialMap": "https://www.rijksoverheid.nl/vraag-en-antwoord/drone/waar-mag-ik-vliegen-met-een-drone",
-      "offline": true,
-      "featureCount": 774,
-      "geometryChecksum": "393e0360051b32bf74d110c152859c60e6b224344136e9a57500fb5a3e49833e",
-      "metadataCoverage": {
-        "namesPercent": 100.0,
-        "descriptionsPercent": 100.0,
-        "identifiersPercent": 100.0,
-        "originalPropertiesPercent": 100.0
-      }
-    },
-    {
-      "countryCode": "BE",
-      "countryName": "Belgium",
-      "status": "official-reference-only",
-      "source": "FPS Mobility / Droneguide",
-      "officialMap": "https://mobilit.belgium.be/fr/aviation/voler-en-piloter/drones-uas/informations-generales/zones-geographiques",
-      "offline": false,
-      "featureCount": 0
-    },
-    {
-      "countryCode": "LU",
-      "countryName": "Luxembourg",
-      "status": "partial-missing-layers",
-      "source": "DAC Geoportal UAS Geozones",
-      "officialMap": "https://data.public.lu/en/datasets/uas-geographical-zones-grand-duchy-of-luxembourg-zones-geographiques-uas-grand-duche-de-luxembourg/",
-      "offline": true,
-      "featureCount": 43,
-      "geometryChecksum": "1ff40655e68af6a719b8241cc9724115f9c8afcae085d9b767a8a3f499cdaada",
-      "metadataCoverage": {
-        "namesPercent": 100.0,
-        "descriptionsPercent": 100.0,
-        "identifiersPercent": 100.0,
-        "originalPropertiesPercent": 100.0
-      }
-    },
-    {
-      "countryCode": "AT",
-      "countryName": "Austria",
-      "status": "official-reference-only",
-      "source": "Austro Control Dronespace",
-      "officialMap": "https://utm.dronespace.at/avm/",
-      "offline": false,
-      "featureCount": 0
-    },
-    {
-      "countryCode": "IT",
-      "countryName": "Italy",
-      "status": "authenticated-personal-data",
-      "source": "ENAC / d-flight",
-      "officialMap": "https://www.d-flight.it/web-app/",
-      "offline": false,
-      "featureCount": 0
-    },
-    {
-      "countryCode": "CH",
-      "countryName": "Switzerland",
-      "status": "partial-missing-layers",
-      "source": "FOCA / geo.admin.ch",
-      "officialMap": "https://map.geo.admin.ch/#/map?lang=en&topic=ech&layers=ch.bazl.einschraenkungen-drohnen",
-      "offline": false,
-      "featureCount": 1291,
-      "geometryChecksum": "26d0c29f2d712bde5f679a015d81359815a10444129b629e8cb9918c6da266a3",
-      "metadataCoverage": {
-        "namesPercent": 100.0,
-        "descriptionsPercent": 100.0,
-        "identifiersPercent": 100.0,
-        "originalPropertiesPercent": 100.0
-      }
-    },
-    {
-      "countryCode": "LI",
-      "countryName": "Liechtenstein",
-      "status": "official-live-only",
-      "source": "FOCA / geo.admin.ch",
-      "officialMap": "https://map.geo.admin.ch/#/map?lang=en&topic=ech&layers=ch.bazl.einschraenkungen-drohnen",
-      "offline": false,
-      "featureCount": 0
-    },
-    {
-      "countryCode": "CY",
-      "countryName": "Cyprus",
-      "status": "official-reference-only",
-      "source": "Department of Civil Aviation Cyprus",
-      "officialMap": "https://drones.gov.cy/gr/geo-zones-map/",
-      "offline": false,
-      "featureCount": 0
-    },
-    {
-      "countryCode": "IS",
-      "countryName": "Iceland",
-      "status": "official-reference-only",
-      "source": "Icelandic Transport Authority / Ísland.is",
-      "officialMap": "https://island.is/en/drone-map",
-      "offline": false,
-      "featureCount": 0
-    },
-    {
-      "countryCode": "PT",
-      "countryName": "Portugal",
-      "status": "partial-missing-layers",
-      "source": "ANAC Portugal",
-      "officialMap": "https://www.anac.pt/vPT/Generico/drones/zona_proibidas_condicionadas/Paginas/Zonasproibidasoucondicionadas.aspx",
-      "offline": false,
-      "featureCount": 0
-    },
-    {
-      "countryCode": "SE",
-      "countryName": "Sweden",
-      "status": "partial-missing-layers",
-      "source": "LFV Dronechart",
-      "officialMap": "https://dronechart.lfv.se/",
-      "offline": true,
-      "featureCount": 894,
-      "geometryChecksum": "531665574b74259a3e1909702d199e8d1e8d9226d25531341a775a8222de620f",
-      "metadataCoverage": {
-        "namesPercent": 9.28,
-        "descriptionsPercent": 0.0,
-        "identifiersPercent": 100.0,
-        "originalPropertiesPercent": 100.0
-      }
-    },
-    {
-      "countryCode": "DK",
-      "countryName": "Denmark",
-      "status": "partial-missing-layers",
-      "source": "Trafikstyrelsen Dronezoner",
-      "officialMap": "https://www.droneregler.dk/dronezoner",
-      "offline": false,
-      "featureCount": 0
-    },
-    {
-      "countryCode": "NO",
-      "countryName": "Norway",
-      "status": "official-reference-only",
-      "source": "Avinor drone map",
-      "officialMap": "https://experience.arcgis.com/experience/9d098dbc738e436f9525fdb4ef443f61",
-      "offline": false,
-      "featureCount": 0
-    },
-    {
-      "countryCode": "FI",
-      "countryName": "Finland",
-      "status": "partial-missing-layers",
-      "source": "Traficom",
-      "officialMap": "https://www.traficom.fi/fi/miehittamaton-ilmailu/uas-ilmatilavyohykkeet-koneluettavassa-muodossa",
-      "offline": true,
-      "featureCount": 742,
-      "geometryChecksum": "13d21f6a713c1feb4629112b16227dd54ca5fc2b8573e8dabe03c5a4bf11ed46",
-      "metadataCoverage": {
-        "namesPercent": 100.0,
-        "descriptionsPercent": 0.0,
-        "identifiersPercent": 100.0,
-        "originalPropertiesPercent": 100.0
-      }
-    },
-    {
-      "countryCode": "AX",
-      "countryName": "Åland Islands",
-      "status": "partial-missing-layers",
-      "source": "Traficom (Finland UAS geographical zones)",
-      "officialMap": "https://www.traficom.fi/en/unmanned-aviation/where-flying-prohibited",
-      "offline": true,
-      "featureCount": 0
-    },
-    {
-      "countryCode": "AZ",
-      "countryName": "Azerbaijan",
-      "status": "official-reference-only",
-      "source": "State Civil Aviation Agency / Ministry of Digital Development and Transport",
-      "officialMap": "https://mincom.gov.az/en/media-en/news/applications-for-special-permits-and-state-registration-of-civil-uavs-can-now-be-submitted-digitally-via-mygov",
-      "offline": false,
-      "featureCount": 0
-    },
-    {
-      "countryCode": "PL",
-      "countryName": "Poland",
-      "status": "official-reference-only",
-      "source": "PANSA / DroneTower",
-      "officialMap": "https://www.pansa.pl/dronetower/",
-      "offline": false,
-      "featureCount": 0
-    },
-    {
-      "countryCode": "CZ",
-      "countryName": "Czechia",
-      "status": "official-reference-only",
-      "source": "CAA Czechia / DroneMap",
-      "officialMap": "https://www.caa.cz/en/flight-operations/unmanned-aircraft/",
-      "offline": false,
-      "featureCount": 0
-    },
-    {
-      "countryCode": "SK",
-      "countryName": "Slovakia",
-      "status": "official-reference-only",
-      "source": "Transport Authority",
-      "officialMap": "https://letectvo.nsat.sk/bezpilotne-letectvo/zemepisne-oblasti-uas/",
-      "offline": false,
-      "featureCount": 0
-    },
-    {
-      "countryCode": "HU",
-      "countryName": "Hungary",
-      "status": "official-reference-only",
-      "source": "HungaroControl MyDroneSpace",
-      "officialMap": "https://mydronespace.hu/",
-      "offline": false,
-      "featureCount": 0
-    },
-    {
-      "countryCode": "RO",
-      "countryName": "Romania",
-      "status": "official-reference-only",
-      "source": "Romanian CAA",
-      "officialMap": "https://www.caa.ro/ro/pages/drone",
-      "offline": false,
-      "featureCount": 0
-    },
-    {
-      "countryCode": "BG",
-      "countryName": "Bulgaria",
-      "status": "official-reference-only",
-      "source": "Bulgarian Civil Aviation Administration",
-      "officialMap": "https://www.caa.bg/bg/category/633/7062",
-      "offline": false,
-      "featureCount": 0
-    },
-    {
-      "countryCode": "GR",
-      "countryName": "Greece",
-      "status": "official-reference-only",
-      "source": "HCAA / Drone Aware Greece",
-      "officialMap": "https://hcaa.gov.gr/el/where-you-are-allowed-fly-uas-greece",
-      "offline": false,
-      "featureCount": 0
-    },
-    {
-      "countryCode": "HR",
-      "countryName": "Croatia",
-      "status": "official-reference-only",
-      "source": "Croatia Control AMC Map",
-      "officialMap": "https://amc.crocontrol.hr/amc/maps/",
-      "offline": false,
-      "featureCount": 0
-    },
-    {
-      "countryCode": "SI",
-      "countryName": "Slovenia",
-      "status": "official-reference-only",
-      "source": "Civil Aviation Agency",
-      "officialMap": "https://www.caa.si/geografske-omejitve-za-uas.html",
-      "offline": false,
-      "featureCount": 0
-    },
-    {
-      "countryCode": "EE",
-      "countryName": "Estonia",
-      "status": "partial-missing-layers",
-      "source": "Transport Administration / EANS",
-      "officialMap": "https://transpordiamet.ee/en/aviation-and-aviation-safety/flying-drones-estonia/geographical-zones",
-      "offline": false,
-      "featureCount": 0
-    },
-    {
-      "countryCode": "LV",
-      "countryName": "Latvia",
-      "status": "official-reference-only",
-      "source": "LGS / Civil Aviation Agency",
-      "officialMap": "https://www.airspace.lv/drones/en",
-      "offline": false,
-      "featureCount": 0
-    },
-    {
-      "countryCode": "LT",
-      "countryName": "Lithuania",
-      "status": "official-reference-only",
-      "source": "Oro Navigacija / Lithuania Drone Map",
-      "officialMap": "https://www.ans.lt/en/services/unmanned-aerial-vehicles-drones",
-      "offline": false,
-      "featureCount": 0
-    },
-    {
-      "countryCode": "US",
-      "countryName": "United States",
-      "status": "partial-missing-layers",
-      "source": "FAA AIS Class Airspace / Special Use Airspace + UAS Facility Maps",
-      "officialMap": "https://www.faa.gov/uas/getting_started/b4ufly",
-      "offline": false,
-      "featureCount": 0
-    },
-    {
-      "countryCode": "AS",
-      "countryName": "American Samoa",
-      "status": "partial-missing-layers",
-      "source": "FAA AIS Class Airspace / Special Use Airspace + UAS Facility Maps",
-      "officialMap": "https://www.faa.gov/uas/getting_started/b4ufly",
-      "offline": true,
-      "featureCount": 0
-    },
-    {
-      "countryCode": "AW",
-      "countryName": "Aruba",
-      "status": "official-reference-only",
-      "source": "Department of Civil Aviation Aruba (DCA)",
-      "officialMap": "https://www.dca.gov.aw/",
-      "offline": false,
-      "featureCount": 0
-    },
-    {
-      "countryCode": "CA",
-      "countryName": "Canada",
-      "status": "partial-missing-layers",
-      "source": "Transport Canada Open Data + NRC Drone Site Selection Tool",
-      "officialMap": "https://cnrc.canada.ca/en/drone-tool-2/",
-      "offline": true,
-      "featureCount": 0
-    },
-    {
-      "countryCode": "AU",
-      "countryName": "Australia",
-      "status": "official-reference-only",
-      "source": "CASA Drone Safety",
-      "officialMap": "https://www.casa.gov.au/knowyourdrone/drone-safety-apps",
-      "offline": false,
-      "featureCount": 0
-    },
-    {
-      "countryCode": "NZ",
-      "countryName": "New Zealand",
-      "status": "official-reference-only",
-      "source": "CAA New Zealand / AirShare",
-      "officialMap": "https://www.aviation.govt.nz/drones/flying-your-drone-safely/check-the-airspace/",
-      "offline": false,
-      "featureCount": 0
-    },
-    {
-      "countryCode": "JP",
-      "countryName": "Japan",
-      "status": "official-reference-only",
-      "source": "MLIT DIPS 2.0",
-      "officialMap": "https://www.mlit.go.jp/koku/koku_ua_dips.html",
-      "offline": false,
-      "featureCount": 0
-    },
-    {
-      "countryCode": "BR",
-      "countryName": "Brazil",
-      "status": "official-reference-only",
-      "source": "DECEA SARPAS",
-      "officialMap": "https://www.gov.br/pt-br/servicos/solicitar-autorizacao-para-voo-de-aeronaves-remotamente-pilotadas",
-      "offline": false,
-      "featureCount": 0
-    },
-    {
-      "countryCode": "IN",
-      "countryName": "India",
-      "status": "official-reference-only",
-      "source": "DGCA Digital Sky",
-      "officialMap": "https://digitalsky.dgca.gov.in/",
-      "offline": false,
-      "featureCount": 0
-    },
-    {
-      "countryCode": "SG",
-      "countryName": "Singapore",
-      "status": "official-reference-only",
-      "source": "CAAS / OneMap",
-      "officialMap": "https://www.caas.gov.sg/unmanned-aircraft/no-fly-zones-and-ua-flying-areas/",
-      "offline": false,
-      "featureCount": 0
-    },
-    {
-      "countryCode": "ZA",
-      "countryName": "South Africa",
-      "status": "official-reference-only",
-      "source": "SACAA / ATNS AIP",
-      "officialMap": "https://www.caa.co.za/industry-information/aeronautical-information-index-of-aics/",
-      "offline": false,
-      "featureCount": 0
-    },
-    {
-      "countryCode": "AE",
-      "countryName": "United Arab Emirates",
-      "status": "official-reference-only",
-      "source": "GCAA UAE Fly Zone",
-      "officialMap": "https://www.gcaa.gov.ae/en/Pages/NoFlyZonetest.aspx",
-      "offline": false,
-      "featureCount": 0
-    },
-    {
-      "countryCode": "AR",
-      "countryName": "Argentina",
-      "status": "official-reference-only",
-      "source": "ANAC Aeronautical Information Service",
-      "officialMap": "https://ais.anac.gob.ar/aip",
-      "offline": false,
-      "featureCount": 0
-    },
-    {
-      "countryCode": "MX",
-      "countryName": "Mexico",
-      "status": "official-reference-only",
-      "source": "SENEAM / AFAC AIP Mexico",
-      "officialMap": "https://aipmexico.seneam.gob.mx/AIP/",
-      "offline": false,
-      "featureCount": 0
-    },
-    {
-      "countryCode": "CN",
-      "countryName": "China",
-      "status": "official-reference-only",
-      "source": "CAAC UOM platform",
-      "officialMap": "https://app.caac.gov.cn/",
-      "offline": false,
-      "featureCount": 0
-    },
-    {
-      "countryCode": "TR",
-      "countryName": "Türkiye",
-      "status": "official-reference-only",
-      "source": "SHGM İHA Registration System",
-      "officialMap": "https://iha.shgm.gov.tr/public/index",
-      "offline": false,
-      "featureCount": 0
-    },
-    {
-      "countryCode": "TH",
-      "countryName": "Thailand",
-      "status": "official-reference-only",
-      "source": "CAAT UAS Portal",
-      "officialMap": "https://uasportal.caat.or.th/",
-      "offline": false,
-      "featureCount": 0
-    },
-    {
-      "countryCode": "PH",
-      "countryName": "Philippines",
-      "status": "official-reference-only",
-      "source": "CAAP Hazardous/Critical Airspace Point Search",
-      "officialMap": "https://www.caap.gov.ph/hcp/",
-      "offline": false,
-      "featureCount": 0
-    },
-    {
-      "countryCode": "ID",
-      "countryName": "Indonesia",
-      "status": "official-reference-only",
-      "source": "AirNav Indonesia AIS Center",
-      "officialMap": "https://pia.airnavindonesia.co.id/",
-      "offline": false,
-      "featureCount": 0
-    },
-    {
-      "countryCode": "MY",
-      "countryName": "Malaysia",
-      "status": "official-reference-only",
-      "source": "CAAM UAS / Malaysia AIP",
-      "officialMap": "https://www.caam.gov.my/public/unmanned-aircraft-system-uas/",
-      "offline": false,
-      "featureCount": 0
-    },
-    {
-      "countryCode": "CO",
-      "countryName": "Colombia",
-      "status": "official-reference-only",
-      "source": "Aerocivil Visor Geográfico UAS",
-      "officialMap": "https://www.aerocivil.gov.co/servicios-a-la-navegacion/sistema-%20de-aeronaves-pilotadas-a-distancia-rpas-drones/Paginas/default.aspx",
-      "offline": false,
-      "featureCount": 0
-    },
-    {
-      "countryCode": "VN",
-      "countryName": "Vietnam",
-      "status": "official-reference-only",
-      "source": "Ministry of National Defence UAV zones map",
-      "officialMap": "https://cambay.mod.gov.vn/",
-      "offline": false,
-      "featureCount": 0
-    },
-    {
-      "countryCode": "SA",
-      "countryName": "Saudi Arabia",
-      "status": "official-reference-only",
-      "source": "GACA UAS Portal",
-      "officialMap": "https://uas.gaca.gov.sa/uas/",
-      "offline": false,
-      "featureCount": 0
-    },
-    {
-      "countryCode": "MT",
-      "countryName": "Malta",
-      "status": "official-reference-only",
-      "source": "Transport Malta / Civil Aviation Directorate",
-      "officialMap": "https://www.transport.gov.mt/aviation/drones/geographical-zones-5487",
-      "offline": false,
-      "featureCount": 0
-    },
-    {
       "countryCode": "AI",
       "countryName": "Anguilla",
       "status": "official-reference-only",
       "source": "Government of Anguilla / Air Safety Support International",
       "officialMap": "https://www.gov.ai/laws/TCLU/Air%20Navigation%20%28OT%29%20Order%202013/docs/Air%20Navigation%20%28OT%29%20Order%202013_61.pdf",
-      "offline": false,
-      "featureCount": 0
-    },
-    {
-      "countryCode": "BA",
-      "countryName": "Bosnia and Herzegovina",
-      "status": "official-reference-only",
-      "source": "BHANSA Airspace Management Cell / BHDCA",
-      "officialMap": "https://amc.bhansa.gov.ba/amc/maps",
       "offline": false,
       "featureCount": 0
     },
@@ -669,6 +88,2222 @@
       "status": "official-reference-only",
       "source": "Antarctic Treaty Secretariat APA Database",
       "officialMap": "https://www.ats.aq/devph/en/apa-database",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "AR",
+      "countryName": "Argentina",
+      "status": "official-reference-only",
+      "source": "ANAC Aeronautical Information Service",
+      "officialMap": "https://ais.anac.gob.ar/aip",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "AS",
+      "countryName": "American Samoa",
+      "status": "partial-missing-layers",
+      "source": "FAA AIS Class Airspace / Special Use Airspace + UAS Facility Maps",
+      "officialMap": "https://www.faa.gov/uas/getting_started/b4ufly",
+      "offline": true,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "AT",
+      "countryName": "Austria",
+      "status": "official-reference-only",
+      "source": "Austro Control Dronespace",
+      "officialMap": "https://utm.dronespace.at/avm/",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "AU",
+      "countryName": "Australia",
+      "status": "official-reference-only",
+      "source": "CASA Drone Safety",
+      "officialMap": "https://www.casa.gov.au/knowyourdrone/drone-safety-apps",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "AW",
+      "countryName": "Aruba",
+      "status": "official-reference-only",
+      "source": "Department of Civil Aviation Aruba (DCA)",
+      "officialMap": "https://www.dca.gov.aw/",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "AX",
+      "countryName": "Åland Islands",
+      "status": "partial-missing-layers",
+      "source": "Traficom (Finland UAS geographical zones)",
+      "officialMap": "https://www.traficom.fi/en/unmanned-aviation/where-flying-prohibited",
+      "offline": true,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "AZ",
+      "countryName": "Azerbaijan",
+      "status": "official-reference-only",
+      "source": "State Civil Aviation Agency / Ministry of Digital Development and Transport",
+      "officialMap": "https://mincom.gov.az/en/media-en/news/applications-for-special-permits-and-state-registration-of-civil-uavs-can-now-be-submitted-digitally-via-mygov",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "BA",
+      "countryName": "Bosnia and Herzegovina",
+      "status": "official-reference-only",
+      "source": "BHANSA Airspace Management Cell / BHDCA",
+      "officialMap": "https://amc.bhansa.gov.ba/amc/maps",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "BB",
+      "countryName": "Barbados",
+      "status": "official-reference-only",
+      "source": "Barbados Civil Aviation Authority (BCAA)",
+      "officialMap": "https://www.bcaa.gov.bb/remotely-piloted-aircraft-systems/",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "BD",
+      "countryName": "Bangladesh",
+      "status": "official-reference-only",
+      "source": "Civil Aviation Authority of Bangladesh (CAAB)",
+      "officialMap": "https://ops.caab.gov.bd/sub-menu-content/4/45/99",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "BE",
+      "countryName": "Belgium",
+      "status": "official-reference-only",
+      "source": "FPS Mobility / Droneguide",
+      "officialMap": "https://mobilit.belgium.be/fr/aviation/voler-en-piloter/drones-uas/informations-generales/zones-geographiques",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "BF",
+      "countryName": "Burkina Faso",
+      "status": "official-reference-only",
+      "source": "Agence Nationale de l’Aviation Civile (ANAC)",
+      "officialMap": "https://anac.bf/drones/",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "BG",
+      "countryName": "Bulgaria",
+      "status": "official-reference-only",
+      "source": "Bulgarian Civil Aviation Administration",
+      "officialMap": "https://www.caa.bg/bg/category/633/7062",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "BH",
+      "countryName": "Bahrain",
+      "status": "official-reference-only",
+      "source": "Civil Aviation Affairs / Ministry of Transportation and Telecommunications",
+      "officialMap": "https://www.mtt.gov.bh/caa-laws-and-regulations",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "BI",
+      "countryName": "Burundi",
+      "status": "official-reference-only",
+      "source": "Autorité de l’Aviation Civile du Burundi (AACB)",
+      "officialMap": "https://aacb.gov.bi/fr/xb57/",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "BJ",
+      "countryName": "Benin",
+      "status": "official-reference-only",
+      "source": "Agence Nationale de l’Aviation Civile (ANAC) / ASECNA AIS",
+      "officialMap": "https://anac.bj/index.php/a-propos-de-lanac",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "BL",
+      "countryName": "Saint Barthélemy",
+      "status": "partial-missing-layers",
+      "source": "DGAC / Préfecture de Saint-Barthélemy et Saint-Martin",
+      "officialMap": "https://www.saint-barth-saint-martin.gouv.fr/Demarches/Survol-de-drone",
+      "offline": true,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "BM",
+      "countryName": "Bermuda",
+      "status": "partial-missing-layers",
+      "source": "Bermuda Civil Aviation Authority (BCAA)",
+      "officialMap": "https://www.gov.bm/theofficialgazette/notices/gn0387/2019",
+      "offline": true,
+      "featureCount": 1,
+      "geometryChecksum": "cd5e9b71021da2160796770b5b9b2f3a767bfb939e010b5773e2d042684e3925",
+      "metadataCoverage": {
+        "namesPercent": 100.0,
+        "descriptionsPercent": 0.0,
+        "identifiersPercent": 100.0,
+        "originalPropertiesPercent": 100.0
+      }
+    },
+    {
+      "countryCode": "BN",
+      "countryName": "Brunei Darussalam",
+      "status": "official-reference-only",
+      "source": "Department of Civil Aviation Brunei Darussalam",
+      "officialMap": "https://www.dca.gov.bn/dca-form-category/unmanned-aircraft/",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "BO",
+      "countryName": "Bolivia",
+      "status": "official-reference-only",
+      "source": "Dirección General de Aeronáutica Civil (DGAC)",
+      "officialMap": "https://www.dgac.gob.bo/drones-2/",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "BQ",
+      "countryName": "Bonaire",
+      "status": "official-reference-only",
+      "source": "Government of the Netherlands / Ministry of Infrastructure and Water Management",
+      "officialMap": "https://www.internetconsultatie.nl/regeling_onbemande_luchtvaart_bes/b1",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "BR",
+      "countryName": "Brazil",
+      "status": "official-reference-only",
+      "source": "DECEA SARPAS",
+      "officialMap": "https://www.gov.br/pt-br/servicos/solicitar-autorizacao-para-voo-de-aeronaves-remotamente-pilotadas",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "BS",
+      "countryName": "The Bahamas",
+      "status": "official-reference-only",
+      "source": "Civil Aviation Authority Bahamas (CAA-B)",
+      "officialMap": "https://caabahamas.com/drone-faqs/",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "BT",
+      "countryName": "Bhutan",
+      "status": "official-reference-only",
+      "source": "Bhutan Civil Aviation Authority (BCAA)",
+      "officialMap": "https://bcaa.gov.bt/faq-2/",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "BV",
+      "countryName": "Bouvet Island",
+      "status": "official-reference-only",
+      "source": "Norwegian Polar Institute",
+      "officialMap": "https://npolar.no/en/regulations-bouvetoya-nature-reserve/",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "BW",
+      "countryName": "Botswana",
+      "status": "official-reference-only",
+      "source": "Civil Aviation Authority of Botswana (CAAB)",
+      "officialMap": "https://www.caab.co.bw/rpa-drone-registration/",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "BY",
+      "countryName": "Belarus",
+      "status": "official-reference-only",
+      "source": "National Cadastral Agency / State Border Committee",
+      "officialMap": "https://map.nca.by/",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "BZ",
+      "countryName": "Belize",
+      "status": "official-reference-only",
+      "source": "Belize Department of Civil Aviation / COCESNA AIS",
+      "officialMap": "https://civilaviation.gov.bz/",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "CA",
+      "countryName": "Canada",
+      "status": "partial-missing-layers",
+      "source": "Transport Canada Open Data + NRC Drone Site Selection Tool",
+      "officialMap": "https://cnrc.canada.ca/en/drone-tool-2/",
+      "offline": true,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "CC",
+      "countryName": "Cocos (Keeling) Islands",
+      "status": "official-reference-only",
+      "source": "Civil Aviation Safety Authority (CASA) Australia",
+      "officialMap": "https://www.casa.gov.au/knowyourdrone/drone-safety-apps",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "CD",
+      "countryName": "Democratic Republic of the Congo",
+      "status": "official-reference-only",
+      "source": "Autorité de l’Aviation Civile de la RDC (AAC/RDC)",
+      "officialMap": "https://www.aacrdc.org/website/documents/DECIS",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "CF",
+      "countryName": "Central African Republic",
+      "status": "official-reference-only",
+      "source": "ASECNA AIS / ANAC-Central Africa",
+      "officialMap": "https://aim.asecna.aero/",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "CG",
+      "countryName": "Republic of the Congo",
+      "status": "official-reference-only",
+      "source": "ASECNA AIS / Agence Nationale de l’Aviation Civile",
+      "officialMap": "https://aim.asecna.aero/",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "CH",
+      "countryName": "Switzerland",
+      "status": "partial-missing-layers",
+      "source": "FOCA / geo.admin.ch",
+      "officialMap": "https://map.geo.admin.ch/#/map?lang=en&topic=ech&layers=ch.bazl.einschraenkungen-drohnen",
+      "offline": false,
+      "featureCount": 1286,
+      "geometryChecksum": "93de4609301a4352a31c443f0fbe5ce08352ccaab04864b055f79231517e11c0",
+      "metadataCoverage": {
+        "namesPercent": 100.0,
+        "descriptionsPercent": 100.0,
+        "identifiersPercent": 100.0,
+        "originalPropertiesPercent": 100.0
+      }
+    },
+    {
+      "countryCode": "CI",
+      "countryName": "Côte d’Ivoire",
+      "status": "official-reference-only",
+      "source": "ANAC Côte d’Ivoire DiGiDRONE",
+      "officialMap": "https://digidrone.anac.ci/",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "CK",
+      "countryName": "Cook Islands",
+      "status": "official-reference-only",
+      "source": "Cook Islands Ministry of Transport / Civil Aviation Authority",
+      "officialMap": "https://www.transport.gov.ck/aviation/drones/",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "CL",
+      "countryName": "Chile",
+      "status": "official-reference-only",
+      "source": "Dirección General de Aeronáutica Civil (DGAC)",
+      "officialMap": "https://www.dgac.gob.cl/como-operar-un-dron-en-chile-2/",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "CM",
+      "countryName": "Cameroon",
+      "status": "official-reference-only",
+      "source": "Cameroon Civil Aviation Authority (CCAA) / DASIS",
+      "officialMap": "https://www.ccaa.aero/index.php/fr/espace-documentation-lois-et-codes?Itemid=236&start=0",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "CN",
+      "countryName": "China",
+      "status": "official-reference-only",
+      "source": "CAAC UOM platform",
+      "officialMap": "https://app.caac.gov.cn/",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "CO",
+      "countryName": "Colombia",
+      "status": "official-reference-only",
+      "source": "Aerocivil Visor Geográfico UAS",
+      "officialMap": "https://www.aerocivil.gov.co/servicios-a-la-navegacion/sistema-%20de-aeronaves-pilotadas-a-distancia-rpas-drones/Paginas/default.aspx",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "CR",
+      "countryName": "Costa Rica",
+      "status": "official-reference-only",
+      "source": "Dirección General de Aviación Civil (DGAC) / AIS-MAP",
+      "officialMap": "https://sub.dgac.go.cr/servicio/aeronaves-no-tripuladas/",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "CU",
+      "countryName": "Cuba",
+      "status": "official-reference-only",
+      "source": "Instituto de Aeronáutica Civil de Cuba (IACC) / AIS-CUBA",
+      "officialMap": "https://www.iacc.gov.cu/ais",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "CV",
+      "countryName": "Cabo Verde",
+      "status": "official-reference-only",
+      "source": "Agência de Aviação Civil (AAC) / Autoridade Aeronáutica Militar",
+      "officialMap": "https://aac.cv/index.php/artigos/drones",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "CW",
+      "countryName": "Curaçao",
+      "status": "official-reference-only",
+      "source": "Curaçao Civil Aviation Authority (CCAA)",
+      "officialMap": "https://ccaa.cw/publications/",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "CX",
+      "countryName": "Christmas Island",
+      "status": "official-reference-only",
+      "source": "Civil Aviation Safety Authority (CASA) / Parks Australia",
+      "officialMap": "https://www.casa.gov.au/knowyourdrone/drone-safety-apps",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "CY",
+      "countryName": "Cyprus",
+      "status": "official-reference-only",
+      "source": "Department of Civil Aviation Cyprus",
+      "officialMap": "https://drones.gov.cy/gr/geo-zones-map/",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "CZ",
+      "countryName": "Czechia",
+      "status": "official-reference-only",
+      "source": "ANS CR / DroneMap",
+      "officialMap": "https://dronemap.gov.cz/",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "DE",
+      "countryName": "Germany",
+      "status": "complete-except-live-data",
+      "source": "DIPUL",
+      "officialMap": "https://dipul.bund.de/homepage/en/information/geographical-zones/",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "DJ",
+      "countryName": "Djibouti",
+      "status": "official-reference-only",
+      "source": "Autorité de l’Aviation Civile de Djibouti / Journal Officiel",
+      "officialMap": "https://www.journalofficiel.dj/texte-juridique/loi-n192-an-17-7eme-l-portant-reglementation-de-limportation-de-la-commercialisation-et-de-lutilisation-des-aeronefs-circulant-sans-personne-a-bord/",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "DK",
+      "countryName": "Denmark",
+      "status": "partial-missing-layers",
+      "source": "Trafikstyrelsen Dronezoner",
+      "officialMap": "https://www.droneregler.dk/dronezoner",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "DM",
+      "countryName": "Dominica",
+      "status": "official-reference-only",
+      "source": "Eastern Caribbean Civil Aviation Authority (ECCAA) / Government of Dominica",
+      "officialMap": "https://www.eccaa.aero/index.php?Itemid=54&id=47&option=com_content&view=article",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "DO",
+      "countryName": "Dominican Republic",
+      "status": "official-reference-only",
+      "source": "Instituto Dominicano de Aviación Civil (IDAC)",
+      "officialMap": "https://www.idac.gob.do/drone/",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "DZ",
+      "countryName": "Algeria",
+      "status": "official-reference-only",
+      "source": "National Center for Unmanned Aircraft Systems / Ministry of National Defence",
+      "officialMap": "https://dronet.mdn.dz/ar/survol_front",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "EC",
+      "countryName": "Ecuador",
+      "status": "official-reference-only",
+      "source": "Dirección General de Aviación Civil (DGAC) / Ecuador AIS",
+      "officialMap": "https://www.ais.aviacioncivil.gob.ec/ifis3/aip/ENR%201.1",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "EE",
+      "countryName": "Estonia",
+      "status": "partial-missing-layers",
+      "source": "Transport Administration / EANS",
+      "officialMap": "https://transpordiamet.ee/en/aviation-and-aviation-safety/flying-drones-estonia/geographical-zones",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "EG",
+      "countryName": "Egypt",
+      "status": "official-reference-only",
+      "source": "Egyptian Civil Aviation Authority / Ministry of Civil Aviation",
+      "officialMap": "https://www.civilaviation.gov.eg/CSC/ServiceDetails/153",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "ER",
+      "countryName": "Eritrea",
+      "status": "official-reference-only",
+      "source": "Eritrean Civil Aviation Authority / AIS",
+      "officialMap": "https://www.icao.int/safety/AIG/AIA",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "ES",
+      "countryName": "Spain",
+      "status": "partial-missing-layers",
+      "source": "ENAIRE servAIS / ED-318",
+      "officialMap": "https://aip.enaire.es/AIP/UAS-en.html",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "ET",
+      "countryName": "Ethiopia",
+      "status": "official-reference-only",
+      "source": "Ethiopian Civil Aviation Authority (ECAA) / AIS and UTM",
+      "officialMap": "https://www.ecaa.gov.et/sectoral/navigation-services/ats",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "FI",
+      "countryName": "Finland",
+      "status": "partial-missing-layers",
+      "source": "Traficom",
+      "officialMap": "https://www.traficom.fi/fi/miehittamaton-ilmailu/uas-ilmatilavyohykkeet-koneluettavassa-muodossa",
+      "offline": true,
+      "featureCount": 742,
+      "geometryChecksum": "13d21f6a713c1feb4629112b16227dd54ca5fc2b8573e8dabe03c5a4bf11ed46",
+      "metadataCoverage": {
+        "namesPercent": 100.0,
+        "descriptionsPercent": 0.0,
+        "identifiersPercent": 100.0,
+        "originalPropertiesPercent": 100.0
+      }
+    },
+    {
+      "countryCode": "FJ",
+      "countryName": "Fiji",
+      "status": "official-reference-only",
+      "source": "Civil Aviation Authority of Fiji (CAAF)",
+      "officialMap": "https://www.caaf.org.fj/drones/",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "FK",
+      "countryName": "Falkland Islands",
+      "status": "official-reference-only",
+      "source": "Falkland Islands Civil Aviation Department",
+      "officialMap": "https://www.falklands.gov.fk/civilaviation/drones-and-sua/drones-suas",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "FM",
+      "countryName": "Micronesia, Federated States of",
+      "status": "official-reference-only",
+      "source": "FSM Department of Transportation, Communications & Infrastructure / Division of Civil Aviation",
+      "officialMap": "https://www.tci.gov.fm/civilaviation/",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "FO",
+      "countryName": "Faroe Islands",
+      "status": "official-reference-only",
+      "source": "Vága Airport / Danish Civil Aviation and Railway Authority",
+      "officialMap": "https://dronezoner.eu/Dronusonur.html",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "FR",
+      "countryName": "France",
+      "status": "complete-except-live-data",
+      "source": "IGN / Géoportail",
+      "officialMap": "https://www.geoportail.gouv.fr/donnees/restrictions-uas-categorie-ouverte-et-aeromodelisme",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "GA",
+      "countryName": "Gabon",
+      "status": "official-reference-only",
+      "source": "Agence Nationale de l’Aviation Civile du Gabon / ASECNA AIS",
+      "officialMap": "https://anacgabon.org/mis-a-jour/",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "GB",
+      "countryName": "United Kingdom",
+      "status": "partial-missing-layers",
+      "source": "NATS UK AIS",
+      "officialMap": "https://nats-uk.ead-it.com/cms-nats/opencms/en/uas-restriction-zones/",
+      "offline": true,
+      "featureCount": 1069,
+      "geometryChecksum": "0673b45d5d0d9acfdfe64f701cc244b1fdb48f71978a54436c7a5934b6196f92",
+      "metadataCoverage": {
+        "namesPercent": 100.0,
+        "descriptionsPercent": 100.0,
+        "identifiersPercent": 100.0,
+        "originalPropertiesPercent": 100.0
+      }
+    },
+    {
+      "countryCode": "GD",
+      "countryName": "Grenada",
+      "status": "official-reference-only",
+      "source": "Grenada Civil Aviation Authority / Parliament",
+      "officialMap": "https://grenadaparliament.gd/wp-content/uploads/2025/10/S.R.O.-23-of-2024-Civil-Aviation-Flight-Safety-Regulations.pdf",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "GE",
+      "countryName": "Georgia",
+      "status": "official-reference-only",
+      "source": "Georgian Civil Aviation Agency (GCAA) / Airspace map",
+      "officialMap": "https://airspace.gov.ge/",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "GF",
+      "countryName": "French Guiana",
+      "status": "official-reference-only",
+      "source": "Direction generale de l'aviation civile (DGAC)",
+      "officialMap": "https://www.service-public.gouv.fr/particuliers/vosdroits/F34630?lang=en",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "GG",
+      "countryName": "Guernsey",
+      "status": "official-reference-only",
+      "source": "Guernsey Ports / Channel Islands Director of Civil Aviation",
+      "officialMap": "https://www.airport.gg/drones",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "GH",
+      "countryName": "Ghana",
+      "status": "official-reference-only",
+      "source": "Ghana Civil Aviation Authority (GCAA)",
+      "officialMap": "https://www.gcaa.com.gh/web/rpas-advisory-circulars/",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "GI",
+      "countryName": "Gibraltar",
+      "status": "official-reference-only",
+      "source": "Gibraltar Civil Aviation Authority (GCAA)",
+      "officialMap": "https://www.gibraltar.gov.gi/civil-aviation/sua",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "GL",
+      "countryName": "Greenland",
+      "status": "official-reference-only",
+      "source": "Danish Civil Aviation and Railway Authority / Greenland Airports",
+      "officialMap": "https://www.en.trafikstyrelsen.dk/civil-aviation/lists/laws-and-regulations/2004/regulations-on-unmanned-aircraft-not-weighing-more-than-25-kg",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "GM",
+      "countryName": "The Gambia",
+      "status": "official-reference-only",
+      "source": "The Gambia Civil Aviation Authority (GCAA)",
+      "officialMap": "https://gcaa.aero/regulations/",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "GN",
+      "countryName": "Guinea",
+      "status": "official-reference-only",
+      "source": "Autorité Guinéenne de l'Aviation Civile (AGAC)",
+      "officialMap": "https://www.agac.gov.gn/",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "GP",
+      "countryName": "Guadeloupe",
+      "status": "official-reference-only",
+      "source": "Direction generale de l'aviation civile (DGAC)",
+      "officialMap": "https://www.service-public.gouv.fr/particuliers/vosdroits/F34630?lang=en",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "GR",
+      "countryName": "Greece",
+      "status": "official-reference-only",
+      "source": "HCAA / Drone Aware Greece",
+      "officialMap": "https://hcaa.gov.gr/el/where-you-are-allowed-fly-uas-greece",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "GS",
+      "countryName": "South Georgia and the South Sandwich Islands",
+      "status": "official-reference-only",
+      "source": "Government of South Georgia and the South Sandwich Islands (Commissioner)",
+      "officialMap": "https://gov.gs/regulated-activity-permit/",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "GT",
+      "countryName": "Guatemala",
+      "status": "official-reference-only",
+      "source": "Dirección General de Aeronáutica Civil (DGAC) Guatemala",
+      "officialMap": "https://dgac.gob.gt/page/drones",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "GU",
+      "countryName": "Guam",
+      "status": "official-reference-only",
+      "source": "Federal Aviation Administration (FAA); no Guam civil aviation drone regulator found",
+      "officialMap": "https://www.faa.gov/newsroom/small-unmanned-aircraft-systems-uas-regulations-part-107?newsId=22615",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "GY",
+      "countryName": "Guyana",
+      "status": "official-reference-only",
+      "source": "Guyana Civil Aviation Authority (GCAA)",
+      "officialMap": "https://www.gcaa-gy.org/drones.html",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "HK",
+      "countryName": "Hong Kong",
+      "status": "official-reference-only",
+      "source": "Hong Kong Civil Aviation Department (CAD) / eSUA Drone Map",
+      "officialMap": "https://esua.cad.gov.hk/web/droneMap",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "HM",
+      "countryName": "Heard Island and McDonald Islands",
+      "status": "official-reference-only",
+      "source": "Australian Antarctic Division (AAD)",
+      "officialMap": "https://www.antarctica.gov.au/antarctic-operations/travel-and-logistics/aviation/drones-in-antarctica/",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "HN",
+      "countryName": "Honduras",
+      "status": "official-reference-only",
+      "source": "Agencia Hondureña de Aeronáutica Civil (AHAC)",
+      "officialMap": "https://www.ahac.gob.hn/RPAS",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "HR",
+      "countryName": "Croatia",
+      "status": "official-reference-only",
+      "source": "Croatia Control AMC Map",
+      "officialMap": "https://amc-en.crocontrol.hr/Current-situation-anonymous-users",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "HT",
+      "countryName": "Haiti",
+      "status": "official-reference-only",
+      "source": "Office National de l'Aviation Civile (OFNAC)",
+      "officialMap": "https://www.ofnac.gouv.ht",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "HU",
+      "countryName": "Hungary",
+      "status": "official-reference-only",
+      "source": "HungaroControl MyDroneSpace",
+      "officialMap": "https://mydronespace.hu/",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "ID",
+      "countryName": "Indonesia",
+      "status": "official-reference-only",
+      "source": "AirNav Indonesia AIS Center",
+      "officialMap": "https://pia.airnavindonesia.co.id/",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "IE",
+      "countryName": "Ireland",
+      "status": "partial-missing-layers",
+      "source": "Irish Aviation Authority",
+      "officialMap": "https://www.iaa.ie/general-aviation/drones/uas-geographic-zones",
+      "offline": true,
+      "featureCount": 85,
+      "geometryChecksum": "8cbead435de4477560e044f1de50f7767f21c20311a9b8423019b322db40c420",
+      "metadataCoverage": {
+        "namesPercent": 100.0,
+        "descriptionsPercent": 100.0,
+        "identifiersPercent": 100.0,
+        "originalPropertiesPercent": 100.0
+      }
+    },
+    {
+      "countryCode": "IL",
+      "countryName": "Israel",
+      "status": "official-reference-only",
+      "source": "Israel Civil Aviation Authority (CAA) / AIP",
+      "officialMap": "https://www.gov.il/he/pages/aip?chapterIndex=10",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "IM",
+      "countryName": "Isle of Man",
+      "status": "official-reference-only",
+      "source": "Isle of Man Civil Aviation Administration (CAA)",
+      "officialMap": "https://gov.im/categories/business-and-industries/civil-aviation-administration-caa/drones",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "IN",
+      "countryName": "India",
+      "status": "official-reference-only",
+      "source": "DGCA Digital Sky",
+      "officialMap": "https://digitalsky.dgca.gov.in/",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "IO",
+      "countryName": "British Indian Ocean Territory",
+      "status": "official-reference-only",
+      "source": "British Indian Ocean Territory Administration",
+      "officialMap": "https://www.biot.gov.io/",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "IS",
+      "countryName": "Iceland",
+      "status": "official-live-only",
+      "source": "Icelandic Transport Authority / Ísland.is",
+      "officialMap": "https://island.is/en/drone-map",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "IT",
+      "countryName": "Italy",
+      "status": "authenticated-personal-data",
+      "source": "ENAC / d-flight",
+      "officialMap": "https://www.d-flight.it/web-app/",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "JE",
+      "countryName": "Jersey",
+      "status": "official-reference-only",
+      "source": "Office of the Director of Civil Aviation (ODCA), Jersey",
+      "officialMap": "https://www.gov.je/Travel/MaritimeAviation/CivilAviation/Pages/index.aspx",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "JM",
+      "countryName": "Jamaica",
+      "status": "official-reference-only",
+      "source": "Jamaica Civil Aviation Authority (JCAA)",
+      "officialMap": "https://www.jcaa.gov.jm/unmanned-aircraft/",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "JO",
+      "countryName": "Jordan",
+      "status": "official-reference-only",
+      "source": "Jordan Civil Aviation Regulatory Commission (CARC)",
+      "officialMap": "https://carc.gov.jo/sites/default/files/inline-files/the-areas-in-which-drones-are-allowed-to-fly-and-the-areas-in-which-they-are-prohibited.pdf",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "JP",
+      "countryName": "Japan",
+      "status": "official-reference-only",
+      "source": "MLIT DIPS 2.0",
+      "officialMap": "https://www.mlit.go.jp/koku/koku_ua_dips.html",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "KE",
+      "countryName": "Kenya",
+      "status": "official-reference-only",
+      "source": "Kenya Civil Aviation Authority (KCAA) / ROMS",
+      "officialMap": "https://www.kcaa.or.ke/eservices",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "KG",
+      "countryName": "Kyrgyzstan",
+      "status": "official-reference-only",
+      "source": "State Civil Aviation Agency (Kyrgyz Republic)",
+      "officialMap": "https://caa.kg/ru/activity/sektor-aviacii-obshchego-naznacheniya-i-bpla-uav",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "KH",
+      "countryName": "Cambodia",
+      "status": "official-reference-only",
+      "source": "State Secretariat of Civil Aviation (SSCA), Cambodia",
+      "officialMap": "https://www.civilaviation.gov.kh/",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "KM",
+      "countryName": "Comoros",
+      "status": "official-reference-only",
+      "source": "ANACM (Agence Nationale de l'Aviation Civile et de la Météorologie)",
+      "officialMap": "https://anacm-comores.com",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "KN",
+      "countryName": "Saint Kitts and Nevis",
+      "status": "official-reference-only",
+      "source": "Eastern Caribbean Civil Aviation Authority (ECCAA)",
+      "officialMap": "https://www.eccaa.aero",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "KR",
+      "countryName": "South Korea",
+      "status": "official-reference-only",
+      "source": "Ministry of Land, Infrastructure and Transport / Drone One-Stop",
+      "officialMap": "https://drone.onestop.go.kr/common/flightArea",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "KW",
+      "countryName": "Kuwait",
+      "status": "official-reference-only",
+      "source": "Directorate General of Civil Aviation (DGCA), Kuwait",
+      "officialMap": "https://www.dgca.gov.kw",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "KY",
+      "countryName": "Cayman Islands",
+      "status": "official-reference-only",
+      "source": "Cayman Islands Civil Aviation Authority (CAACI)",
+      "officialMap": "https://www.radiocayman.gov.ky/news/hazards-to-aviation",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "KZ",
+      "countryName": "Kazakhstan",
+      "status": "official-reference-only",
+      "source": "Civil Aviation Committee (MIID RoK); drone registry run by JSC Aviation Administration of Kazakhstan",
+      "officialMap": "https://caa.gov.kz/en/registration-unmanned-aerial-system",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "LA",
+      "countryName": "Laos",
+      "status": "official-reference-only",
+      "source": "Department of Civil Aviation of Lao PDR (DCAL)",
+      "officialMap": "https://laotradeportal.gov.la/en-gb/site/display/2089",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "LB",
+      "countryName": "Lebanon",
+      "status": "official-reference-only",
+      "source": "Lebanese Army (drone permits); DGCA is the civil aviation regulator",
+      "officialMap": "https://www.lebarmy.gov.lb/sites/default/files/administrativeDocuments/remote-control-aircraft-1.pdf",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "LI",
+      "countryName": "Liechtenstein",
+      "status": "official-live-only",
+      "source": "FOCA / geo.admin.ch",
+      "officialMap": "https://map.geo.admin.ch/#/map?lang=en&topic=ech&layers=ch.bazl.einschraenkungen-drohnen",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "LK",
+      "countryName": "Sri Lanka",
+      "status": "official-reference-only",
+      "source": "Civil Aviation Authority of Sri Lanka (CAASL)",
+      "officialMap": "https://portal.caa.lk/drone/map.html",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "LR",
+      "countryName": "Liberia",
+      "status": "official-reference-only",
+      "source": "Liberia Civil Aviation Authority (LCAA)",
+      "officialMap": "https://lcaa.gov.lr/",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "LT",
+      "countryName": "Lithuania",
+      "status": "official-reference-only",
+      "source": "Oro Navigacija / Lithuania Drone Map",
+      "officialMap": "https://www.ans.lt/en/services/unmanned-aerial-vehicles-drones",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "LU",
+      "countryName": "Luxembourg",
+      "status": "partial-missing-layers",
+      "source": "DAC Geoportal UAS Geozones",
+      "officialMap": "https://data.public.lu/en/datasets/uas-geographical-zones-grand-duchy-of-luxembourg-zones-geographiques-uas-grand-duche-de-luxembourg/",
+      "offline": true,
+      "featureCount": 43,
+      "geometryChecksum": "1ff40655e68af6a719b8241cc9724115f9c8afcae085d9b767a8a3f499cdaada",
+      "metadataCoverage": {
+        "namesPercent": 100.0,
+        "descriptionsPercent": 100.0,
+        "identifiersPercent": 100.0,
+        "originalPropertiesPercent": 100.0
+      }
+    },
+    {
+      "countryCode": "LV",
+      "countryName": "Latvia",
+      "status": "official-reference-only",
+      "source": "LGS / Civil Aviation Agency",
+      "officialMap": "https://www.airspace.lv/drones/en",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "LY",
+      "countryName": "Libya",
+      "status": "official-reference-only",
+      "source": "Libyan Civil Aviation Authority",
+      "officialMap": "https://www.caa.gov.ly",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "MC",
+      "countryName": "Monaco",
+      "status": "official-reference-only",
+      "source": "Direction de l'Aviation Civile (DAC), Monaco",
+      "officialMap": "https://monentreprise.gouv.mc/thematiques/activites-sectorielles-ou-reglementees/autorisations-ponctuelles/communications-et-media/demander-un-agrement-pour-l-exploitation-de-drones",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "MD",
+      "countryName": "Moldova",
+      "status": "official-reference-only",
+      "source": "Civil Aviation Authority of the Republic of Moldova (AAC/CAA)",
+      "officialMap": "https://caa.md/en/services/lighy-and-ultralight-general-aviation-unmanned-aircraft-uauas",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "ME",
+      "countryName": "Montenegro",
+      "status": "official-reference-only",
+      "source": "Civil Aviation Agency of Montenegro",
+      "officialMap": "https://www.caa.me/en/flight-operations-unmanned-aircraft",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "MF",
+      "countryName": "Saint Martin (French part)",
+      "status": "official-reference-only",
+      "source": "Direction Generale de l'Aviation Civile (DGAC), France, with the Prefecture of Saint-Barthelemy and Saint-Martin",
+      "officialMap": "https://www.ecologie.gouv.fr/politiques-publiques/exploitation-drones-categorie-ouverte",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "MG",
+      "countryName": "Madagascar",
+      "status": "official-reference-only",
+      "source": "Aviation Civile de Madagascar (ACM)",
+      "officialMap": "https://www.acm.mg/drone/",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "MK",
+      "countryName": "North Macedonia",
+      "status": "official-reference-only",
+      "source": "Civil Aviation Agency / Drone Portal",
+      "officialMap": "https://drone.gov.mk/",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "MM",
+      "countryName": "Myanmar",
+      "status": "official-reference-only",
+      "source": "Department of Civil Aviation (DCA), Myanmar",
+      "officialMap": "https://dca.gov.mm",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "MN",
+      "countryName": "Mongolia",
+      "status": "official-reference-only",
+      "source": "Civil Aviation Authority of Mongolia (AIS portal operated by National Civil Aviation Center LLC)",
+      "officialMap": "https://ais.mn",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "MO",
+      "countryName": "Macao",
+      "status": "official-reference-only",
+      "source": "Civil Aviation Authority of Macao (AACM)",
+      "officialMap": "https://www.gov.mo/en/services/ps-1974/ps-1974a/",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "MP",
+      "countryName": "Northern Mariana Islands",
+      "status": "official-reference-only",
+      "source": "Federal Aviation Administration (FAA), United States",
+      "officialMap": "https://www.faa.gov/newsroom/small-unmanned-aircraft-systems-uas-regulations-part-107",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "MQ",
+      "countryName": "Martinique",
+      "status": "official-reference-only",
+      "source": "Direction Generale de l'Aviation Civile (DGAC), France, with the Prefecture of Martinique",
+      "officialMap": "https://www.ecologie.gouv.fr/politiques-publiques/exploitation-drones-categorie-ouverte",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "MR",
+      "countryName": "Mauritania",
+      "status": "official-reference-only",
+      "source": "Agence Nationale de l'Aviation Civile de Mauritanie (ANAC)",
+      "officialMap": "https://www.anac.mr/language/fr/drone-aeronef-telepilote/",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "MS",
+      "countryName": "Montserrat",
+      "status": "official-reference-only",
+      "source": "UK Civil Aviation Authority",
+      "officialMap": "https://www.caa.co.uk/drones/",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "MT",
+      "countryName": "Malta",
+      "status": "official-reference-only",
+      "source": "Transport Malta / Civil Aviation Directorate",
+      "officialMap": "https://www.transport.gov.mt/aviation/drones/geographical-zones-5487",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "MU",
+      "countryName": "Mauritius",
+      "status": "official-reference-only",
+      "source": "Department of Civil Aviation, Mauritius",
+      "officialMap": "https://civil-aviation.govmu.org",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "MV",
+      "countryName": "Maldives",
+      "status": "official-reference-only",
+      "source": "Civil Aviation Authority of the Maldives",
+      "officialMap": "https://caa.gov.mv/operations/flying-remotely-piloted-aircraft-(drones)-in-the-maldives",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "MW",
+      "countryName": "Malawi",
+      "status": "official-reference-only",
+      "source": "Department of Civil Aviation, Ministry of Transport and Public Works",
+      "officialMap": "https://www.transport.gov.mw/index.php/departments/civil-aviation",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "MX",
+      "countryName": "Mexico",
+      "status": "official-reference-only",
+      "source": "SENEAM / AFAC AIP Mexico",
+      "officialMap": "https://aipmexico.seneam.gob.mx/AIP/",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "MY",
+      "countryName": "Malaysia",
+      "status": "official-reference-only",
+      "source": "CAAM UAS / Malaysia AIP",
+      "officialMap": "https://www.caam.gov.my/public/unmanned-aircraft-system-uas/",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "MZ",
+      "countryName": "Mozambique",
+      "status": "official-reference-only",
+      "source": "Instituto de Aviação Civil de Moçambique (IACM)",
+      "officialMap": "https://www.iacm.gov.mz",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "NA",
+      "countryName": "Namibia",
+      "status": "official-reference-only",
+      "source": "Namibia Civil Aviation Authority (NCAA)",
+      "officialMap": "https://ncaa.com.na/index.php/latest-news/69-remotely-piloted-aircraft-systems-rpas-or-drones",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "NC",
+      "countryName": "New Caledonia",
+      "status": "official-reference-only",
+      "source": "Direction générale de l'aviation civile (DGAC), France",
+      "officialMap": "https://www.ecologie.gouv.fr/exploitation-drones-en-categorie-ouverte",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "NF",
+      "countryName": "Norfolk Island",
+      "status": "official-reference-only",
+      "source": "Norfolk Island Regional Council (Norfolk Island Airport), under Australian CASA regulation",
+      "officialMap": "https://www.nirc.gov.au/Economic-development/Services/Airport",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "NG",
+      "countryName": "Nigeria",
+      "status": "official-reference-only",
+      "source": "Nigerian Civil Aviation Authority (NCAA) RPAS Portal",
+      "officialMap": "https://rpas.ncaa.gov.ng/",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "NI",
+      "countryName": "Nicaragua",
+      "status": "official-reference-only",
+      "source": "Instituto Nicaraguense de Aeronautica Civil (INAC)",
+      "officialMap": "https://www.inac.gob.ni/",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "NL",
+      "countryName": "Netherlands",
+      "status": "partial-missing-layers",
+      "source": "Ministry of Infrastructure and Water Management",
+      "officialMap": "https://www.rijksoverheid.nl/vraag-en-antwoord/drone/waar-mag-ik-vliegen-met-een-drone",
+      "offline": true,
+      "featureCount": 774,
+      "geometryChecksum": "393e0360051b32bf74d110c152859c60e6b224344136e9a57500fb5a3e49833e",
+      "metadataCoverage": {
+        "namesPercent": 100.0,
+        "descriptionsPercent": 100.0,
+        "identifiersPercent": 100.0,
+        "originalPropertiesPercent": 100.0
+      }
+    },
+    {
+      "countryCode": "NO",
+      "countryName": "Norway",
+      "status": "official-live-only",
+      "source": "Luftfartstilsynet / dronesoner.no",
+      "officialMap": "https://experience.arcgis.com/experience/9d098dbc738e436f9525fdb4ef443f61",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "NP",
+      "countryName": "Nepal",
+      "status": "official-reference-only",
+      "source": "Civil Aviation Authority of Nepal (CAAN)",
+      "officialMap": "https://caanepal.gov.np/functions/general-aviation/drones",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "NU",
+      "countryName": "Niue",
+      "status": "official-reference-only",
+      "source": "New Zealand Civil Aviation Authority",
+      "officialMap": "https://aviation.govt.nz/drones/",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "NZ",
+      "countryName": "New Zealand",
+      "status": "official-reference-only",
+      "source": "CAA New Zealand / AirShare",
+      "officialMap": "https://pilot.airshare-utm.io/maps",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "OM",
+      "countryName": "Oman",
+      "status": "official-reference-only",
+      "source": "Civil Aviation Authority Oman (CAA) / AIM",
+      "officialMap": "https://www.caa.gov.om/index.php/en/services-2/flight-safety/airworthiness-2/unmanned-aircraft-systems-uas-drone-2",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "PA",
+      "countryName": "Panama",
+      "status": "official-reference-only",
+      "source": "Autoridad de Aeronáutica Civil de Panamá (AAC)",
+      "officialMap": "https://www.aeronautica.gob.pa",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "PE",
+      "countryName": "Peru",
+      "status": "official-reference-only",
+      "source": "Ministry of Transport and Communications (MTC) / DGAC",
+      "officialMap": "https://www.gob.pe/institucion/mtc/normas-legales/8196915-012-2026-mtc",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "PF",
+      "countryName": "French Polynesia",
+      "status": "official-reference-only",
+      "source": "Direction générale de l'aviation civile (DGAC), France",
+      "officialMap": "https://www.ecologie.gouv.fr/exploitation-drones-en-categorie-ouverte",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "PG",
+      "countryName": "Papua New Guinea",
+      "status": "official-reference-only",
+      "source": "Civil Aviation Safety Authority of Papua New Guinea (CASA PNG)",
+      "officialMap": "https://www.casapng.gov.pg/admin/images/Part-102-Unmanned-Aircraft-Operator-Certification-and-Operation60.pdf",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "PH",
+      "countryName": "Philippines",
+      "status": "official-reference-only",
+      "source": "CAAP Hazardous/Critical Airspace Point Search",
+      "officialMap": "https://www.caap.gov.ph/hcp/",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "PK",
+      "countryName": "Pakistan",
+      "status": "official-reference-only",
+      "source": "Pakistan Civil Aviation Authority (PCAA)",
+      "officialMap": "https://pcaa.gov.pk",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "PL",
+      "countryName": "Poland",
+      "status": "official-reference-only",
+      "source": "PANSA / DroneTower",
+      "officialMap": "https://www.pansa.pl/dronetower/",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "PM",
+      "countryName": "Saint Pierre and Miquelon",
+      "status": "official-reference-only",
+      "source": "Direction générale de l'aviation civile (DGAC), France",
+      "officialMap": "https://www.ecologie.gouv.fr/politiques-publiques/exploitation-drones-categorie-specifique",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "PN",
+      "countryName": "Pitcairn",
+      "status": "official-reference-only",
+      "source": "UK Civil Aviation Authority (for Pitcairn, a UK Overseas Territory)",
+      "officialMap": "https://www.caa.co.uk/drones/",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "PR",
+      "countryName": "Puerto Rico",
+      "status": "official-reference-only",
+      "source": "Federal Aviation Administration (FAA)",
+      "officialMap": "https://www.faa.gov/uas",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "PT",
+      "countryName": "Portugal",
+      "status": "partial-missing-layers",
+      "source": "ANAC Portugal",
+      "officialMap": "https://www.anac.pt/vPT/Generico/drones/zona_proibidas_condicionadas/Paginas/Zonasproibidasoucondicionadas.aspx",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "PY",
+      "countryName": "Paraguay",
+      "status": "official-reference-only",
+      "source": "Dirección Nacional de Aeronáutica Civil (DINAC)",
+      "officialMap": "https://www.dinac.gov.py",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "QA",
+      "countryName": "Qatar",
+      "status": "official-reference-only",
+      "source": "Qatar Civil Aviation Authority (QCAA) / Ministry of Interior",
+      "officialMap": "https://www.caa.gov.qa/en/news/alqanwn-rqm-10-lsnt-2026-bshan-tnzym-altayrat-bdwn-tyar?page=2",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "RE",
+      "countryName": "Réunion",
+      "status": "official-reference-only",
+      "source": "Direction générale de l'aviation civile (DGAC), France",
+      "officialMap": "https://www.ecologie.gouv.fr/politiques-publiques/exploitation-drones-categorie-specifique",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "RO",
+      "countryName": "Romania",
+      "status": "official-reference-only",
+      "source": "Romanian CAA",
+      "officialMap": "https://www.caa.ro/ro/pages/drone",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "RS",
+      "countryName": "Serbia",
+      "status": "official-reference-only",
+      "source": "Civil Aviation Directorate of Serbia / RGZ GeoSrbija",
+      "officialMap": "https://cad.gov.rs/strana/16551/law-and-bylaws?lang=en",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "RW",
+      "countryName": "Rwanda",
+      "status": "official-reference-only",
+      "source": "Rwanda Civil Aviation Authority (RCAA)",
+      "officialMap": "https://www.caa.gov.rw/drones",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "SA",
+      "countryName": "Saudi Arabia",
+      "status": "official-reference-only",
+      "source": "GACA UAS Portal",
+      "officialMap": "https://uas.gaca.gov.sa/uas/",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "SB",
+      "countryName": "Solomon Islands",
+      "status": "official-reference-only",
+      "source": "Civil Aviation Authority of Solomon Islands (CAASI)",
+      "officialMap": "https://www.caasi.gov.sb",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "SC",
+      "countryName": "Seychelles",
+      "status": "official-reference-only",
+      "source": "Seychelles Civil Aviation Authority (SCAA)",
+      "officialMap": "https://www.scaa.sc",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "SD",
+      "countryName": "Sudan",
+      "status": "official-reference-only",
+      "source": "Sudan Civil Aviation Authority (SCAA)",
+      "officialMap": "https://scaa.gov.sd",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "SE",
+      "countryName": "Sweden",
+      "status": "partial-missing-layers",
+      "source": "LFV Dronechart",
+      "officialMap": "https://dronechart.lfv.se/",
+      "offline": true,
+      "featureCount": 894,
+      "geometryChecksum": "531665574b74259a3e1909702d199e8d1e8d9226d25531341a775a8222de620f",
+      "metadataCoverage": {
+        "namesPercent": 9.28,
+        "descriptionsPercent": 0.0,
+        "identifiersPercent": 100.0,
+        "originalPropertiesPercent": 100.0
+      }
+    },
+    {
+      "countryCode": "SG",
+      "countryName": "Singapore",
+      "status": "official-reference-only",
+      "source": "CAAS / OneMap",
+      "officialMap": "https://www.caas.gov.sg/unmanned-aircraft/no-fly-zones-and-ua-flying-areas/",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "SH",
+      "countryName": "Saint Helena, Ascension and Tristan da Cunha",
+      "status": "official-reference-only",
+      "source": "Air Safety Support International (ASSI) as regulator, with the St Helena Government Civil Aviation function",
+      "officialMap": "https://www.sainthelena.gov.sh/drone-usage-in-st-helena/",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "SI",
+      "countryName": "Slovenia",
+      "status": "official-reference-only",
+      "source": "Civil Aviation Agency",
+      "officialMap": "https://www.caa.si/geografske-omejitve-za-uas.html",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "SJ",
+      "countryName": "Svalbard and Jan Mayen",
+      "status": "official-live-only",
+      "source": "Luftfartstilsynet / dronesoner.no",
+      "officialMap": "https://luftfartstilsynet.no/en/drones/about-dronesrpas/regulations-of-drones",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "SK",
+      "countryName": "Slovakia",
+      "status": "official-reference-only",
+      "source": "Transport Authority",
+      "officialMap": "https://letectvo.nsat.sk/bezpilotne-letectvo/zemepisne-oblasti-uas/",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "SL",
+      "countryName": "Sierra Leone",
+      "status": "official-reference-only",
+      "source": "Sierra Leone Civil Aviation Authority (SLCAA)",
+      "officialMap": "https://slcaa.gov.sl/wp-content/uploads/2025/10/SLCAR-Part-6D-1.pdf",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "SM",
+      "countryName": "San Marino",
+      "status": "official-reference-only",
+      "source": "Civil Aviation, Maritime Navigation and Homologation Authority (CAA MNA SMR)",
+      "officialMap": "https://www.caa-mna.sm/rpas",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "SN",
+      "countryName": "Senegal",
+      "status": "official-reference-only",
+      "source": "ANACIM (Agence Nationale de l'Aviation Civile et de la Météorologie)",
+      "officialMap": "https://www.anacim.sn",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "SR",
+      "countryName": "Suriname",
+      "status": "official-reference-only",
+      "source": "Civil Aviation Safety Authority Suriname (CASAS)",
+      "officialMap": "https://www.casas.sr",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "SS",
+      "countryName": "South Sudan",
+      "status": "official-reference-only",
+      "source": "South Sudan Civil Aviation Authority (SSCAA)",
+      "officialMap": "https://www.sscaa.gov.ss",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "SX",
+      "countryName": "Sint Maarten",
+      "status": "official-reference-only",
+      "source": "Sint Maarten Civil Aviation Authority (SMCAA)",
+      "officialMap": "https://www.sintmaartengov.org/news/pages/Civil-Aviation-Authority-outlines-procedure-for-drone-operations-in-No-Fly-Zones.aspx",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "SY",
+      "countryName": "Syria",
+      "status": "official-reference-only",
+      "source": "General Authority of Civil Aviation and Air Transport (GACA)",
+      "officialMap": "https://www.gaca.gov.sy",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "SZ",
+      "countryName": "Eswatini",
+      "status": "official-reference-only",
+      "source": "Eswatini Civil Aviation Authority (ESWACAA)",
+      "officialMap": "https://www.eswacaa.co.sz/rpas-uav-drone-operation-requirements/",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "TC",
+      "countryName": "Turks and Caicos Islands",
+      "status": "official-reference-only",
+      "source": "Turks and Caicos Islands Civil Aviation Authority (TCICAA)",
+      "officialMap": "https://tcicaa.org/operations-safety/aircrafts/unmanned-aircraft",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "TD",
+      "countryName": "Chad",
+      "status": "official-reference-only",
+      "source": "Autorité de l'Aviation Civile du Tchad (ADAC)",
+      "officialMap": "https://www.adac.td/",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "TF",
+      "countryName": "French Southern and Antarctic Lands",
+      "status": "official-reference-only",
+      "source": "Ministry of Ecological Transition (France), DGAC; covering authority",
+      "officialMap": "https://www.ecologie.gouv.fr/politiques-publiques/exploitation-drones-categorie-specifique",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "TG",
+      "countryName": "Togo",
+      "status": "official-reference-only",
+      "source": "Agence Nationale de l'Aviation Civile du Togo (ANAC-Togo)",
+      "officialMap": "https://anac-togo.tg/lancement-des-services-digitalises-de-drones-civils-sur-le-portail-national-des-services-publics",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "TH",
+      "countryName": "Thailand",
+      "status": "official-reference-only",
+      "source": "CAAT UAS Portal",
+      "officialMap": "https://uasportal.caat.or.th/",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "TL",
+      "countryName": "Timor-Leste",
+      "status": "official-reference-only",
+      "source": "Autoridade Aviacao Civil de Timor-Leste (AACTL)",
+      "officialMap": "https://aactl.gov.tl",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "TM",
+      "countryName": "Turkmenistan",
+      "status": "official-reference-only",
+      "source": "Türkmenhowaýollary State Agency (Civil Aviation Agency of Turkmenistan)",
+      "officialMap": "https://caa.gov.tm",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "TN",
+      "countryName": "Tunisia",
+      "status": "official-reference-only",
+      "source": "Direction generale de l'aviation civile (DGAC), Ministry of Transport (per secondary sources)",
+      "officialMap": "https://idaraty.tn/public/procedures/permission-de-piloter-un-drone-en-tunisie",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "TO",
+      "countryName": "Tonga",
+      "status": "official-reference-only",
+      "source": "Ministry of Infrastructure, Tonga (Civil Aviation Administration)",
+      "officialMap": "https://moi.gov.to",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "TR",
+      "countryName": "Türkiye",
+      "status": "official-reference-only",
+      "source": "SHGM İHA Registration System",
+      "officialMap": "https://iha.shgm.gov.tr/public/index",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "TT",
+      "countryName": "Trinidad and Tobago",
+      "status": "official-reference-only",
+      "source": "Trinidad and Tobago Civil Aviation Authority (TTCAA)",
+      "officialMap": "https://caa.gov.tt/unmanned-aircraft-systems-uas-drones/",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "TW",
+      "countryName": "Taiwan",
+      "status": "official-reference-only",
+      "source": "Civil Aeronautics Administration (CAA) Taiwan",
+      "officialMap": "https://drone.caa.gov.tw/Default/WebGuide",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "TZ",
+      "countryName": "Tanzania",
+      "status": "official-reference-only",
+      "source": "Tanzania Civil Aviation Authority (TCAA)",
+      "officialMap": "https://www.tcaa.go.tz/sections/540/drone",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "UG",
+      "countryName": "Uganda",
+      "status": "official-reference-only",
+      "source": "Uganda Civil Aviation Authority (UCAA)",
+      "officialMap": "https://caa.go.ug/unmanned-aircraft-systems-drones/",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "UM",
+      "countryName": "United States Minor Outlying Islands",
+      "status": "official-reference-only",
+      "source": "Federal Aviation Administration (FAA)",
+      "officialMap": "https://www.faa.gov/uas/getting_started/",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "US",
+      "countryName": "United States",
+      "status": "partial-missing-layers",
+      "source": "FAA AIS Class Airspace / Special Use Airspace + UAS Facility Maps",
+      "officialMap": "https://www.faa.gov/uas/getting_started/b4ufly",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "UY",
+      "countryName": "Uruguay",
+      "status": "official-reference-only",
+      "source": "DINACIA / UTM portal",
+      "officialMap": "https://utm.dinacia.gub.uy/",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "UZ",
+      "countryName": "Uzbekistan",
+      "status": "official-reference-only",
+      "source": "Civil Aviation Agency of Uzbekistan (Uzaviation)",
+      "officialMap": "https://gov.uz/en/uzcaa/pages/dronlar-uua",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "VA",
+      "countryName": "Holy See (Vatican City)",
+      "status": "official-reference-only",
+      "source": "ENAC (Italian civil aviation authority, used as parent for Holy See)",
+      "officialMap": "https://www.enac.gov.it",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "VC",
+      "countryName": "Saint Vincent and the Grenadines",
+      "status": "official-reference-only",
+      "source": "Eastern Caribbean Civil Aviation Authority (ECCAA)",
+      "officialMap": "https://www.eccaa.aero",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "VG",
+      "countryName": "British Virgin Islands",
+      "status": "official-reference-only",
+      "source": "Civil Aviation Unit, Government of the Virgin Islands",
+      "officialMap": "https://gov.vg/civil-aviation",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "VI",
+      "countryName": "United States Virgin Islands",
+      "status": "official-reference-only",
+      "source": "Federal Aviation Administration (FAA)",
+      "officialMap": "https://www.viport.com/drones-usvi",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "VN",
+      "countryName": "Vietnam",
+      "status": "official-reference-only",
+      "source": "Ministry of National Defence UAV zones map",
+      "officialMap": "https://cambay.mod.gov.vn/",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "VU",
+      "countryName": "Vanuatu",
+      "status": "official-reference-only",
+      "source": "Civil Aviation Authority Vanuatu (CAAV)",
+      "officialMap": "https://www.caav.vu/",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "WF",
+      "countryName": "Wallis and Futuna",
+      "status": "official-reference-only",
+      "source": "Direction générale de l'aviation civile (DGAC), via SEAC Wallis et Futuna",
+      "officialMap": "https://www.ecologie.gouv.fr/exploitation-drones-en-categorie-specifique",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "WS",
+      "countryName": "Samoa",
+      "status": "official-reference-only",
+      "source": "Ministry of Works, Transport and Infrastructure, Civil Aviation Division (Samoa)",
+      "officialMap": "https://www.mwti.gov.ws",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "YE",
+      "countryName": "Yemen",
+      "status": "official-reference-only",
+      "source": "Civil Aviation and Meteorology Authority (CAMA)",
+      "officialMap": "https://cama.gov.ye/en/pages/27",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "YT",
+      "countryName": "Mayotte",
+      "status": "official-reference-only",
+      "source": "Direction générale de l'aviation civile (DGAC), via DSAC Océan Indien",
+      "officialMap": "https://www.ecologie.gouv.fr/exploitation-drones-en-categorie-specifique",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "ZA",
+      "countryName": "South Africa",
+      "status": "official-reference-only",
+      "source": "SACAA / ATNS AIP",
+      "officialMap": "https://www.caa.co.za/industry-information/aeronautical-information-index-of-aics/",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "ZM",
+      "countryName": "Zambia",
+      "status": "official-reference-only",
+      "source": "Zambia Civil Aviation Authority (ZCAA)",
+      "officialMap": "https://www.caa.co.zm/rpas",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "ZW",
+      "countryName": "Zimbabwe",
+      "status": "official-reference-only",
+      "source": "Civil Aviation Authority of Zimbabwe (CAAZ)",
+      "officialMap": "https://www.caaz.co.zw/drone-registration/",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "EH",
+      "countryName": "Western Sahara",
+      "status": "official-reference-only",
+      "source": "International Civil Aviation Organization (via ICAO)",
+      "officialMap": "https://www.icao.int/UA",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "GQ",
+      "countryName": "Equatorial Guinea",
+      "status": "official-reference-only",
+      "source": "Autoridad Aeronautica de Guinea Ecuatorial (AAGE)",
+      "officialMap": "https://www.icao.int/sites/default/files/secretariat/legal/Status%20of%20individual%20States/equatorial_guinea_es.pdf",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "GW",
+      "countryName": "Guinea-Bissau",
+      "status": "official-reference-only",
+      "source": "Autoridade de Aviacao Civil da Guine-Bissau (via ICAO)",
+      "officialMap": "https://www.icao.int/UA",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "IQ",
+      "countryName": "Iraq",
+      "status": "official-reference-only",
+      "source": "Iraq Civil Aviation Authority (ICAA)",
+      "officialMap": "https://iraqcaa.com/",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "IR",
+      "countryName": "Iran",
+      "status": "official-reference-only",
+      "source": "Civil Aviation Organization of the Islamic Republic of Iran (CAOI)",
+      "officialMap": "https://www.cao.ir/",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "KI",
+      "countryName": "Kiribati",
+      "status": "official-reference-only",
+      "source": "Civil Aviation Authority of Kiribati (CAAK) (via ICAO)",
+      "officialMap": "https://www.icao.int/UA",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "KP",
+      "countryName": "North Korea",
+      "status": "official-reference-only",
+      "source": "General Administration of Civil Aviation (DPRK) (via ICAO)",
+      "officialMap": "https://www.icao.int/UA",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "LC",
+      "countryName": "Saint Lucia",
+      "status": "official-reference-only",
+      "source": "Civil Aviation Department",
+      "officialMap": "https://www.govt.lc/news/approval-needed-for-aerial-device-operation",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "LS",
+      "countryName": "Lesotho",
+      "status": "official-reference-only",
+      "source": "Civil Aviation Department of Lesotho",
+      "officialMap": "https://www.gov.ls/directory/civil-aviation-lesotho/",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "MA",
+      "countryName": "Morocco",
+      "status": "official-reference-only",
+      "source": "Direction Générale de l'Aviation Civile (DGAC) (via ICAO)",
+      "officialMap": "https://www.icao.int/UA",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "MH",
+      "countryName": "Marshall Islands",
+      "status": "official-reference-only",
+      "source": "Republic of the Marshall Islands Ports Authority (RMIPA)",
+      "officialMap": "https://www.rmiports.com/",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "ML",
+      "countryName": "Mali",
+      "status": "official-reference-only",
+      "source": "Agence Nationale de l'Aviation Civile (ANAC Mali)",
+      "officialMap": "https://anacmali.org/reglementations/reglementation-ops/",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "NE",
+      "countryName": "Niger",
+      "status": "official-reference-only",
+      "source": "Agence Nationale de l'Aviation Civile (ANAC Niger) (via ICAO)",
+      "officialMap": "https://www.icao.int/UA",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "NR",
+      "countryName": "Nauru",
+      "status": "official-reference-only",
+      "source": "Civil Aviation Authority of Nauru (Directorate of Civil Aviation) (via ICAO)",
+      "officialMap": "https://www.icao.int/UA",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "PS",
+      "countryName": "Palestine",
+      "status": "official-reference-only",
+      "source": "Palestinian Civil Aviation Authority (PCAA) (via ICAO)",
+      "officialMap": "https://www.icao.int/UA",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "PW",
+      "countryName": "Palau",
+      "status": "official-reference-only",
+      "source": "Palau National Aviation Administration (PNAA)",
+      "officialMap": "https://www.palaugov.pw/wp-content/uploads/2020/12/Palau-National-Aviation-Administration.pdf",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "RU",
+      "countryName": "Russia",
+      "status": "official-reference-only",
+      "source": "Federal Air Transport Agency (Rosaviatsia) (via ICAO)",
+      "officialMap": "https://www.icao.int/UA",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "SO",
+      "countryName": "Somalia",
+      "status": "official-reference-only",
+      "source": "Somali Civil Aviation Authority (SCAA)",
+      "officialMap": "https://new.scaa.gov.so/",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "ST",
+      "countryName": "Sao Tome and Principe",
+      "status": "official-reference-only",
+      "source": "Instituto Nacional de Aviacao Civil (INAC)",
+      "officialMap": "https://inac.st/",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "SV",
+      "countryName": "El Salvador",
+      "status": "official-reference-only",
+      "source": "Autoridad de Aviacion Civil (AAC)",
+      "officialMap": "https://www.aac.gob.sv/wp-content/uploads/download-manager-files/RAC-RPAS-Edicion-00.pdf",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "TJ",
+      "countryName": "Tajikistan",
+      "status": "official-reference-only",
+      "source": "Civil Aviation Agency of Tajikistan",
+      "officialMap": "https://egov.tj/site/aviation-tjk?lang=en",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "TK",
+      "countryName": "Tokelau",
+      "status": "official-reference-only",
+      "source": "Civil Aviation Authority of New Zealand",
+      "officialMap": "https://www.aviation.govt.nz/drones/",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "TV",
+      "countryName": "Tuvalu",
+      "status": "official-reference-only",
+      "source": "Pacific Aviation Safety Office (PASO)",
+      "officialMap": "https://paso.aero/",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "UA",
+      "countryName": "Ukraine",
+      "status": "official-reference-only",
+      "source": "State Aviation Administration of Ukraine",
+      "officialMap": "https://avia.gov.ua/unmanned-aircraft/",
+      "offline": false,
+      "featureCount": 0
+    },
+    {
+      "countryCode": "VE",
+      "countryName": "Venezuela",
+      "status": "official-reference-only",
+      "source": "Instituto Nacional de Aeronautica Civil (INAC)",
+      "officialMap": "https://www.inac.gob.ve/",
       "offline": false,
       "featureCount": 0
     }

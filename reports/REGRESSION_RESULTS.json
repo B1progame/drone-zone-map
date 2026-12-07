@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T13:50:07.654187+00:00",
+  "generatedAt": "2026-12-07T13:37:51.273196+00:00",
   "germany": {
     "passed": true,
     "configuredLayerCount": 33,
@@ -16,6 +16,6 @@
   },
   "bundledDatasets": {
     "passed": true,
-    "datasetCount": 16
+    "datasetCount": 17
   }
 }

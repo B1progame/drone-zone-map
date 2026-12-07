@@ -1,44 +1,9 @@
 {
-  "generatedAt": "2026-11-30T13:50:07.652896+00:00",
+  "generatedAt": "2026-12-07T13:37:51.272132+00:00",
   "providers": [
-    {
-      "countryCode": "IT",
-      "authority": "ENAC / d-flight",
-      "authentication": "required-user-login",
-      "publicRedistributionPermitted": false,
-      "workflow": "manual ED-269 export into ignored private-data/it/"
-    },
-    {
-      "countryCode": "HU",
-      "authority": "HungaroControl MyDroneSpace",
-      "authentication": "required-user-login",
-      "publicRedistributionPermitted": false,
-      "workflow": "official authenticated service handoff; no automated login"
-    },
-    {
-      "countryCode": "HR",
-      "authority": "Croatia Control AMC Map",
-      "authentication": "required-user-login",
-      "publicRedistributionPermitted": false,
-      "workflow": "official authenticated service handoff; no automated login"
-    },
-    {
-      "countryCode": "LT",
-      "authority": "Oro Navigacija / Lithuania Drone Map",
-      "authentication": "required-user-login",
-      "publicRedistributionPermitted": false,
-      "workflow": "official authenticated service handoff; no automated login"
-    },
     {
       "countryCode": "AU",
       "authority": "CASA Drone Safety",
-      "authentication": "required-user-login",
-      "publicRedistributionPermitted": false,
-      "workflow": "official authenticated service handoff; no automated login"
-    },
-    {
-      "countryCode": "JP",
-      "authority": "MLIT DIPS 2.0",
       "authentication": "required-user-login",
       "publicRedistributionPermitted": false,
       "workflow": "official authenticated service handoff; no automated login"
@@ -51,8 +16,43 @@
       "workflow": "official authenticated service handoff; no automated login"
     },
     {
+      "countryCode": "HR",
+      "authority": "Croatia Control AMC Map",
+      "authentication": "required-user-login",
+      "publicRedistributionPermitted": false,
+      "workflow": "official authenticated service handoff; no automated login"
+    },
+    {
+      "countryCode": "HU",
+      "authority": "HungaroControl MyDroneSpace",
+      "authentication": "required-user-login",
+      "publicRedistributionPermitted": false,
+      "workflow": "official authenticated service handoff; no automated login"
+    },
+    {
       "countryCode": "IN",
       "authority": "DGCA Digital Sky",
+      "authentication": "required-user-login",
+      "publicRedistributionPermitted": false,
+      "workflow": "official authenticated service handoff; no automated login"
+    },
+    {
+      "countryCode": "IT",
+      "authority": "ENAC / d-flight",
+      "authentication": "required-user-login",
+      "publicRedistributionPermitted": false,
+      "workflow": "manual ED-269 export into ignored private-data/it/"
+    },
+    {
+      "countryCode": "JP",
+      "authority": "MLIT DIPS 2.0",
+      "authentication": "required-user-login",
+      "publicRedistributionPermitted": false,
+      "workflow": "official authenticated service handoff; no automated login"
+    },
+    {
+      "countryCode": "LT",
+      "authority": "Oro Navigacija / Lithuania Drone Map",
       "authentication": "required-user-login",
       "publicRedistributionPermitted": false,
       "workflow": "official authenticated service handoff; no automated login"
