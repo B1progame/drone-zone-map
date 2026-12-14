@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T13:37:51.265019+00:00",
+  "generatedAt": "2026-12-14T19:27:26.557465+00:00",
   "isoEntryCount": 249,
   "providerCount": 249,
   "completenessCounts": {
@@ -643,8 +643,8 @@
       "source": "Traficom",
       "officialMap": "https://www.traficom.fi/fi/miehittamaton-ilmailu/uas-ilmatilavyohykkeet-koneluettavassa-muodossa",
       "offline": true,
-      "featureCount": 742,
-      "geometryChecksum": "13d21f6a713c1feb4629112b16227dd54ca5fc2b8573e8dabe03c5a4bf11ed46",
+      "featureCount": 744,
+      "geometryChecksum": "b02d733f5d543269272d34acaa2d8b1aed505abb61045f1b5d8212792a7633a6",
       "metadataCoverage": {
         "namesPercent": 100.0,
         "descriptionsPercent": 0.0,

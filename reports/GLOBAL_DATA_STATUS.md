@@ -1,6 +1,6 @@
 # Global data status
 
-Generated: 2026-12-07T13:37:51.273785+00:00
+Generated: 2026-12-14T19:27:26.566598+00:00
 
 - ISO countries and territories inventoried: 249
 - Verified provider records: 249
